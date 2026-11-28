@@ -43,7 +43,10 @@ def _metrics(batch, source, score, part):
     return metrics
 
 
-def run_round(batch, source, score, original, current, page, history, decide, *, baseline=None):
+DECISION_LIMIT = 6
+
+
+def run_round(batch, source, score, original, current, page, history, decide, *, baseline=None, limit=None):
     if baseline and baseline["pdf_sha256"] != digest(batch / original["file"]):
         raise ValueError("原版 PDF 已变化")
     base = baseline or _metrics(batch, source, score, original)
@@ -53,7 +56,7 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
     attempts = {}
     selected = None
     message = "本轮决策次数已用完"
-    for _ in range(4):
+    for _ in range(limit or DECISION_LIMIT):
         action = decide({"feedback": history[-8:], "page": page, "current": metrics,
                          "page_count": original["pages"], "minimum_staff_mm": base["staff_mm"],
                          "observations": observations})
@@ -96,7 +99,8 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
 
 def _rests(metrics, measures, page):
     if type(page) is not int or not 1 <= page < len(metrics["pages"]):
-        raise ValueError("请选择有后续谱页的页码")
+        raise ValueError(f"rests 的 page 必须为整数 1–{len(metrics['pages'])-1}；"
+                         f"page=1 指第 1 页与第 2 页之间的页界")
     boundary = metrics["pages"][page-1][-1][-1]
     rows = []
     for left in range(max(1, boundary-8), min(len(measures), boundary+9)):
@@ -111,9 +115,20 @@ def _render(batch, source, score, current, metrics, base, measures, args):
     bounds = {"scale": (25, 100), "margin_mm": (6, 30), "spacing_system": (0, 20),
               "page": (1, current["pages"]-1), "break_before": (2, len(measures)),
               "system_before": (2, len(measures))}
+    hints = {
+        "scale": "scale 必须为整数 25–100（70 为标准，不能用 0–1 的比例）",
+        "margin_mm": "margin_mm 必须为整数 6–30（毫米）",
+        "spacing_system": "spacing_system 必须为整数 0–20",
+        "page": (f"page 指被断开的谱页，必须为整数 1–{current['pages']-1}；"
+                 f"要移动第 N 页起点，请用 page=N-1"),
+        "break_before": f"break_before 必须为整数源谱小节序号 2–{len(measures)}",
+        "system_before": f"system_before 必须为整数源谱小节序号 2–{len(measures)}",
+    }
     for key, value in args.items():
-        if key not in bounds or type(value) is not int or not bounds[key][0] <= value <= bounds[key][1]:
-            raise ValueError(f"参数超出范围 · {key}")
+        if key not in bounds:
+            raise ValueError("未知参数 · " + key + "；可用：scale、margin_mm、spacing_system、page、break_before、system_before")
+        if type(value) is not int or not bounds[key][0] <= value <= bounds[key][1]:
+            raise ValueError(hints[key])
     layout = dict(current.get("layout") or {})
     starts = [p[0][0] for p in metrics["pages"][1:]]
     systems = {s[0] for p in metrics["pages"] for s in p if s[0] != 1}
@@ -121,7 +136,11 @@ def _render(batch, source, score, current, metrics, base, measures, args):
         rests = _rests(metrics, measures, args["page"])
         target = args["break_before"]
         if not any(r["before"] == target and (r["rest_seconds"] or 0) > 0 for r in rests["options"]):
-            raise ValueError("该页界缺少已核实的共同休止")
+            verified = [r for r in rests["options"] if (r["rest_seconds"] or 0) > 0]
+            hint = ("；已核实休止点：" +
+                    "、".join(f"before={r['before']}（{r['rest_seconds']} s）" for r in verified)
+                    if verified else "；该页界前后没有已核实的休止")
+            raise ValueError("该页界缺少已核实的共同休止" + hint)
         systems.discard(starts[args["page"]-1])
         starts[args["page"]-1] = target
         if starts != sorted(set(starts)):
