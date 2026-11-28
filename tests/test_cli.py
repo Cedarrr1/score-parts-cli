@@ -34,6 +34,21 @@ class MusicXmlTests(unittest.TestCase):
         self.assertNotIn('id="P2"', extracted)
         self.assertNotIn("new-page", extracted)
 
+    def test_mxl_rejects_broken_declaration_and_ambiguous_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "example.mxl"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("score.musicxml", SCORE)
+            self.assertEqual(_parts(_read_musicxml(path))[0], ("P1", "Violin I"))
+            with zipfile.ZipFile(path, "a") as archive:
+                archive.writestr("other.xml", SCORE)
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                _read_musicxml(path)
+            with zipfile.ZipFile(path, "a") as archive:
+                archive.writestr("META-INF/container.xml", "<container/>")
+            with self.assertRaisesRegex(ValueError, "Invalid MXL container"):
+                _read_musicxml(path)
+
     def test_invalid_input_and_safe_output_name(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "score.mid"

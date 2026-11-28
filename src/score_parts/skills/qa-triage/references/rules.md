@@ -1,0 +1,1 @@
+E_PART_IDENTITY, E_PART_SET, E_PART_METADATA, E_MEASURE_COUNT and E_MEASURE_CONTENT are structural failures: layout cannot repair them. E_PAGE_LIMIT, edge_ink, tight_margin and sparse_last_page can justify layout exploration. Musical page turns, pitch-mode interpretation and symbol collisions are not checked. Human review remains required even when covered checks pass.

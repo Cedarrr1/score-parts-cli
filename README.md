@@ -72,3 +72,7 @@ python -m unittest discover -s tests -v
 ```
 
 See [release checks](RELEASE_CHECKLIST.md) for the remaining trial launch gates and third-party license notes. Source scores and generated parts are intentionally excluded from the repository.
+
+## Agent research CLI
+
+The independent verifier, bounded agent controller, three project skills and synthetic pilot are documented in [AGENTIC.md](docs/AGENTIC.md). Install `.[agent]` for real model calls; offline workflow/rule runs require no credentials. Agent receipts distinguish covered hard checks from human review, and musical page-turn safety remains unchecked.

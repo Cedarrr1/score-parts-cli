@@ -10,11 +10,12 @@ import urllib.request
 from pathlib import Path
 
 from .batch import read_manifest, save_manifest
+from .investigation import page_binding, region
 from .quality import render_page_png
 
 
-def review_page(batch_dir: Path, relative_pdf: str, page: int, *, endpoint: str,
-                trial_token: str, consent: bool) -> list[dict]:
+def request_page(batch_dir: Path, relative_pdf: str, page: int, *, endpoint: str,
+                trial_token: str, consent: bool, expected_binding=None, preview_png=None) -> dict:
     if not consent:
         raise ValueError("必须先明确同意上传所选页面")
     parsed = urllib.parse.urlparse(endpoint)
@@ -35,7 +36,12 @@ def review_page(batch_dir: Path, relative_pdf: str, page: int, *, endpoint: str,
     pdf_path = (batch_dir / relative_pdf).resolve()
     if not pdf_path.is_relative_to(batch_dir.resolve()):
         raise ValueError("所选 PDF 路径无效")
-    image = render_page_png(pdf_path, page)
+    binding = page_binding(batch_dir, score, part, page)
+    if expected_binding is not None and expected_binding != binding:
+        raise ValueError("所选页面在确认后已更改，请重新确认")
+    image = preview_png if preview_png is not None else render_page_png(pdf_path, page)
+    if binding != page_binding(batch_dir, score, part, page):
+        raise ValueError("PDF 在准备上传时已更改")
     body = json.dumps({
         "title": score["title"],
         "part": part["name"],
@@ -56,19 +62,42 @@ def review_page(batch_dir: Path, relative_pdf: str, page: int, *, endpoint: str,
     if not isinstance(result, dict) or not isinstance(result.get("findings"), list):
         raise RuntimeError("在线 AI 返回格式无效")
     findings = []
-    for item in result["findings"]:
+    for item in result["findings"][:20]:
         if not isinstance(item, dict):
             continue
         findings.append({
             "code": str(item.get("code", "ai_review"))[:80],
-            "severity": "review" if item.get("severity") not in {"warning", "review"} else item["severity"],
+            "severity": "review" if item.get("severity") not in ("warning", "review") else item["severity"],
             "message": str(item.get("message", "请人工检查"))[:500],
             "page": page,
             "evidence": str(item.get("evidence", ""))[:500],
             "source": "ai",
+            "binding": binding,
+            "region": region(item.get("region")),
+            "check": str(item.get("check", ""))[:500],
             "resolved": False,
         })
-    part["findings"].extend(findings)
-    manifest["ai_findings"].append({"file": relative_pdf, "page": page, "count": len(findings)})
+    return dict(binding=binding, findings=findings)
+
+
+def save_review(batch_dir, review):
+    manifest = read_manifest(batch_dir)
+    binding = review["binding"]
+    # Keep a versioned receipt even if a layout was withdrawn during the request.
+    manifest["ai_findings"].append(dict(file=binding["file"], page=binding["page"],
+                                        count=len(review["findings"]), **review))
+    for score in manifest["scores"]:
+        for selected in score["outputs"]:
+            part = selected
+            while part:
+                if part["file"] == binding["file"] and page_binding(batch_dir, score, part, binding["page"]) == binding:
+                    part["findings"].extend(review["findings"])
+                    break
+                part = part.get("previous_layout")
     save_manifest(batch_dir, manifest)
-    return findings
+
+
+def review_page(batch_dir, relative_pdf, page, **options):
+    review = request_page(batch_dir, relative_pdf, page, **options)
+    save_review(batch_dir, review)
+    return review["findings"]

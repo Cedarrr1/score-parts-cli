@@ -2,21 +2,26 @@
 
 from __future__ import annotations
 
+import json
 import os
+import tempfile
+from functools import partial
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QSettings, QThread, Signal
-from PySide6.QtGui import QFont, QFontDatabase, QPixmap
+from PySide6.QtCore import QTimer, Qt, QSettings, QThread, Signal
+from PySide6.QtGui import QColor, QFont, QFontDatabase, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QComboBox, QFileDialog, QFormLayout, QGroupBox,
+    QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QGroupBox,
     QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem,
     QMainWindow, QMessageBox, QProgressBar, QPushButton, QScrollArea,
     QSpinBox, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
-from .ai_client import review_page
-from .batch import collect_sources, make_bundle, read_manifest, run_batch, save_manifest
+from .ai_client import request_page, save_review
+from .investigation import digest, investigate, page_binding, region
+from .layout_agent import request_action, run_round
+from .batch import collect_sources, layout_candidate, make_bundle, read_manifest, run_batch, save_manifest
 from .engine import inspect_score
 from .quality import render_page_png
 
@@ -41,19 +46,34 @@ class BatchWorker(QThread):
             self.failed.emit(str(error))
 
 
+class LayoutWorker(QThread):
+    completed = Signal(object)
+    failed = Signal(str)
+
+    def __init__(self, work):
+        super().__init__()
+        self.work = work
+
+    def run(self):
+        try:
+            self.completed.emit(self.work())
+        except Exception as error:
+            self.failed.emit(str(error))
+
+
 class AiWorker(QThread):
     completed = Signal(object)
     failed = Signal(str)
 
-    def __init__(self, batch_dir, relative_pdf, page, endpoint, token):
+    def __init__(self, batch_dir, relative_pdf, page, endpoint, token, binding, png):
         super().__init__()
-        self.args = (batch_dir, relative_pdf, page, endpoint, token)
+        self.args = (batch_dir, relative_pdf, page, endpoint, token, binding, png)
 
     def run(self):
         try:
-            batch_dir, relative_pdf, page, endpoint, token = self.args
-            result = review_page(batch_dir, relative_pdf, page, endpoint=endpoint,
-                                 trial_token=token, consent=True)
+            batch_dir, relative_pdf, page, endpoint, token, binding, png = self.args
+            result = request_page(batch_dir, relative_pdf, page, endpoint=endpoint,
+                                 trial_token=token, consent=True, expected_binding=binding, preview_png=png)
             self.completed.emit(result)
         except Exception as error:
             self.failed.emit(str(error))
@@ -79,7 +99,7 @@ class MainWindow(QMainWindow):
         self.manifest: dict | None = None
         self.worker: QThread | None = None
         self.current_part: dict | None = None
-        self.ai_target: str | None = None
+        self.batch_sources = []
 
         root = QWidget()
         layout = QVBoxLayout(root)
@@ -95,6 +115,9 @@ class MainWindow(QMainWindow):
         import_bar.addWidget(add_files)
         import_bar.addWidget(add_folder)
         import_bar.addWidget(clear)
+        reopen = QPushButton("打开已有批次")
+        reopen.clicked.connect(self._open_batch)
+        import_bar.addWidget(reopen)
         import_bar.addStretch()
         layout.addLayout(import_bar)
 
@@ -104,6 +127,12 @@ class MainWindow(QMainWindow):
         self.import_tree.setColumnWidth(1, 100)
         self.import_tree.setMinimumHeight(170)
         layout.addWidget(self.import_tree)
+        self.selection_summary = QLabel("已选 0 个声部")
+        self.selection_summary.setWordWrap(True)
+        layout.addWidget(self.selection_summary)
+        self.import_tree.itemChanged.connect(self._selection_changed)
+        self.import_tree.model().rowsInserted.connect(self._selection_changed)
+        self.import_tree.model().modelReset.connect(self._selection_changed)
 
         settings_box = QGroupBox("交付规则")
         form = QFormLayout(settings_box)
@@ -155,11 +184,23 @@ class MainWindow(QMainWindow):
         self.findings_list = QListWidget()
         self.findings_list.currentItemChanged.connect(self._select_finding)
         left_layout.addWidget(self.findings_list, 1)
+        action = QPushButton("调查此疑点")
+        action.clicked.connect(self._investigate)
+        left_layout.addWidget(action)
         resolved = QPushButton("标记选中疑点为已处理")
         resolved.clicked.connect(self._resolve_finding)
         left_layout.addWidget(resolved)
+        layout_button = QPushButton("单声部重排与对照")
+        layout_button.clicked.connect(self._compare_layout)
+        left_layout.addWidget(layout_button)
+        undo_button = QPushButton("撤回选中声部的重排")
+        undo_button.clicked.connect(self._undo_layout)
+        left_layout.addWidget(undo_button)
         report = QPushButton("打开本地报告")
         report.clicked.connect(self._open_report)
+        agent = QPushButton("用自然语言调整")
+        agent.clicked.connect(self._layout_agent)
+        left_layout.addWidget(agent)
         left_layout.addWidget(report)
         self.bundle_button = QPushButton("人工审阅后打包交付")
         self.bundle_button.clicked.connect(self._bundle)
@@ -174,35 +215,32 @@ class MainWindow(QMainWindow):
         self.page_spin.setRange(1, 1)
         self.page_spin.valueChanged.connect(self._show_page)
         page_row.addWidget(self.page_spin)
+        self.zoom = QComboBox()
+        for width in (650, 850, 1100, 1450):
+            self.zoom.addItem(f"{round(width / 850 * 100)}%", width)
+        self.zoom.setCurrentIndex(1)
+        self.zoom.currentIndexChanged.connect(self._show_page)
+        page_row.addWidget(self.zoom)
+        open_pdf = QPushButton("打开 PDF")
+        open_pdf.clicked.connect(self._open_pdf)
+        page_row.addWidget(open_pdf)
+        self.ai_button = QCheckBox("AI 检查此页")
+        self.ai_button.clicked.connect(self._ai_review)
+        page_row.addWidget(self.ai_button)
+        ai_settings = QPushButton("AI 设置")
+        ai_settings.clicked.connect(self._ai_settings)
+        page_row.addWidget(ai_settings)
         page_row.addStretch()
         right_layout.addLayout(page_row)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         self.preview = QLabel("生成后可逐页预览")
         self.preview.setAlignment(Qt.AlignHCenter | Qt.AlignTop)
+        self.page_scroll = scroll
         scroll.setWidget(self.preview)
         right_layout.addWidget(scroll, 1)
-        ai_box = QGroupBox("可选在线 AI 检查 · 仅上传当前页面 PNG、曲名、声部和页码")
-        ai_form = QFormLayout(ai_box)
-        self.endpoint_edit = QLineEdit(self.settings.value("ai_endpoint", os.environ.get("SCORE_PARTS_AI_URL", "")))
-        self.endpoint_edit.setPlaceholderText("https://你的试用服务地址")
-        self.token_edit = QLineEdit()
-        self.token_edit.setEchoMode(QLineEdit.Password)
-        self.token_edit.setPlaceholderText("试用令牌（本次使用，不保存）")
-        self.consent = QCheckBox("我同意上传当前选定页面用于 AI 检查")
-        privacy_note = QLabel(
-            "试用服务仅保存额度计数，不保存页面图像；图像会交由模型服务商处理。"
-            "启用前请向试用服务运营方确认模型服务商及其保存政策。"
-        )
-        privacy_note.setWordWrap(True)
-        self.ai_button = QPushButton("检查此页")
-        self.ai_button.clicked.connect(self._ai_review)
-        ai_form.addRow("服务地址", self.endpoint_edit)
-        ai_form.addRow("试用令牌", self.token_edit)
-        ai_form.addRow(privacy_note)
-        ai_form.addRow(self.consent)
-        ai_form.addRow(self.ai_button)
-        right_layout.addWidget(ai_box)
+        self.ai_endpoint = os.environ.get("SCORE_PARTS_AI_URL") or self.settings.value("ai_endpoint", "")
+        self.ai_token = os.environ.get("SCORE_PARTS_AI_TRIAL_TOKEN", "")
         splitter.addWidget(right)
         splitter.setSizes([390, 790])
 
@@ -278,6 +316,20 @@ class MainWindow(QMainWindow):
             if item.childCount():
                 item.setExpanded(True)
 
+    def _selection_changed(self, *_args):
+        groups = []
+        count = 0
+        for i in range(self.import_tree.topLevelItemCount()):
+            item = self.import_tree.topLevelItem(i)
+            names = [item.child(j).text(0) for j in range(item.childCount())
+                     if item.child(j).checkState(0) == Qt.Checked]
+            count += len(names)
+            if names:
+                groups.append(item.text(0).split("  ·  ")[0] + "：" + "、".join(names))
+        summary = "；".join(groups)
+        self.selection_summary.setText(f"已选 {count} 个声部 · {summary[:160]}")
+        self.selection_summary.setToolTip(summary)
+
     def _run_batch(self):
         paths, selected = [], {}
         for index in range(self.import_tree.topLevelItemCount()):
@@ -303,6 +355,7 @@ class MainWindow(QMainWindow):
         self.progress.setRange(0, len(paths))
         self.progress.setValue(0)
         self.worker = BatchWorker(paths, output, selected, self.scale_spin.value(), self.pattern_edit.text())
+        self.batch_sources = paths
         self.worker.progress.connect(self._progress)
         self.worker.completed.connect(self._batch_done)
         self.worker.failed.connect(self._worker_error)
@@ -323,6 +376,31 @@ class MainWindow(QMainWindow):
     def _worker_error(self, message):
         self.status.setText(message)
         QMessageBox.critical(self, "处理失败", message)
+
+    def _open_batch(self):
+        if self.worker and self.worker.isRunning():
+            return
+        path, _ = QFileDialog.getOpenFileName(self, "打开批次清单", "", "manifest.json (manifest.json)")
+        if path:
+            try:
+                batch = Path(path).parent
+                read_manifest(batch)
+                self.batch_dir = batch
+                self.batch_sources = []
+                self._reload_results()
+            except Exception as error:
+                self._worker_error(str(error))
+
+    def _source(self, score):
+        for source in self.batch_sources:
+            if source.name == score["source"] and source.is_file():
+                from .investigation import digest
+                if not score.get("source_sha256") or digest(source) == score["source_sha256"]:
+                    return source
+        path, _ = QFileDialog.getOpenFileName(self, "选择该批次的原始总谱", "", "总谱 (*.xml *.musicxml *.mxl)")
+        if path:
+            self.batch_sources.append(Path(path))
+            return Path(path)
 
     def _reload_results(self):
         self.manifest = read_manifest(self.batch_dir)
@@ -365,9 +443,12 @@ class MainWindow(QMainWindow):
         for index, issue in enumerate(self.current_part["findings"]):
             prefix = "AI 建议" if issue["source"] == "ai" else "程序检查"
             text = f"{prefix} · {issue['severity']} · 第 {issue['page'] or '?'} 页 · {issue['message']}"
+            if issue["source"] == "ai" and not region(issue.get("region")):
+                text += " · 仅有页码"
             if issue["resolved"]:
                 text += "  ✓ 已处理"
             item = QListWidgetItem(text)
+            item.setToolTip("\n".join(filter(None, (issue.get("evidence"), issue.get("check")))))
             item.setData(Qt.UserRole, index)
             self.findings_list.addItem(item)
 
@@ -376,18 +457,178 @@ class MainWindow(QMainWindow):
             page = self.current_part["findings"][item.data(Qt.UserRole)].get("page")
             if page:
                 self.page_spin.setValue(page)
+                self._show_page()
 
     def _show_page(self):
         if not self.current_part or not self.batch_dir:
             return
         try:
-            image = render_page_png(self.batch_dir / self.current_part["file"], self.page_spin.value(), width=850)
+            image = render_page_png(self.batch_dir / self.current_part["file"], self.page_spin.value(), width=self.zoom.currentData())
             pixmap = QPixmap()
             pixmap.loadFromData(image)
+            item = self.findings_list.currentItem()
+            box = None
+            if item:
+                issue = self.current_part["findings"][item.data(Qt.UserRole)]
+                if issue.get("page") == self.page_spin.value():
+                    bound = issue.get("binding")
+                    score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+                    if not bound or bound == page_binding(self.batch_dir, score, self.current_part, issue["page"]):
+                        box = region(issue.get("region"))
+            if box:
+                x, y, right, bottom = [round(v * n) for v,n in zip(box,(pixmap.width(),pixmap.height())*2)]
+                painter = QPainter(pixmap)
+                painter.setPen(QPen(QColor("#d84b18"), 3))
+                painter.drawRect(x, y, right-x, bottom-y)
+                painter.end()
+                QTimer.singleShot(0, lambda: self.page_scroll.ensureVisible(
+                    max(0,(self.preview.width()-pixmap.width())//2)+(x+right)//2, (y+bottom)//2))
             self.preview.setPixmap(pixmap)
             self.preview.resize(pixmap.size())
         except Exception as error:
             self.preview.setText(f"无法预览：{error}")
+
+    def _investigate(self):
+        item = self.findings_list.currentItem()
+        if not item or not self.current_part:
+            QMessageBox.information(self, "调查此疑点", "请先选中一条疑点。")
+            return
+        issue = self.current_part["findings"][item.data(Qt.UserRole)]
+        score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+        try:
+            source = self._source(score)
+            QApplication.setOverrideCursor(Qt.WaitCursor)
+            try:
+                path, report = investigate(self.batch_dir, score, self.current_part, issue, source)
+            finally:
+                QApplication.restoreOverrideCursor()
+            if report.get("region") and not report.get("context"):
+                issue["region"] = report["region"]
+            if not score.get("source_sha256") and report.get("events"):
+                score["source_sha256"] = report["binding"]["source_sha256"]
+            if report.get("events") and (not issue.get("binding") or not issue["binding"].get("source_sha256")):
+                issue["binding"] = report["binding"]
+            issue["investigation"] = path.relative_to(self.batch_dir.resolve()).as_posix()
+            save_manifest(self.batch_dir, self.manifest)
+            self._show_page()
+            context = report.get("context")
+            if context:
+                selected = self._investigation_context(path, report)
+                if selected is not None:
+                    followup = dict(issue, measure_index=selected, selection_source="user",
+                                    parent_investigation=issue["investigation"])
+                    QApplication.setOverrideCursor(Qt.WaitCursor)
+                    try:
+                        path, report = investigate(self.batch_dir, score, self.current_part, followup, source)
+                    finally:
+                        QApplication.restoreOverrideCursor()
+                    issue["investigation_followup"] = path.relative_to(self.batch_dir.resolve()).as_posix()
+                    save_manifest(self.batch_dir, self.manifest)
+                else:
+                    return
+            dialog = QMessageBox(self)
+            dialog.setWindowTitle("调查此疑点")
+            dialog.setText(report["verdict"] + " · " + report["reason"])
+            dialog.setInformativeText(f"第 {issue.get('page')} 页 · 小节 {report.get('measure_number', '待定位')}\n{path}")
+            crop = path.parent / "final.png"
+            if crop.exists():
+                dialog.setIconPixmap(QPixmap(str(crop)).scaledToWidth(320, Qt.SmoothTransformation))
+            candidate = None
+            if report.get("region") and issue.get("code") in {"page_turn_review", "sparse_last_page", "tight_margin", "dense_layout"}:
+                candidate = dialog.addButton("比较排版候选", QMessageBox.ActionRole)
+            folder = dialog.addButton("查看证据文件", QMessageBox.ActionRole)
+            dialog.addButton(QMessageBox.Close)
+            dialog.exec()
+            if dialog.clickedButton() == folder:
+                os.startfile(path.parent)
+            elif candidate and dialog.clickedButton() == candidate:
+                self._compare_layout(investigation=True)
+        except Exception as error:
+            self._worker_error(str(error))
+
+    def _investigation_context(self, path, report):
+        context = report["context"]
+        dialog = QDialog(self)
+        dialog.setWindowTitle("调查此疑点")
+        layout = QVBoxLayout(dialog)
+        summary = QLabel(report["verdict"] + " · " + report["reason"])
+        summary.setWordWrap(True)
+        layout.addWidget(summary)
+        candidates = None
+        if context["type"] == "page_turn":
+            images = QHBoxLayout()
+            layout.addLayout(images)
+            for item in context["pages"]:
+                column = QVBoxLayout()
+                images.addLayout(column)
+                numbers = [m["measure_number"] or str(m["measure_index"]) for m in item["measures"]]
+                suffix = "页末" if item is context["pages"][0] else "页首"
+                column.addWidget(QLabel(f"第 {item['page']} 页 · {suffix} · 小节 " + "、".join(numbers)))
+                picture = QLabel()
+                picture.setPixmap(QPixmap(str(path.parent / item["file"])).scaledToWidth(
+                    420, Qt.SmoothTransformation))
+                column.addWidget(picture)
+            for m in context.get("boundary_measures", []):
+                words = " · " + "、".join(m["words"]) if m["words"] else ""
+                layout.addWidget(QLabel(f"小节 {m['number']} · 实音 {m['pitched']} · 休止 {m['rests']}"
+                                        f" · 延音标记 {m['ties']}{words}"))
+            if context.get("timing_reason"):
+                tempo = context["last_encoded_quarter_bpm"]
+                seconds = context["rest_seconds"]
+                timing = f"四分音符速度 {tempo} bpm · " if tempo else ""
+                if seconds is not None:
+                    timing += f"交界显式休止约 {seconds} 秒 · "
+                label = QLabel(timing + context["timing_reason"])
+                label.setWordWrap(True)
+                layout.addWidget(label)
+        else:
+            items = context["measures"]
+            previews = QHBoxLayout()
+            layout.addLayout(previews)
+            for name, file in [("原提示区域", "final.png"), ("候选小节", None)]:
+                column = QVBoxLayout()
+                previews.addLayout(column)
+                column.addWidget(QLabel(name))
+                picture = QLabel()
+                column.addWidget(picture)
+                if file and (path.parent / file).exists():
+                    picture.setPixmap(QPixmap(str(path.parent / file)).scaledToWidth(
+                        360, Qt.SmoothTransformation))
+            if items:
+                candidates = QComboBox()
+                for m in items:
+                    staff = "、".join(map(str, m["overlapping_staves"])) or "谱表间"
+                    number = m["measure_number"] or str(m["measure_index"])
+                    candidates.addItem(f"谱行 {m['system'] or '?'} · 小节 {number}"
+                                       f"（源谱序号 {m['measure_index']}） · 谱表 {staff}",
+                                       m["measure_index"])
+                def show_candidate(index):
+                    picture.setPixmap(QPixmap(str(path.parent / items[index]["file"])).scaledToWidth(
+                        360, Qt.SmoothTransformation))
+                candidates.currentIndexChanged.connect(show_candidate)
+                show_candidate(0)
+                layout.addWidget(candidates)
+        buttons = QDialogButtonBox(QDialogButtonBox.Close)
+        buttons.rejected.connect(dialog.reject)
+        folder = buttons.addButton("查看证据文件", QDialogButtonBox.ActionRole)
+        folder.clicked.connect(lambda: os.startfile(path.parent))
+        if candidates is not None:
+            choose = buttons.addButton("核查所选小节", QDialogButtonBox.AcceptRole)
+            choose.clicked.connect(dialog.accept)
+        elif context["type"] == "page_turn" and context["pages"]:
+            compare = buttons.addButton("比较排版候选", QDialogButtonBox.ActionRole)
+            compare.clicked.connect(lambda: dialog.done(2))
+        agent = buttons.addButton("用自然语言调整", QDialogButtonBox.ActionRole)
+        agent.clicked.connect(lambda: dialog.done(3))
+        layout.addWidget(buttons)
+        action = dialog.exec()
+        if action == 2:
+            self._compare_layout(investigation=True)
+        elif action == 3:
+            self._layout_agent()
+        if action == QDialog.Accepted and candidates is not None:
+            return candidates.currentData()
+        return None
 
     def _resolve_finding(self):
         item = self.findings_list.currentItem()
@@ -397,40 +638,270 @@ class MainWindow(QMainWindow):
         save_manifest(self.batch_dir, self.manifest)
         self._list_findings()
 
+    def _open_pdf(self):
+        if not self.current_part or not self.batch_dir:
+            self.status.setText("请先在交付结果中选择声部。")
+            return
+        path = (self.batch_dir / self.current_part["file"]).resolve()
+        if not path.is_relative_to(self.batch_dir.resolve()) or not path.is_file():
+            self._worker_error("当前分谱 PDF 不可用")
+            return
+        try:
+            os.startfile(path)
+        except OSError as error:
+            self._worker_error(str(error))
+
+    def _ai_settings(self):
+        dialog = QDialog(self)
+        dialog.setWindowTitle("AI 服务设置")
+        form = QFormLayout(dialog)
+        endpoint = QLineEdit(self.ai_endpoint)
+        token = QLineEdit(self.ai_token)
+        token.setEchoMode(QLineEdit.Password)
+        form.addRow("服务地址", endpoint)
+        form.addRow("试用令牌（本次会话）", token)
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        if dialog.exec() == QDialog.Accepted:
+            self.ai_endpoint = endpoint.text().strip()
+            self.ai_token = token.text().strip()
+            self.settings.setValue("ai_endpoint", self.ai_endpoint)
+
     def _ai_review(self):
+        self.ai_button.setChecked(False)
         if not self.current_part or not self.batch_dir:
             QMessageBox.information(self, "选择页面", "请先选择一份 PDF 和页码。")
             return
-        if not self.consent.isChecked():
-            QMessageBox.warning(self, "需要同意", "请先明确勾选同意上传当前选定页面。")
+        if not self.ai_endpoint.strip() or not self.ai_token.strip():
+            page = self.page_spin.value()
+            indices = [i for i,f in enumerate(self.current_part["findings"]) if f.get("page")==page]
+            if indices:
+                self.findings_list.setCurrentRow(indices[0])
+            self.status.setText(f"第 {page} 页有 {len(indices)} 条已有提示。配置服务地址和令牌后可在线检查。")
             return
         page = self.page_spin.value()
-        response = QMessageBox.question(
-            self, "确认上传此页", f"将仅上传当前 PDF 的第 {page} 页 PNG，以及曲名、声部和页码。原始总谱不会上传。继续吗？")
-        if response != QMessageBox.Yes:
+        score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+        try:
+            binding = page_binding(self.batch_dir, score, self.current_part, page)
+            png = render_page_png(self.batch_dir / self.current_part["file"], page)
+            if binding != page_binding(self.batch_dir, score, self.current_part, page):
+                raise ValueError("PDF 已变化，请重新检查")
+        except Exception as error:
+            self._worker_error(str(error))
             return
-        self.settings.setValue("ai_endpoint", self.endpoint_edit.text())
+        confirm = QMessageBox(self)
+        confirm.setWindowTitle("确认上传此页")
+        confirm.setText(f"上传这张 PNG、曲名 {score['title']}、声部 {self.current_part['name']} 和页码 {page}？")
+        thumb = QPixmap()
+        thumb.loadFromData(png)
+        confirm.setIconPixmap(thumb.scaledToHeight(360, Qt.SmoothTransformation))
+        confirm.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
+        confirm.setDefaultButton(QMessageBox.No)
+        if confirm.exec() != QMessageBox.Yes:
+            return
         self.ai_button.setEnabled(False)
         self.run_button.setEnabled(False)
-        self.consent.setChecked(False)
-        self.ai_target = self.current_part["file"]
-        self.worker = AiWorker(self.batch_dir, self.ai_target, page,
-                               self.endpoint_edit.text(), self.token_edit.text())
+        self.worker = AiWorker(self.batch_dir, self.current_part["file"], page,
+                               self.ai_endpoint, self.ai_token, binding, png)
         self.worker.completed.connect(self._ai_done)
         self.worker.failed.connect(self._worker_error)
         self.worker.finished.connect(lambda: (self.ai_button.setEnabled(True), self.run_button.setEnabled(True)))
         self.worker.start()
 
-    def _ai_done(self, suggestions):
-        relative = self.ai_target
-        self.manifest = read_manifest(self.batch_dir)
-        for score in self.manifest["scores"]:
-            for part in score["outputs"]:
-                if part["file"] == relative:
-                    self.current_part = part
-                    self._list_findings()
-                    self.status.setText(f"AI 检查完成：{len(suggestions)} 项建议。请人工判断。")
+    def _ai_done(self, review):
+        try:
+            save_review(self.batch_dir, review)
+            self.manifest = read_manifest(self.batch_dir)
+            if self.current_part:
+                selected = self.current_part["file"]
+                self.current_part = next(p for s in self.manifest["scores"] for p in s["outputs"]
+                                         if p["file"] == selected)
+                self._list_findings()
+                self._show_page()
+            self.status.setText(f"第 {review['binding']['page']} 页检查完成，{len(review['findings'])} 条建议已归档。")
+        except Exception as error:
+            self._worker_error(str(error))
+
+    def _replace_layout(self, score, replacement):
+        row = self.result_list.currentRow()
+        score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+        score["outputs"][score["outputs"].index(self.current_part)] = replacement
+        self.manifest["reviewed"] = False
+        save_manifest(self.batch_dir, self.manifest)
+        self._reload_results()
+        self.result_list.setCurrentRow(row)
+
+    def _undo_layout(self):
+        if not self.current_part or "previous_layout" not in self.current_part:
+            return
+        score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+        self._replace_layout(score, self.current_part["previous_layout"])
+
+    def _layout_agent(self):
+        if not self.current_part or (self.worker and self.worker.isRunning()):
+            return
+        if not self.ai_endpoint or not self.ai_token:
+            self._ai_settings()
+            if not self.ai_endpoint or not self.ai_token:
+                return
+        batch = self.batch_dir.resolve()
+        original = self.current_part
+        score = next(record for record in self.manifest["scores"] if original in record["outputs"])
+        source = self._source(score)
+        if source is None:
+            return
+        page = self.page_spin.value()
+        binding = page_binding(batch, score, original, page)
+        history = []
+        rounds = []
+        candidate = None
+        session_file = None
+        worker = None
+        class LayoutDialog(QDialog):
+            def reject(self):
+                if not worker or not worker.isRunning():
+                    super().reject()
+
+        dialog = LayoutDialog(self)
+        dialog.setWindowTitle("用自然语言调整 · " + original["name"])
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel(f"当前第 {page} 页 · {original['pages']} 页"))
+        feedback = QLineEdit()
+        feedback.setPlaceholderText("例如：保持页数和谱表大小，把翻页移到共同休止处")
+        layout.addWidget(feedback)
+        status = QLabel("反馈和小节摘要由已配置的 AI 服务处理，PDF 在本机试排。")
+        status.setWordWrap(True)
+        layout.addWidget(status)
+        buttons = QDialogButtonBox(QDialogButtonBox.Close)
+        buttons.rejected.connect(dialog.reject)
+        send = buttons.addButton("试排", QDialogButtonBox.ActionRole)
+        original_pdf = buttons.addButton("打开原版 PDF", QDialogButtonBox.ActionRole)
+        preview = buttons.addButton("打开候选 PDF", QDialogButtonBox.ActionRole)
+        adopt = buttons.addButton("采用候选", QDialogButtonBox.AcceptRole)
+        preview.setEnabled(False)
+        adopt.setEnabled(False)
+        original_pdf.clicked.connect(lambda: os.startfile(batch / original["file"]))
+        preview.clicked.connect(lambda: os.startfile(batch / candidate["file"]))
+
+        def finished(result):
+            nonlocal candidate
+            rounds.append(result)
+            session_file.write_text(json.dumps({"binding": binding, "feedback": history, "rounds": rounds},
+                                               ensure_ascii=False, indent=2), encoding="utf8")
+            if result["candidate"]:
+                candidate = result["candidate"]
+            summary = result["message"]
+            failed = [step["result"]["error"] for step in result["observations"] if "error" in step["result"]]
+            if failed:
+                summary += "\n试排反馈 · " + failed[-1]
+            if candidate:
+                metrics = candidate["layout_metrics"]
+                starts = "、".join(str(p[0][0]) for p in metrics["pages"][1:])
+                summary += (f"\n候选 {candidate['pages']} 页 · 谱表 {metrics['staff_mm']:.2f} mm"
+                            f" · 分页起始源序号 {starts or '无'}")
+            status.setText(summary)
+            preview.setEnabled(candidate is not None)
+            adopt.setEnabled(candidate is not None)
+
+        def start():
+            nonlocal worker, session_file
+            value = feedback.text().strip()
+            if not value or (worker and worker.isRunning()):
+                return
+            if session_file is None:
+                session_file = Path(tempfile.mkdtemp(prefix="layout-session-", dir=batch)) / "session.json"
+            history.append(value[:2000])
+            feedback.clear()
+            status.setText("正在调查和试排…")
+            send.setEnabled(False)
+            adopt.setEnabled(False)
+            work = partial(run_round, batch, source, score, original, candidate or original, page,
+                           history.copy(), partial(request_action, self.ai_endpoint, self.ai_token),
+                           baseline=rounds[0]["baseline"] if rounds else None)
+            worker = LayoutWorker(work)
+            worker.completed.connect(finished)
+            worker.failed.connect(status.setText)
+            close = buttons.button(QDialogButtonBox.Close)
+            close.setEnabled(False)
+            worker.finished.connect(lambda: (send.setEnabled(True), close.setEnabled(True),
+                                               adopt.setEnabled(candidate is not None)))
+            worker.start()
+
+        send.clicked.connect(start)
+        adopt.clicked.connect(dialog.accept)
+        layout.addWidget(buttons)
+        action = dialog.exec()
+        if worker and worker.isRunning():
+            worker.wait()
+        if action != QDialog.Accepted or candidate is None:
+            return
+        if (self.batch_dir.resolve() != batch or self.current_part != original
+                or page_binding(batch, score, original, page) != binding
+                or digest(batch / candidate["file"]) != candidate["layout_metrics"]["pdf_sha256"]):
+            self._worker_error("当前声部或 PDF 已变化，请重新比较候选")
+            return
+        candidate["layout_session"] = session_file.relative_to(batch).as_posix()
+        candidate["previous_layout"] = original
+        self._replace_layout(score, candidate)
+
+    def _compare_layout(self, checked=False, *, investigation=False):
+        if not self.current_part or (isinstance(self.worker, BatchWorker) and self.worker.isRunning()):
+            return
+        score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
+        scale, ok = QInputDialog.getInt(self, "单声部重排", "谱面比例", 65, 25, 100)
+        if not ok:
+            return
+        margin, ok = QInputDialog.getInt(self, "单声部重排", "左右页边距（毫米）", 12, 6, 30)
+        if not ok:
+            return
+        try:
+            source = self._source(score)
+            if not source:
+                return
+            if investigation:
+                budget = self.manifest.setdefault("investigation_renders", {})
+                key = page_binding(self.batch_dir, score, self.current_part, 1)["pdf_sha256"]
+                used = budget.get(key, 0) + len(self.current_part.get("layout_attempts", []))
+                if used >= 2:
+                    self.status.setText("该版声部已用完两次候选试排，保留当前 PDF。")
                     return
+                budget[key] = budget.get(key, 0) + 1
+                save_manifest(self.batch_dir, self.manifest)
+            candidate = layout_candidate(self.batch_dir, source, score, self.current_part, scale, margin)
+            dialog = QDialog(self)
+            dialog.setWindowTitle(self.current_part["name"])
+            form = QVBoxLayout(dialog)
+            columns = QHBoxLayout()
+            form.addLayout(columns)
+            for title, part in [("当前版", self.current_part), ("候选版", candidate)]:
+                column = QVBoxLayout()
+                columns.addLayout(column)
+                column.addWidget(QLabel(f"{title} · {part['pages']} 页"))
+                pages = QComboBox()
+                pages.addItems([f"第 {n + 1} 页" for n in range(part["pages"])])
+                column.addWidget(pages)
+                label = QLabel()
+                column.addWidget(label)
+                def show(index, target=label, pdf=self.batch_dir / part["file"]):
+                    pixmap = QPixmap()
+                    pixmap.loadFromData(render_page_png(pdf, index + 1, width=400))
+                    target.setPixmap(pixmap)
+                show(0)
+                pages.currentIndexChanged.connect(show)
+            for issue in candidate["findings"]:
+                form.addWidget(QLabel(issue["message"]))
+            buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+            buttons.button(QDialogButtonBox.Ok).setText("接受候选")
+            buttons.accepted.connect(dialog.accept)
+            buttons.rejected.connect(dialog.reject)
+            form.addWidget(buttons)
+            if dialog.exec() == QDialog.Accepted:
+                candidate["previous_layout"] = self.current_part
+                self._replace_layout(score, candidate)
+        except Exception as error:
+            self._worker_error(str(error))
 
     def _open_report(self):
         if not self.batch_dir:
@@ -442,7 +913,16 @@ class MainWindow(QMainWindow):
     def _bundle(self):
         if not self.batch_dir:
             return
-        response = QMessageBox.question(self, "确认人工审阅", "请确认已查看总谱和分谱的关键页面。未处理的疑点仍会保留在报告中。现在打包吗？")
+        groups = []
+        count = pages = 0
+        for score in self.manifest["scores"]:
+            parts = score["outputs"]
+            count += len(parts)
+            pages += sum(part["pages"] for part in parts)
+            groups.append(score["title"] + "：" + "、".join(p["name"] for p in parts))
+        summary = "\n".join(groups)
+        response = QMessageBox.question(self, "确认人工审阅",
+            f"{summary}\n共 {count} 份 PDF，{pages} 页。已审阅并打包？")
         if response == QMessageBox.Yes:
             try:
                 destination = make_bundle(self.batch_dir, confirm_review=True)

@@ -17,6 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+agent = ["openai>=1.75,<3"]
 desktop = ["PySide6-Essentials>=6.7,<7"]
 service = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "openai>=1.75,<3"]
 build = ["PyInstaller>=6.0,<7"]
@@ -24,7 +25,14 @@ build = ["PyInstaller>=6.0,<7"]
 [project.scripts]
 score-parts = "score_parts.cli:main"
 score-parts-batch = "score_parts.batch_cli:main"
+score-parts-verify = "score_parts.verifier:main"
+score-parts-agent = "score_parts.agent:main"
+score-parts-agent-bundle = "score_parts.agent_bundle:main"
+score-parts-bench = "score_parts.benchmark:main"
 score-parts-desktop = "score_parts.desktop:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+score_parts = ["skills/*/SKILL.md", "skills/*/references/*.md"]

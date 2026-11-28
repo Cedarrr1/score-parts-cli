@@ -32,6 +32,21 @@ if "--self-test" in sys.argv:
         report = check_pdf(part, "Package test", "Violin", 1)
         if report["pages"] < 1 or any(item["severity"] == "error" for item in report["findings"]):
             raise RuntimeError("Packaged conversion self-test failed")
+    if len(sys.argv) > 2:
+        from score_parts.batch import run_batch, read_manifest
+        source, output = map(Path, sys.argv[2:4])
+        ids = sys.argv[4:]
+        batch = run_batch([source], output, selected={str(source.resolve()): ids})
+        score = read_manifest(batch)["scores"][0]
+        if score["status"] != "completed" or set(ids) != {p["id"] for p in score["outputs"]}:
+            raise RuntimeError(score.get("error") or "Requested parts missing")
+        window._batch_done(str(batch))
+        for row in range(window.result_list.count()):
+            window.result_list.setCurrentRow(row)
+            for page in range(1, window.current_part["pages"] + 1):
+                window.page_spin.setValue(page)
+                if window.preview.pixmap().isNull():
+                    raise RuntimeError("Packaged page preview failed")
     window.close()
 else:
     from score_parts.desktop import main

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pypdf import PdfWriter
+from pypdf import PdfReader, PdfWriter
 
 from score_parts.ai_client import review_page
 from score_parts.batch import make_bundle, read_manifest, run_batch
@@ -70,6 +70,51 @@ class ProductTests(unittest.TestCase):
             self.assertEqual([part["expected_measures"] for part in parts], [2, 1])
             self.assertNotEqual(parts[0]["file"], parts[1]["file"])
 
+    def test_part_label_matches_filename_and_is_rendered_once(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            cases = (
+                ("1 2", "Violin 1 2"),
+                ("Trombone 3 &amp;amp;\nBass Trombone", "Trombone 3 & Bass Trombone"),
+            )
+            for index, (raw, expected) in enumerate(cases):
+                with self.subTest(label=raw):
+                    source = home / f"case-{index}.musicxml"
+                    source.write_text(MINIMAL.replace("<part-name>Violin</part-name>",
+                                                      f"<part-name>{raw}</part-name>"), encoding="utf-8")
+                    batch = run_batch([source], home / "deliveries")
+                    part = read_manifest(batch)["scores"][0]["outputs"][0]
+                    pdf = batch / part["file"]
+                    self.assertEqual(part["name"], expected)
+                    self.assertIn(expected, pdf.name)
+                    text = PdfReader(pdf).pages[0].extract_text()
+                    self.assertEqual(text.count(expected), 1)
+                    self.assertNotIn("&amp;", text)
+                    if index == 1:
+                        self.assertEqual(text.count("Bass Trombone"), 1)
+                    self.assertNotIn("missing_part_name", {item["code"] for item in part["findings"]})
+
+    def test_standalone_part_renders_staff_hidden_in_full_score(self):
+        from score_parts import engine
+
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            source = home / "cutaway.musicxml"
+            source.write_text(MINIMAL.replace(
+                "</clef></attributes>",
+                '</clef><staff-details print-object="no"/></attributes>',
+                1,
+            ), encoding="utf-8")
+            raw = source.read_bytes()
+            with patch.object(engine, "_pdf_from_svg", wraps=engine._pdf_from_svg) as render:
+                convert(source, home / "parts")
+            self.assertEqual(source.read_bytes(), raw)
+            self.assertIn(b'print-object="no"', _single_part(_read_musicxml(source), "P1"))
+            svg = _read_musicxml_from_bytes(render.call_args.args[0].encode("utf-8"))
+            staves = [e for e in svg.iter() if e.get("class") == "staff"]
+            self.assertTrue(staves)
+            self.assertTrue(all(e.get("visibility") != "hidden" for e in staves))
+
     def test_blank_page_and_explicit_ai_consent(self):
         with tempfile.TemporaryDirectory() as temp:
             pdf = Path(temp) / "blank.pdf"
@@ -92,6 +137,7 @@ class ProductTests(unittest.TestCase):
                         "outputs": [{"id": "P1", "name": "Violin", "file": "Violin.pdf", "pages": 1,
                                      "expected_measures": 1, "findings": []}]}]}
             (batch / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (batch / "Violin.pdf").write_bytes(b"pdf fixture")
             captured = {}
 
             def urlopen(request, timeout):

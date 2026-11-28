@@ -1,0 +1,1 @@
+The input is score-partwise MusicXML or MXL. A declared part ID is the extraction unit; multiple staves inside it remain together. Preserve all musical content and instrument metadata. Use extract_part, render_part and verify_part. A part name alone need not be unique. Missing or duplicate IDs are structural errors.
