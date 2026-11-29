@@ -142,7 +142,7 @@ class LayoutAgentFeedbackTests(unittest.TestCase):
                 mock.patch.object(layout_agent, "digest", return_value="x"), \
                 mock.patch.object(layout_agent.shutil, "rmtree", return_value=None):
             current = {"id": "P1", "file": "x.pdf", "pages": 2, "layout": None,
-                       "scale": 70, "margin_mm": 12}
+                       "scale": 70, "margin_mm": 12, "findings": list(base_findings)}
             return layout_agent._render(Path("."), Path("s.musicxml"), {"title": "t"},
                                         current, metrics, base, self.measures(8),
                                         {"page": 1, "break_before": 5})

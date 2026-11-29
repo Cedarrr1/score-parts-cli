@@ -262,7 +262,10 @@ def _render(batch, source, score, current, metrics, base, measures, args, *, min
         if height is None or base["staff_mm"] is None or height < base["staff_mm"] - .03:
             raise ValueError("试排缩小了实际谱表高度或无法测量")
         blocking = {"edge_ink", "measure_visibility", "measure_mapping"}
-        inherited = sum(1 for f in base.get("findings") or [] if f.get("code") in blocking)
+        inherited_findings = current.get("findings")
+        if inherited_findings is None:
+            inherited_findings = base.get("findings") or []
+        inherited = sum(1 for f in inherited_findings if f.get("code") in blocking)
         current_issues = sum(1 for f in candidate["findings"] if f.get("code") in blocking)
         if current_issues > inherited:
             raise ValueError(f"试排新增了 {current_issues - inherited} 条可见性、映射或裁切疑点"
