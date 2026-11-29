@@ -1,45 +1,188 @@
-"""Approval tools (C3): unavailable until W3, fail closed."""
+"""W3 approval-gated tools: adopt a candidate and bundle a delivery archive.
+
+These are ``approve`` tools: the gateway verifies a single-use HMAC approval
+token *before* the handler runs, and consumes the token only on success.  The
+handler itself never sees the token or the session secret.
+"""
 
 from __future__ import annotations
 
+import copy
+import zipfile
+from pathlib import Path
 from typing import Any
 
-from ._registry import ToolResult, ToolSpec, ToolUnavailable
+from score_parts import batch as batch_module
+
+from ..contracts.envelope import Artifact, Evidence, digest_file
+from ._registry import ToolResult, ToolSpec
+from ._shared import BatchLookupError, load_batch_part
+from .write import WriteError, _artifact, _one_score, _store
 
 
-def _not_yet(_params: dict[str, Any], _ctx: Any) -> ToolResult:
-    raise ToolUnavailable("审批工具尚未启用（计划 W3）")
+def _manifest_sha(batch_dir: Path) -> str:
+    return digest_file(batch_dir / "manifest.json")
 
+
+def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
+    store = _store(ctx)
+    batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
+    _score = _one_score(manifest)
+    try:
+        _batch, manifest, score, output = load_batch_part(batch_dir, str(params["part"]))
+    except BatchLookupError as error:
+        raise WriteError(str(error)) from error
+    candidate = output.get("layout_candidate")
+    if not candidate:
+        raise WriteError("该声部没有待采用的候选；请先调用 render_candidate")
+    pdf = batch_dir / Path(candidate["file"])
+    if not pdf.is_file():
+        raise WriteError(f"候选 PDF 不存在: {candidate['file']}")
+    if digest_file(pdf) != candidate["pdf_sha256"]:
+        raise WriteError("候选 PDF 在生成后已变化，拒绝采用")
+    manifest_path = batch_dir / "manifest.json"
+    report_path = batch_dir / "report.html"
+    transaction = store.transaction("adopt_candidate", modify=[manifest_path, report_path])
+
+    previous = copy.deepcopy(output)
+    previous.pop("layout_candidate", None)
+    replacement: dict[str, Any] = {
+        "id": output.get("id"),
+        "name": output.get("name"),
+        "file": candidate["file"],
+        "pages": candidate["pages"],
+        "expected_measures": output.get("expected_measures"),
+        "paper": candidate.get("paper") or output.get("paper"),
+        "findings": candidate.get("findings", []),
+        "last_page_fill": candidate.get("last_page_fill", output.get("last_page_fill")),
+        "scale": candidate.get("scale"),
+        "margin_mm": candidate.get("margin_mm"),
+        "layout": candidate.get("layout"),
+        "previous_layout": previous,
+        "layout_session": f"agentd:{ctx.session.session_id}",
+        "adopted_at": candidate.get("created_at"),
+    }
+    outputs = score.setdefault("outputs", [])
+    outputs[outputs.index(output)] = replacement
+    manifest["reviewed"] = False
+    batch_module.save_manifest(batch_dir, manifest)
+    undo = transaction.finish()
+    evidence = [
+        Evidence(
+            source=str(pdf),
+            locator="pdf:candidate",
+            claim=f"采用候选 {candidate['candidate_id']}（{candidate['pages']} 页）",
+            digest=candidate["pdf_sha256"],
+        ),
+        Evidence(
+            source=str(batch_dir / previous["file"]),
+            locator="pdf:previous",
+            claim="原交付版已存入 previous_layout，可用 revert 恢复",
+            digest=digest_file(batch_dir / previous["file"]),
+        ),
+        Evidence(
+            source=str(manifest_path),
+            locator="manifest:reviewed",
+            claim="采用后 reviewed=false，必须重新审阅才能打包",
+            digest=_manifest_sha(batch_dir),
+        ),
+    ]
+    return ToolResult(
+        result={
+            "batch_id": batch_entry["batch_id"],
+            "part": replacement["id"],
+            "part_name": replacement["name"],
+            "candidate_id": candidate["candidate_id"],
+            "file": replacement["file"],
+            "pdf_sha256": candidate["pdf_sha256"],
+            "previous_pdf_sha256": digest_file(batch_dir / previous["file"]),
+            "pages": replacement["pages"],
+            "reviewed": False,
+            "manifest_sha256": _manifest_sha(batch_dir),
+        },
+        artifacts=(_artifact(pdf),),
+        evidence=tuple(evidence),
+        undo=undo,
+    )
+
+
+def _bundle(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
+    store = _store(ctx)
+    batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
+    manifest_path = batch_dir / "manifest.json"
+    report_path = batch_dir / "report.html"
+    transaction = store.transaction("bundle_delivery", modify=[manifest_path, report_path])
+    try:
+        archive = batch_module.make_bundle(batch_dir, confirm_review=True)
+    except (ValueError, RuntimeError, OSError) as error:
+        raise WriteError(f"打包未通过交付检查: {error}") from error
+    transaction.add_created(archive)
+    undo = transaction.finish()
+    with zipfile.ZipFile(archive) as bundle:
+        names = bundle.namelist()
+    refreshed = batch_module.read_manifest(batch_dir)
+    evidence = [
+        Evidence(
+            source=str(archive),
+            locator="zip:delivery",
+            claim=f"交付包含 {len(names)} 个条目（reviewed=true）",
+            digest=digest_file(archive),
+        ),
+        Evidence(
+            source=str(manifest_path),
+            locator="manifest:reviewed",
+            claim="打包时 manifest 已标记 reviewed=true",
+            digest=digest_file(manifest_path),
+        ),
+    ]
+    return ToolResult(
+        result={
+            "batch_id": batch_entry["batch_id"],
+            "archive": archive.name,
+            "archive_sha256": digest_file(archive),
+            "bytes": archive.stat().st_size,
+            "entries": names,
+            "reviewed": bool(refreshed.get("reviewed")),
+            "manifest_sha256": digest_file(manifest_path),
+        },
+        artifacts=(_artifact(archive),),
+        evidence=tuple(evidence),
+        undo=undo,
+    )
+
+
+_BATCH = {"batch_id": {"type": "string", "minLength": 1}}
+_PART = {"part": {"type": "string", "minLength": 1}}
 
 SPECS = [
     ToolSpec(
         name="adopt_candidate",
-        version="0.1",
+        version="0.2",
         kind="approve",
-        description="把候选提升为交付版；需要一次性人工审批令牌。",
+        description="人工签批后采用候选版本；写 previous_layout，可回滚。",
         input_schema={
             "type": "object",
-            "properties": {"candidate_id": {"type": "string", "minLength": 1}},
-            "required": ["candidate_id"],
+            "properties": {**_BATCH, **_PART},
+            "required": ["batch_id", "part"],
             "additionalProperties": False,
         },
-        handler=_not_yet,
+        handler=_adopt,
         requires_approval=True,
-        available=False,
+        available=True,
     ),
     ToolSpec(
         name="bundle_delivery",
-        version="0.1",
+        version="0.2",
         kind="approve",
-        description="生成交付 ZIP + manifest + SHA256SUMS；需要一次性人工审批令牌。",
+        description="人工签批后把已审阅批次打成 delivery.zip。",
         input_schema={
             "type": "object",
-            "properties": {"batch": {"type": "string", "minLength": 1}},
-            "required": ["batch"],
+            "properties": dict(_BATCH),
+            "required": ["batch_id"],
             "additionalProperties": False,
         },
-        handler=_not_yet,
+        handler=_bundle,
         requires_approval=True,
-        available=False,
+        available=True,
     ),
 ]

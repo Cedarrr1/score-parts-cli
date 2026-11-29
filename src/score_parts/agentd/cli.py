@@ -1,4 +1,4 @@
-"""``agentctl`` — offline, replayable command line for the W1 kernel.
+"""``agentctl`` — offline, replayable command line for the delivery kernel.
 
 No model calls, no network.  Every command that touches a tool appends one
 receipt to the session journal, so any later ``agentctl replay`` must
@@ -15,6 +15,7 @@ from typing import Any
 
 from score_parts import batch as batch_module
 
+from .contracts import approval
 from .contracts.envelope import ContractError
 from .tools._registry import Registry, ToolError, build_default_registry
 from .runtime.replay import replay_session
@@ -29,10 +30,33 @@ def _open(args: argparse.Namespace, *, create: bool = False) -> Session:
     return Session(args.session, create=create, case_id=getattr(args, "case", None))
 
 
-def _call(registry: Registry, session: Session, name: str, params: dict[str, Any]) -> int:
-    envelope = registry.call(name, params, session=session)
+def _call(
+    registry: Registry,
+    session: Session,
+    name: str,
+    params: dict[str, Any],
+    *,
+    actor: str = "operator",
+    approval_token: str | None = None,
+    expected_state: str | None = None,
+) -> int:
+    envelope = registry.call(
+        name,
+        params,
+        session=session,
+        actor=actor,
+        approval_token=approval_token,
+        expected_state=expected_state,
+    )
     _dump(envelope.to_dict())
     return 0 if envelope.ok else 1
+
+
+def _common_write(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--session", required=True, type=Path)
+    parser.add_argument("--actor", default="operator", choices=("operator", "agent"))
+    parser.add_argument("--expect-state", default=None,
+                        help="写入前要求的状态摘要（乐观锁）；不传则不强制")
 
 
 def _cmd_tools(args: argparse.Namespace) -> int:
@@ -169,12 +193,106 @@ def _cmd_checkup(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+# ---------------------------------------------------------------------------
+# W2/W3 write + approve commands
+# ---------------------------------------------------------------------------
+
+def _cmd_import(args: argparse.Namespace) -> int:
+    params: dict[str, Any] = {"source": args.source}
+    if args.score_id:
+        params["score_id"] = args.score_id
+    return _call(build_default_registry(), _open(args), "import_score", params,
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_extract(args: argparse.Namespace) -> int:
+    params: dict[str, Any] = {"score_id": args.score_id}
+    if args.scale is not None:
+        params["scale"] = args.scale
+    if args.part:
+        params["parts"] = args.part
+    return _call(build_default_registry(), _open(args), "extract_parts", params,
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_first_layout(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "first_layout", {"batch_id": args.batch_id},
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_render(args: argparse.Namespace) -> int:
+    params: dict[str, Any] = {
+        "batch_id": args.batch_id,
+        "part": args.part,
+        "page": args.page,
+        "break_before": args.break_before,
+    }
+    if args.scale is not None:
+        params["scale"] = args.scale
+    if args.margin_mm is not None:
+        params["margin_mm"] = args.margin_mm
+    if args.spacing_system is not None:
+        params["spacing_system"] = args.spacing_system
+    return _call(build_default_registry(), _open(args), "render_candidate", params,
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_discard(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "discard_candidate",
+                 {"batch_id": args.batch_id, "part": args.part},
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_revert(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "revert", {"undo_token": args.undo_token},
+                 actor=args.actor, expected_state=args.expect_state)
+
+
+def _cmd_adopt(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "adopt_candidate",
+                 {"batch_id": args.batch_id, "part": args.part},
+                 actor="operator", approval_token=args.approval_token)
+
+
+def _cmd_bundle(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "bundle_delivery",
+                 {"batch_id": args.batch_id},
+                 actor="operator", approval_token=args.approval_token)
+
+
+def _cmd_approve_token(args: argparse.Namespace) -> int:
+    session = _open(args, create=False)
+    try:
+        params = json.loads(args.params)
+    except json.JSONDecodeError as error:
+        print(f"agentctl: --params 不是合法 JSON: {error}", file=sys.stderr)
+        return 2
+    if not isinstance(params, dict):
+        print("agentctl: --params 必须是 JSON 对象", file=sys.stderr)
+        return 2
+    token = approval.issue_token(
+        session.approval_key,
+        scope=args.scope,
+        params=params,
+        actor=args.actor,
+        ttl_seconds=args.ttl,
+    )
+    _dump({
+        "scope": token.scope,
+        "actor": token.actor,
+        "params_digest": token.params_digest,
+        "expires_at": token.expires_at,
+        "token": token.token,
+    })
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agentctl",
-        description="离线可回放的乐谱交付内核（W1：只读工具 + 回执 + 回放）",
+        description="离线可回放的乐谱交付内核（W1 只读 + W2 写 + W3 审批/回滚）",
     )
-    parser.add_argument("--version", action="version", version="agentd 0.1.0")
+    parser.add_argument("--version", action="version", version="agentd 0.2.0")
     sub = parser.add_subparsers(dest="command", required=True)
 
     tools = sub.add_parser("tools", help="列出工具与可用状态")
@@ -224,6 +342,67 @@ def build_parser() -> argparse.ArgumentParser:
     replay = sub.add_parser("replay", help="回放会话并校验逐字节一致性")
     replay.add_argument("--session", required=True, type=Path)
     replay.set_defaults(func=_cmd_replay)
+
+    import_cmd = sub.add_parser("import", help="把总谱复制进会话（写）")
+    _common_write(import_cmd)
+    import_cmd.add_argument("--source", required=True)
+    import_cmd.add_argument("--score-id", default=None)
+    import_cmd.set_defaults(func=_cmd_import)
+
+    extract = sub.add_parser("extract", help="从会话内总谱导出分谱批次（写）")
+    _common_write(extract)
+    extract.add_argument("--score-id", required=True)
+    extract.add_argument("--scale", type=int, default=None)
+    extract.add_argument("--part", action="append", default=None)
+    extract.set_defaults(func=_cmd_extract)
+
+    first = sub.add_parser("first-layout", help="补做规则首排（写）")
+    _common_write(first)
+    first.add_argument("--batch-id", required=True)
+    first.set_defaults(func=_cmd_first_layout)
+
+    render = sub.add_parser("render", help="按显式页界渲染候选（写）")
+    _common_write(render)
+    render.add_argument("--batch-id", required=True)
+    render.add_argument("--part", required=True)
+    render.add_argument("--page", type=int, required=True)
+    render.add_argument("--break-before", type=int, required=True)
+    render.add_argument("--scale", type=int, default=None)
+    render.add_argument("--margin-mm", type=int, default=None)
+    render.add_argument("--spacing-system", type=int, default=None)
+    render.set_defaults(func=_cmd_render)
+
+    discard = sub.add_parser("discard", help="归档候选（写）")
+    _common_write(discard)
+    discard.add_argument("--batch-id", required=True)
+    discard.add_argument("--part", required=True)
+    discard.set_defaults(func=_cmd_discard)
+
+    revert = sub.add_parser("revert", help="按 undo_token 回滚一次写入（写）")
+    _common_write(revert)
+    revert.add_argument("--undo-token", required=True)
+    revert.set_defaults(func=_cmd_revert)
+
+    approve = sub.add_parser("approve-token", help="为一次审批操作签发一次性令牌")
+    approve.add_argument("--session", required=True, type=Path)
+    approve.add_argument("--scope", required=True)
+    approve.add_argument("--params", required=True, help="与工具调用完全一致的 JSON 参数")
+    approve.add_argument("--actor", default="operator")
+    approve.add_argument("--ttl", type=int, default=approval.DEFAULT_TTL_SECONDS)
+    approve.set_defaults(func=_cmd_approve_token)
+
+    adopt = sub.add_parser("adopt", help="人工签批后采用候选（approve）")
+    adopt.add_argument("--session", required=True, type=Path)
+    adopt.add_argument("--batch-id", required=True)
+    adopt.add_argument("--part", required=True)
+    adopt.add_argument("--approval-token", required=True)
+    adopt.set_defaults(func=_cmd_adopt)
+
+    bundle = sub.add_parser("bundle", help="人工签批后打包交付（approve）")
+    bundle.add_argument("--session", required=True, type=Path)
+    bundle.add_argument("--batch-id", required=True)
+    bundle.add_argument("--approval-token", required=True)
+    bundle.set_defaults(func=_cmd_bundle)
 
     return parser
 

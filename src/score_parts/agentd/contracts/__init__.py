@@ -16,7 +16,16 @@ from .envelope import (
     utc_now,
 )
 from .state import StateSnapshot, snapshot_files
-from .approval import ApprovalRequired, require_approval
+from .approval import (
+    ApprovalRequired,
+    ApprovalToken,
+    TokenError,
+    issue_token,
+    mark_used,
+    require_approval,
+    token_params_digest,
+    verify_token,
+)
 from .undo import RestoreItem, RollbackRecord, new_rollback
 
 __all__ = [
@@ -39,5 +48,11 @@ __all__ = [
     "RollbackRecord",
     "new_rollback",
     "ApprovalRequired",
+    "ApprovalToken",
+    "TokenError",
+    "issue_token",
+    "mark_used",
     "require_approval",
+    "token_params_digest",
+    "verify_token",
 ]

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +29,9 @@ SESSION_FILE = "session.json"
 JOURNAL_FILE = "journal.jsonl"
 RECEIPT_DIR = "receipts"
 TMP_DIR = "tmp"
+BACKUP_DIR = "backups"
+ROLLBACK_DIR = "rollbacks"
+APPROVALS_FILE = "approvals.jsonl"
 SESSION_FORMAT = 1
 
 
@@ -46,6 +50,9 @@ class Session:
         self.journal_path = self.root / JOURNAL_FILE
         self.receipt_dir = self.root / RECEIPT_DIR
         self.tmp_dir = self.root / TMP_DIR
+        self.backup_dir = self.root / BACKUP_DIR
+        self.rollback_dir = self.root / ROLLBACK_DIR
+        self.approvals_path = self.root / APPROVALS_FILE
         if create and not self.meta_path.exists():
             self._create(case_id=case_id)
         if not self.meta_path.exists():
@@ -67,11 +74,14 @@ class Session:
             "initial_state": initial.to_dict(),
             "state_digest": initial.digest(),
             "agentd_version": "0.1.0",
+            "approval_key": secrets.token_hex(32),
         }
         self._write_meta(data)
         self.journal_path.touch(exist_ok=True)
         self.receipt_dir.mkdir(parents=True, exist_ok=True)
         self.tmp_dir.mkdir(parents=True, exist_ok=True)
+        self.backup_dir.mkdir(parents=True, exist_ok=True)
+        self.rollback_dir.mkdir(parents=True, exist_ok=True)
 
     def _load(self) -> dict[str, Any]:
         try:
@@ -98,6 +108,17 @@ class Session:
     @property
     def session_id(self) -> str:
         return str(self.data["session_id"])
+
+    @property
+    def approval_key(self) -> str:
+        """Per-session HMAC secret; created lazily for older W1 sessions."""
+
+        key = self.data.get("approval_key")
+        if not key:
+            key = secrets.token_hex(32)
+            self.data["approval_key"] = key
+            self._write_meta(self.data)
+        return str(key)
 
     @property
     def case_id(self) -> str | None:

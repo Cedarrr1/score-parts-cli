@@ -169,7 +169,15 @@ class UndoRef:
             raise ContractError("undo.token 不能为空")
 
     def to_dict(self) -> dict[str, Any]:
-        return {"token": self.token, "restores": [dict(item) for item in self.restores]}
+        restores = []
+        for item in self.restores:
+            if isinstance(item, dict):
+                restores.append(dict(item))
+            elif hasattr(item, "to_dict"):
+                restores.append(item.to_dict())
+            else:  # pragma: no cover - defensive
+                restores.append(dict(item))
+        return {"token": self.token, "restores": restores}
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "UndoRef":

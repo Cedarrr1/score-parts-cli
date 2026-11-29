@@ -176,9 +176,17 @@ class DefaultRegistryTest(unittest.TestCase):
         self.assertTrue({"inspect_score", "analyze_boundaries", "check_layout"} <= names)
         self.assertTrue({"first_layout", "render_candidate", "revert"} <= names)
         self.assertTrue({"adopt_candidate", "bundle_delivery"} <= names)
-        for name in ("first_layout", "render_candidate", "revert",
-                     "adopt_candidate", "bundle_delivery"):
-            self.assertFalse(registry.get(name).available)
+        for name in ("first_layout", "render_candidate", "revert"):
+            spec = registry.get(name)
+            self.assertTrue(spec.available)
+            self.assertEqual(spec.kind, "write")
+            self.assertFalse(spec.requires_approval)
+        for name in ("adopt_candidate", "bundle_delivery"):
+            spec = registry.get(name)
+            self.assertTrue(spec.available)
+            self.assertEqual(spec.kind, "approve")
+            self.assertTrue(spec.requires_approval)
+        self.assertTrue(registry.get("import_score").operator_only)
 
     def test_read_only_tools_available(self) -> None:
         registry = build_default_registry()

@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Literal
 
-from ..contracts.approval import require_approval
+from ..contracts import approval
 from ..contracts.envelope import (
     Artifact,
     ContractError,
@@ -263,13 +263,22 @@ class Registry:
         except ContractError as error:
             return fail(error, error_type="ContractError")
 
+        approval_secret = ""
         if spec.requires_approval:
+            if session is None:
+                return fail(
+                    ContractError("审批工具必须在持久会话中调用（需要会话签名密钥）"),
+                    error_type="ApprovalRequired",
+                )
             try:
-                require_approval(
+                approval_secret = session.approval_key
+                approval.verify_token(
                     context.approval_token,
-                    actor=context.actor,
+                    secret=approval_secret,
                     scope=spec.name,
-                    params_digest=params_fingerprint(spec.name, spec.version, normalized),
+                    params=normalized,
+                    used_file=session.approvals_path,
+                    consume=False,
                 )
             except ContractError as error:
                 return fail(error, error_type="ApprovalRequired")
@@ -306,6 +315,11 @@ class Registry:
         state_after = session.state() if session is not None else context.state
         if spec.kind == "read" and state_after.digest() != context.state.digest():
             return fail(ContractError("只读工具不得改变会话状态"))
+        if spec.requires_approval and session is not None and context.approval_token:
+            try:
+                approval.mark_used(context.approval_token, used_file=session.approvals_path)
+            except ContractError as error:
+                return fail(error, error_type="ApprovalRequired")
         envelope = make_envelope(
             tool=spec.name,
             tool_version=spec.version,

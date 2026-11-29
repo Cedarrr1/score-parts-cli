@@ -90,7 +90,9 @@ def snapshot_files(root) -> dict[str, str]:
         if not path.is_file():
             continue
         rel = path.relative_to(base).as_posix()
-        if rel in {"session.json", "journal.jsonl"} or rel.startswith(("receipts/", "tmp/")):
+        if rel in {"session.json", "journal.jsonl", "approvals.jsonl"} or rel.startswith(
+            ("receipts/", "tmp/", "backups/", "rollbacks/")
+        ):
             continue
         files[rel] = digest_file(path)
     return files
