@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest import mock
 
-from score_parts import layout_agent
+from score_parts import investigation, layout_agent
 
 
 class LayoutAgentFeedbackTests(unittest.TestCase):
@@ -74,12 +74,102 @@ class LayoutAgentFeedbackTests(unittest.TestCase):
         self.assertEqual(result["message"], "保留原版")
         self.assertEqual(len(result["observations"]), 0)
 
+
+    def test_render_rejects_boundary_below_minimum_rest(self):
+        rests = {"page": 1, "current_before": 5,
+                 "options": [{"before": 5, "rest_seconds": 0.81},
+                             {"before": 6, "rest_seconds": 4.05}]}
+        with mock.patch.object(layout_agent, "_rests", return_value=rests):
+            with self.assertRaises(ValueError) as caught:
+                layout_agent._render(Path("."), Path("s.musicxml"), {}, {"pages": 2},
+                                     self.metrics(), self.metrics(), self.measures(),
+                                     {"page": 1, "break_before": 5}, minimum_rest_seconds=2.0)
+        self.assertIn("低于门槛", str(caught.exception))
+        self.assertIn("4.05", str(caught.exception))
+
+    def test_run_round_passes_threshold_and_records_calls(self):
+        seen = []
+
+        def decide(context):
+            seen.append(context)
+            return {"tool": "finish", "arguments": {"message": "保留原版"},
+                    "_meta": {"seconds": 1.25, "usage": {"total_tokens": 123}}}
+
+        original = {"id": "P1", "file": "x.pdf", "pages": 2}
+        with mock.patch.object(layout_agent, "_metrics", return_value=self.metrics()), \
+                mock.patch.object(layout_agent, "_read_musicxml", return_value=self._fake_root()):
+            result = layout_agent.run_round(Path("."), Path("s.musicxml"), {}, original, original,
+                                            1, [], decide, minimum_rest_seconds=2.0)
+        self.assertEqual(seen[0]["minimum_rest_seconds"], 2.0)
+        self.assertEqual(seen[0]["current_page_start"], 5)
+        self.assertEqual(result["calls"][0]["meta"]["usage"]["total_tokens"], 123)
+        self.assertGreaterEqual(result["elapsed_seconds"], 0)
+        self.assertEqual(result["render_count"], 0)
+
     def _fake_root(self):
         root = ET.Element("score-partwise")
         part = ET.SubElement(root, "part", {"id": "P1"})
         for number in range(1, 9):
             ET.SubElement(part, "measure", {"number": str(number)})
         return root
+
+
+class CommonRestTest(unittest.TestCase):
+    """_common_rest must join rest windows across every staff and voice."""
+
+    DIV = 4
+
+    def _measure(self, number, staves, tempo=None):
+        measure = ET.Element("measure", {"number": str(number)})
+        attrs = ET.SubElement(measure, "attributes")
+        ET.SubElement(attrs, "divisions").text = str(self.DIV)
+        time = ET.SubElement(attrs, "time")
+        ET.SubElement(time, "beats").text = "4"
+        ET.SubElement(time, "beat-type").text = "4"
+        if tempo:
+            ET.SubElement(measure, "sound", {"tempo": str(tempo)})
+        for index, pattern in enumerate(staves):
+            if index:
+                backup = ET.SubElement(measure, "backup")
+                ET.SubElement(backup, "duration").text = "16"
+            for kind, duration in pattern:
+                note = ET.SubElement(measure, "note")
+                if kind == "rest":
+                    ET.SubElement(note, "rest")
+                else:
+                    ET.SubElement(note, "pitch", {"step": "C", "octave": "4"})
+                ET.SubElement(note, "duration").text = str(duration)
+                ET.SubElement(note, "voice").text = "1"
+                ET.SubElement(note, "staff").text = str(index + 1)
+        return measure
+
+    def test_common_rest_sums_tail_and_head_across_staves(self):
+        intro = self._measure(1, [[("note", 16)], [("note", 16)]], tempo=120)
+        tail = self._measure(2, [[("note", 4), ("rest", 12)], [("rest", 16)]])
+        head = self._measure(3, [[("rest", 4), ("note", 12)], [("rest", 8), ("note", 8)]])
+        result = investigation._common_rest([intro, tail, head], 2, 3)
+        self.assertAlmostEqual(result["rest_seconds"], 2.0, places=2)
+        self.assertEqual(result["basis"]["tail_quarters"], 3.0)
+        self.assertEqual(result["basis"]["head_quarters"], 1.0)
+        self.assertIn("共同休止", result["timing_reason"])
+
+    def test_fallback_tempo_from_another_part(self):
+        intro = self._measure(1, [[("note", 16)], [("note", 16)]])
+        tail = self._measure(2, [[("note", 4), ("rest", 12)], [("rest", 16)]])
+        head = self._measure(3, [[("rest", 4), ("note", 12)], [("rest", 8), ("note", 8)]])
+        self.assertIsNone(investigation._common_rest([intro, tail, head], 2, 3)["rest_seconds"])
+        result = investigation._common_rest([intro, tail, head], 2, 3, fallback_tempo=120)
+        self.assertAlmostEqual(result["rest_seconds"], 2.0, places=2)
+        self.assertIn("其他声部", result["timing_reason"])
+
+    def test_other_staff_playing_at_boundary_rejects_turn(self):
+        intro = self._measure(1, [[("note", 16)], [("note", 16)]], tempo=120)
+        tail = self._measure(2, [[("note", 4), ("rest", 12)], [("note", 16)]])
+        head = self._measure(3, [[("rest", 4), ("note", 12)], [("note", 8), ("note", 8)]])
+        result = investigation._common_rest([intro, tail, head], 2, 3)
+        self.assertEqual(result["rest_seconds"], 0.0)
+        self.assertIn("仍有声部", result["timing_reason"])
+        self.assertEqual(result["basis"]["last_sounding_staffs"], ["2"])
 
 
 if __name__ == "__main__":

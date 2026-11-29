@@ -208,6 +208,117 @@ def _boundary_music(measures, left, right):
                 timing_reason="按源谱连续显式休止与四分音符速度估算。")
 
 
+def _measure_timeline(measure, divisions):
+    """Return (length_quarters, sounding_intervals) for one measure, across all staves."""
+    cursor = 0
+    last_start = 0
+    intervals = []
+    length_units = 0
+    for child in measure:
+        if child.tag == "attributes":
+            value = child.findtext("divisions")
+            if value:
+                divisions = int(value)
+        elif child.tag == "backup":
+            cursor -= int(child.findtext("duration") or 0)
+        elif child.tag == "forward":
+            cursor += int(child.findtext("duration") or 0)
+            length_units = max(length_units, cursor)
+        elif child.tag == "note":
+            if child.find("grace") is not None:
+                continue
+            duration = child.findtext("duration")
+            if not duration:
+                continue
+            value = int(duration)
+            if child.find("chord") is not None:
+                start = last_start
+            else:
+                start = cursor
+                cursor += value
+                last_start = start
+            length_units = max(length_units, start + value)
+            if child.find("rest") is None:
+                intervals.append((start, start + value, child.findtext("staff", "1")))
+    nominal = None
+    if divisions:
+        for child in measure.findall("attributes"):
+            beats, beat_type = child.findtext("time/beats"), child.findtext("time/beat-type")
+            if beats and beat_type:
+                try:
+                    nominal = float(beats) * 4 / float(beat_type)
+                except (ValueError, ZeroDivisionError):
+                    nominal = None
+    length = nominal if nominal else (length_units / divisions if divisions else None)
+    return length, intervals, divisions
+
+
+def _common_rest(measures, left, right, *, fallback_tempo=None):
+    """Estimate the page-turn silence at a barline across all staves/voices.
+
+    The gap is (trailing silence in the last measure) + (leading silence in the
+    first measure of the next page), measured between the last sounding note on
+    the page and the first sounding note after it.  This handles two-staff and
+    multi-voice parts: if any staff is still sounding at the boundary, the gap
+    shrinks or disappears.
+    """
+    result = {"rest_seconds": None, "timing_reason": None,
+              "basis": {"last_sounding_staffs": [], "first_sounding_staffs": []}}
+    if not (1 <= left < right <= len(measures)) or right != left + 1:
+        return dict(result, timing_reason="页间源小节不连续，需核对合并休止或跳转。")
+    history = measures[:right]
+    tempi = [node.get("tempo") for measure in history for node in measure.findall(".//sound")
+             if node.get("tempo")]
+    tempo_source = "本声部"
+    if not tempi and fallback_tempo:
+        tempi = [str(fallback_tempo)]
+        tempo_source = "同一总谱其他声部"
+    if not tempi:
+        return dict(result, timing_reason="本声部在页间没有明确的速度数据。")
+    end, start = measures[left - 1], measures[right - 1]
+    if any(measure.findall(".//repeat") or any(
+            set(node.attrib) & {"dacapo", "dalsegno", "tocoda", "fine", "segno", "coda",
+                                "forward-repeat", "time-only"}
+            for node in measure.findall(".//sound")) for measure in measures):
+        return dict(result, timing_reason="需先确认反复、跳转或交界小节的速度变化。")
+    if any(measure.find(".//sound[@tempo]") is not None or measure.findall(".//metronome")
+           or measure.findall(".//fermata") for measure in (end, start)):
+        return dict(result, timing_reason="需先确认反复、跳转或交界小节的速度变化。")
+    try:
+        tempo = Fraction(tempi[-1])
+        divisions = None
+        for measure in measures[:left]:
+            value = measure.findtext("attributes/divisions")
+            if value:
+                divisions = int(value)
+        if not divisions:
+            return dict(result, timing_reason="交界小节的速度或时值数据不完整。")
+        end_length, end_notes, d1 = _measure_timeline(end, divisions)
+        start_length, start_notes, _ = _measure_timeline(start, divisions)
+        if not end_length or not start_length:
+            return dict(result, timing_reason="交界小节的速度或时值数据不完整。")
+        last_end = max((note[1] for note in end_notes), default=0) / divisions
+        first_start = min((note[0] for note in start_notes), default=start_length * divisions) / divisions
+        tail = max(0.0, end_length - last_end)
+        head = max(0.0, first_start)
+        seconds = 60 * (tail + head) / float(tempo)
+    except (ValueError, ZeroDivisionError, TypeError):
+        return dict(result, timing_reason="交界小节的速度或时值数据不完整。")
+    last_staffs = sorted({note[2] for note in end_notes if note[1] == max(n[1] for n in end_notes)})
+    first_staffs = sorted({note[2] for note in start_notes if note[0] == min(n[0] for n in start_notes)})
+    basis = {"tail_quarters": round(tail, 3), "head_quarters": round(head, 3),
+             "last_sounding_staffs": last_staffs if end_notes else [],
+             "first_sounding_staffs": first_staffs if start_notes else [],
+             "staffs": sorted({note[2] for note in end_notes + start_notes})}
+    if seconds <= 0:
+        return dict(result, rest_seconds=0.0, basis=basis,
+                    timing_reason="交界处仍有声部在发声，未形成共同休止。")
+    return dict(result, rest_seconds=round(float(seconds), 2), basis=basis,
+                timing_reason=(f"所有声部在交界处共同休止：尾部 "
+                               f"{round(tail, 2)} 拍 + 起始 {round(head, 2)} 拍，"
+                               f"四分音符 {tempi[-1]} BPM（速度取自{tempo_source}）。"))
+
+
 def _turn_context(next_svg, reader, pdf, page, root, actual, matrix, size,
                   by_id, measures, directory):
     next_page = reader.pages[page]

@@ -15,12 +15,12 @@ from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFormLayout, QGroupBox,
     QHBoxLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem,
     QMainWindow, QMessageBox, QProgressBar, QPushButton, QScrollArea,
-    QSpinBox, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
+    QDoubleSpinBox, QSpinBox, QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget,
 )
 
 from .ai_client import request_page, save_review
 from .investigation import digest, investigate, page_binding, region
-from .layout_agent import request_action, run_round
+from .layout_agent import boundary_summary, request_action, run_round
 from .batch import collect_sources, layout_candidate, make_bundle, read_manifest, run_batch, save_manifest
 from .engine import inspect_score
 from .quality import render_page_png
@@ -768,10 +768,44 @@ class MainWindow(QMainWindow):
         dialog.setWindowTitle("用自然语言调整 · " + original["name"])
         layout = QVBoxLayout(dialog)
         layout.addWidget(QLabel(f"当前第 {page} 页 · {original['pages']} 页"))
+        try:
+            boundary = boundary_summary(batch, source, score, original, page)
+        except Exception:
+            boundary = {"pages": original["pages"], "page_start": None, "rest_seconds": None}
+        minimum = QDoubleSpinBox()
+        minimum.setRange(0.0, 10.0)
+        minimum.setDecimals(2)
+        minimum.setSingleStep(0.5)
+        minimum.setSuffix(" 秒")
+        minimum.setValue(0.0)
+        boundary_info = QLabel()
+        boundary_info.setWordWrap(True)
+
+        def update_boundary_label():
+            if boundary.get("page_start"):
+                reason = boundary.get("rest_reason")
+                if boundary["rest_seconds"] is None:
+                    rest_text = "未知"
+                elif reason and (boundary["rest_seconds"] or 0) <= 0:
+                    rest_text = f"0 s（{reason}）"
+                else:
+                    rest_text = f"{boundary['rest_seconds']} s"
+                boundary_info.setText(f"当前页界：第 {page+1} 页从第 {boundary['page_start']} 小节开始"
+                                      f" · 休止 {rest_text}（门槛 {minimum.value():g} s）")
+            else:
+                boundary_info.setText("当前页之后没有页界，无需设置翻页门槛。")
+                minimum.setEnabled(False)
+        update_boundary_label()
+        minimum.valueChanged.connect(update_boundary_label)
+        boundary_row = QHBoxLayout()
+        boundary_row.addWidget(QLabel("翻页最低休止"))
+        boundary_row.addWidget(minimum)
+        boundary_row.addWidget(boundary_info, 1)
+        layout.addLayout(boundary_row)
         feedback = QLineEdit()
         feedback.setPlaceholderText("例如：保持页数和谱表大小，把翻页移到共同休止处")
         layout.addWidget(feedback)
-        status = QLabel("反馈和小节摘要由已配置的 AI 服务处理，PDF 在本机试排。")
+        status = QLabel("反馈和小节摘要由已配置的 AI 服务处理，PDF 在本机试排；试排结果由本地工具按门槛校验。")
         status.setWordWrap(True)
         layout.addWidget(status)
         buttons = QDialogButtonBox(QDialogButtonBox.Close)
@@ -796,11 +830,29 @@ class MainWindow(QMainWindow):
             failed = [step["result"]["error"] for step in result["observations"] if "error" in step["result"]]
             if failed:
                 summary += "\n试排反馈 · " + failed[-1]
+            calls = result.get("calls") or []
+            model_seconds = round(sum(call.get("seconds", 0) for call in calls), 3)
+            tokens = sum(((call.get("meta") or {}).get("usage") or {}).get("total_tokens") or 0
+                         for call in calls)
+            summary += (f"\n模型 {len(calls)} 次调用 · 模型耗时 {model_seconds:g} s"
+                        f" · 本地试排 {result.get('render_count', 0)} 次"
+                        f" · 整轮 {result.get('elapsed_seconds', 0):g} s")
+            if tokens:
+                summary += f" · token {tokens}"
             if candidate:
                 metrics = candidate["layout_metrics"]
                 starts = "、".join(str(p[0][0]) for p in metrics["pages"][1:])
                 summary += (f"\n候选 {candidate['pages']} 页 · 谱表 {metrics['staff_mm']:.2f} mm"
                             f" · 分页起始源序号 {starts or '无'}")
+                try:
+                    selected_break = boundary_summary(batch, source, score, candidate, page)
+                    if selected_break.get("page_start"):
+                        rest = selected_break["rest_seconds"]
+                        summary += (f"\n候选页界：第 {page+1} 页从第 {selected_break['page_start']} 小节开始"
+                                    f" · 休止 {rest if rest is not None else '未知'} s"
+                                    f"（门槛 {minimum.value():g} s）")
+                except Exception:
+                    pass
             status.setText(summary)
             preview.setEnabled(candidate is not None)
             adopt.setEnabled(candidate is not None)
@@ -819,7 +871,8 @@ class MainWindow(QMainWindow):
             adopt.setEnabled(False)
             work = partial(run_round, batch, source, score, original, candidate or original, page,
                            history.copy(), partial(request_action, self.ai_endpoint, self.ai_token),
-                           baseline=rounds[0]["baseline"] if rounds else None)
+                           baseline=rounds[0]["baseline"] if rounds else None,
+                           minimum_rest_seconds=float(minimum.value()))
             worker = LayoutWorker(work)
             worker.completed.connect(finished)
             worker.failed.connect(status.setText)

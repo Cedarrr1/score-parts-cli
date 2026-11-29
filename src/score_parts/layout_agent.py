@@ -2,13 +2,14 @@
 import json
 import shutil
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 from .batch import layout_candidate
 from .engine import _read_musicxml
-from .investigation import _boundary_music, digest
+from .investigation import _boundary_music, _common_rest, digest
 from .quality import render_page_png
 
 
@@ -46,20 +47,48 @@ def _metrics(batch, source, score, part):
 DECISION_LIMIT = 6
 
 
-def run_round(batch, source, score, original, current, page, history, decide, *, baseline=None, limit=None):
+def run_round(batch, source, score, original, current, page, history, decide, *, baseline=None, limit=None,
+              minimum_rest_seconds=None):
     if baseline and baseline["pdf_sha256"] != digest(batch / original["file"]):
         raise ValueError("原版 PDF 已变化")
     base = baseline or _metrics(batch, source, score, original)
     metrics = _metrics(batch, source, score, current) if current != original else base
-    measures = _read_musicxml(source).find(f"./part[@id='{original['id']}']").findall("measure")
+    root = _read_musicxml(source)
+    measures = root.find(f"./part[@id='{original['id']}']").findall("measure")
+    score_tempo = _score_tempo(root, original["id"], len(measures))
     observations = []
     attempts = {}
     selected = None
     message = "本轮决策次数已用完"
+    calls = []
+    started = time.perf_counter()
+    minimum = float(minimum_rest_seconds or 0)
+    page_break = (_page_break(metrics, measures, page, score_tempo=score_tempo)
+                  if 1 <= page < len(metrics["pages"]) else None)
+    rest_preview = (_rests(metrics, measures, page, score_tempo=score_tempo)
+                    if 1 <= page < len(metrics["pages"]) else None)
+    verified_rests = []
+    if rest_preview:
+        for row in rest_preview["options"]:
+            if row.get("rest_seconds"):
+                verified_rests.append({"before": row["before"],
+                                       "rest_seconds": row["rest_seconds"],
+                                       "reason": row.get("reason")})
+    verified_rests = verified_rests[-20:]
     for _ in range(limit or DECISION_LIMIT):
+        action_started = time.perf_counter()
         action = decide({"feedback": history[-8:], "page": page, "current": metrics,
                          "page_count": original["pages"], "minimum_staff_mm": base["staff_mm"],
+                         "minimum_rest_seconds": minimum or None,
+                         "current_page_start": page_break["page_start"] if page_break else None,
+                         "current_rest_seconds": page_break["rest_seconds"] if page_break else None,
+                         "page_tool_hint": (f"要移动第 {page+1} 页起点，rests/render 的 page 参数必须为 {page}；"
+                                            f"不要传 page={page+1}"),
+                         "verified_rests": verified_rests,
                          "observations": observations})
+        action_seconds = round(time.perf_counter() - action_started, 3)
+        meta = action.pop("_meta", None) if isinstance(action, dict) else None
+        calls.append({"seconds": action_seconds, "meta": meta})
         tool, args = action.get("tool"), action.get("arguments")
         if not isinstance(tool, str) or not isinstance(args, dict):
             observations.append({"tool": "invalid", "result": {"error": "无效的工具请求"}})
@@ -81,7 +110,8 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
                     result = {"error": "本轮已用完两次试排"}
                 else:
                     try:
-                        selected_new = _render(batch, source, score, current, metrics, base, measures, args)
+                        selected_new = _render(batch, source, score, current, metrics, base, measures, args,
+                                               minimum_rest_seconds=minimum)
                         selected = selected_new
                         metrics = selected["layout_metrics"]
                         current = selected
@@ -94,10 +124,50 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
         except (ValueError, KeyError, IndexError, TypeError) as error:
             result = {"error": str(error)}
         observations.append({"tool": tool, "arguments": args, "result": result})
-    return {"candidate": selected, "message": message, "observations": observations, "baseline": base}
+    render_count = sum(1 for step in observations if step["tool"] == "render" and "error" not in step["result"])
+    return {"candidate": selected, "message": message, "observations": observations, "baseline": base,
+            "calls": calls, "elapsed_seconds": round(time.perf_counter() - started, 3),
+            "render_count": render_count}
 
 
-def _rests(metrics, measures, page):
+def _score_tempo(root, part_id, before_index):
+    """Tempo shared by another part of the same score, aligned by measure order."""
+    best = None
+    best_index = -1
+    for part in root.findall("part"):
+        if part.get("id") == part_id:
+            continue
+        for index, measure in enumerate(part.findall("measure")[:before_index]):
+            for node in measure.findall(".//sound"):
+                if node.get("tempo"):
+                    best, best_index = node.get("tempo"), index
+    return best
+
+
+def _page_break(metrics, measures, page, *, score_tempo=None):
+    """Return the start measure and verified rest (seconds) at the current page boundary."""
+    if type(page) is not int or not 1 <= page < len(metrics["pages"]):
+        raise ValueError(f"页界查询的 page 必须为整数 1–{len(metrics['pages'])-1}")
+    start = metrics["pages"][page-1][-1][-1] + 1
+    rows = _rests(metrics, measures, page, score_tempo=score_tempo)["options"]
+    row = next((item for item in rows if item["before"] == start), None)
+    return {"page_start": start, "rest_seconds": row["rest_seconds"] if row else None,
+            "rest_reason": row["reason"] if row else None}
+
+
+def boundary_summary(batch, source, score, part, page):
+    """Summarise the current page boundary for the desktop dialog."""
+    metrics = _metrics(batch, source, score, part)
+    root = _read_musicxml(source)
+    measures = root.find(f"./part[@id='{part['id']}']").findall("measure")
+    if not 1 <= page < len(metrics["pages"]):
+        return {"pages": len(metrics["pages"]), "page": page, "page_start": None, "rest_seconds": None}
+    boundary = metrics["pages"][page-1][-1][-1]
+    tempo = _score_tempo(root, part["id"], boundary + 1)
+    return {"pages": len(metrics["pages"]), **_page_break(metrics, measures, page, score_tempo=tempo)}
+
+
+def _rests(metrics, measures, page, *, score_tempo=None):
     if type(page) is not int or not 1 <= page < len(metrics["pages"]):
         raise ValueError(f"rests 的 page 必须为整数 1–{len(metrics['pages'])-1}；"
                          f"page=1 指第 1 页与第 2 页之间的页界")
@@ -105,13 +175,17 @@ def _rests(metrics, measures, page):
     rows = []
     for left in range(max(1, boundary-8), min(len(measures), boundary+9)):
         info = _boundary_music(measures, left, left+1)
+        if info.get("rest_seconds") is None:
+            fallback = _common_rest(measures, left, left+1, fallback_tempo=score_tempo)
+            if fallback.get("rest_seconds") is not None or fallback.get("basis", {}).get("staffs"):
+                info = fallback
         rows.append({"before": left+1, "after_printed": measures[left-1].get("number"),
                      "before_printed": measures[left].get("number"),
                      "rest_seconds": info["rest_seconds"], "reason": info["timing_reason"]})
     return {"page": page, "current_before": boundary+1, "options": rows}
 
 
-def _render(batch, source, score, current, metrics, base, measures, args):
+def _render(batch, source, score, current, metrics, base, measures, args, *, minimum_rest_seconds=None):
     bounds = {"scale": (25, 100), "margin_mm": (6, 30), "spacing_system": (0, 20),
               "page": (1, current["pages"]-1), "break_before": (2, len(measures)),
               "system_before": (2, len(measures))}
@@ -133,7 +207,11 @@ def _render(batch, source, score, current, metrics, base, measures, args):
     starts = [p[0][0] for p in metrics["pages"][1:]]
     systems = {s[0] for p in metrics["pages"] for s in p if s[0] != 1}
     if "break_before" in args:
-        rests = _rests(metrics, measures, args["page"])
+        try:
+            score_tempo = _score_tempo(_read_musicxml(source), current["id"], len(measures))
+        except (OSError, ValueError):
+            score_tempo = None
+        rests = _rests(metrics, measures, args["page"], score_tempo=score_tempo)
         target = args["break_before"]
         if not any(r["before"] == target and (r["rest_seconds"] or 0) > 0 for r in rests["options"]):
             verified = [r for r in rests["options"] if (r["rest_seconds"] or 0) > 0]
@@ -141,6 +219,15 @@ def _render(batch, source, score, current, metrics, base, measures, args):
                     "、".join(f"before={r['before']}（{r['rest_seconds']} s）" for r in verified)
                     if verified else "；该页界前后没有已核实的休止")
             raise ValueError("该页界缺少已核实的共同休止" + hint)
+        target_rest = next(r["rest_seconds"] for r in rests["options"] if r["before"] == target)
+        minimum = float(minimum_rest_seconds or 0)
+        if minimum > 0 and (target_rest or 0) < minimum:
+            eligible = [r for r in rests["options"] if (r["rest_seconds"] or 0) >= minimum]
+            hint = ("；满足门槛的页界：" +
+                    "、".join(f"before={r['before']}（{r['rest_seconds']} s）" for r in eligible)
+                    if eligible else "；该页界前后没有满足门槛的休止")
+            raise ValueError(f"新页界休止 {target_rest or 0} s 低于门槛 {minimum:g} s" + hint +
+                             f"；或保留原版")
         systems.discard(starts[args["page"]-1])
         starts[args["page"]-1] = target
         if starts != sorted(set(starts)):
