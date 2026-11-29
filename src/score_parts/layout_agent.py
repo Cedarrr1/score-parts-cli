@@ -59,6 +59,7 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
     observations = []
     attempts = {}
     selected = None
+    needs_clarification = False
     message = "本轮决策次数已用完"
     calls = []
     started = time.perf_counter()
@@ -96,6 +97,9 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
         result = {}
         try:
             if tool in {"finish", "clarify"}:
+                needs_clarification = tool == "clarify"
+                if needs_clarification:
+                    selected = None
                 message = str(args.get("message", ""))[:1000]
                 break
             if tool == "inspect":
@@ -126,6 +130,7 @@ def run_round(batch, source, score, original, current, page, history, decide, *,
         observations.append({"tool": tool, "arguments": args, "result": result})
     render_count = sum(1 for step in observations if step["tool"] == "render" and "error" not in step["result"])
     return {"candidate": selected, "message": message, "observations": observations, "baseline": base,
+            "needs_clarification": needs_clarification,
             "calls": calls, "elapsed_seconds": round(time.perf_counter() - started, 3),
             "render_count": render_count}
 

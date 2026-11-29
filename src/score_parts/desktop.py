@@ -824,9 +824,12 @@ class MainWindow(QMainWindow):
             rounds.append(result)
             session_file.write_text(json.dumps({"binding": binding, "feedback": history, "rounds": rounds},
                                                ensure_ascii=False, indent=2), encoding="utf8")
-            if result["candidate"]:
-                candidate = result["candidate"]
-            summary = result["message"]
+            candidate = result["candidate"]
+            summary = (result["message"] if result.get("needs_clarification")
+                       else "本轮生成候选，可打开 PDF 核对。" if candidate
+                       else "本轮没有可采用的新候选，交付版保持原样。")
+            if boundary.get("page_start"):
+                summary += f"\n原版第 {page+1} 页起于源谱序号 {boundary['page_start']}"
             failed = [step["result"]["error"] for step in result["observations"] if "error" in step["result"]]
             if failed:
                 summary += "\n试排反馈 · " + failed[-1]
@@ -858,7 +861,7 @@ class MainWindow(QMainWindow):
             adopt.setEnabled(candidate is not None)
 
         def start():
-            nonlocal worker, session_file
+            nonlocal worker, session_file, candidate
             value = feedback.text().strip()
             if not value or (worker and worker.isRunning()):
                 return
@@ -869,7 +872,10 @@ class MainWindow(QMainWindow):
             status.setText("正在调查和试排…")
             send.setEnabled(False)
             adopt.setEnabled(False)
-            work = partial(run_round, batch, source, score, original, candidate or original, page,
+            minimum.setEnabled(False)
+            previous, candidate = candidate, None
+            preview.setEnabled(False)
+            work = partial(run_round, batch, source, score, original, previous or original, page,
                            history.copy(), partial(request_action, self.ai_endpoint, self.ai_token),
                            baseline=rounds[0]["baseline"] if rounds else None,
                            minimum_rest_seconds=float(minimum.value()))
@@ -879,9 +885,19 @@ class MainWindow(QMainWindow):
             close = buttons.button(QDialogButtonBox.Close)
             close.setEnabled(False)
             worker.finished.connect(lambda: (send.setEnabled(True), close.setEnabled(True),
+                                               minimum.setEnabled(bool(boundary.get("page_start"))),
                                                adopt.setEnabled(candidate is not None)))
             worker.start()
 
+        def reset_candidate():
+            nonlocal candidate
+            if candidate is not None:
+                candidate = None
+                preview.setEnabled(False)
+                adopt.setEnabled(False)
+                status.setText("翻页门槛已更改，请按新门槛试排。")
+
+        minimum.valueChanged.connect(reset_candidate)
         send.clicked.connect(start)
         adopt.clicked.connect(dialog.accept)
         layout.addWidget(buttons)
