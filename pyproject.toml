@@ -30,6 +30,7 @@ score-parts-agent = "score_parts.agent:main"
 score-parts-agent-bundle = "score_parts.agent_bundle:main"
 score-parts-bench = "score_parts.benchmark:main"
 score-parts-desktop = "score_parts.desktop:main"
+agentctl = "score_parts.agentd.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
