@@ -106,6 +106,47 @@ class LayoutAgentFeedbackTests(unittest.TestCase):
         self.assertGreaterEqual(result["elapsed_seconds"], 0)
         self.assertEqual(result["render_count"], 0)
 
+    def test_render_allows_inherited_visibility_findings(self):
+        candidate = self._render_with_findings(
+            [{"code": "measure_visibility", "severity": "review"}],
+            [{"code": "measure_visibility", "severity": "review"}])
+        self.assertEqual(candidate["pages"], 2)
+
+    def test_render_rejects_new_visibility_findings(self):
+        with self.assertRaises(ValueError) as caught:
+            self._render_with_findings(
+                [{"code": "measure_visibility", "severity": "review"}],
+                [{"code": "measure_visibility", "severity": "review"},
+                 {"code": "edge_ink", "severity": "warning"}])
+        self.assertIn("新增了 1 条", str(caught.exception))
+        self.assertIn("原版已有 1 条", str(caught.exception))
+
+    def _render_with_findings(self, base_findings, candidate_findings):
+        metrics = self.metrics()
+        base = dict(metrics, findings=list(base_findings))
+        pages = [[1, 2], [3, 4]], [[5, 6], [7, 8]]
+        candidate = {"file": "layout-x/x.pdf", "pages": 2,
+                     "findings": list(candidate_findings)}
+
+        def fake_candidate(_batch, _source, _score, _part, _scale, _margin, *, layout=None, on_layout=None):
+            if on_layout:
+                on_layout({"pages": pages, "staff_mm": 7.1})
+            return dict(candidate)
+
+        rests = {"page": 1, "current_before": 5,
+                 "options": [{"before": 5, "rest_seconds": 1.0}]}
+        with mock.patch.object(layout_agent, "_rests", return_value=rests), \
+                mock.patch.object(layout_agent, "_score_tempo", return_value=None), \
+                mock.patch.object(layout_agent, "_read_musicxml", return_value=self._fake_root()), \
+                mock.patch.object(layout_agent, "layout_candidate", side_effect=fake_candidate), \
+                mock.patch.object(layout_agent, "digest", return_value="x"), \
+                mock.patch.object(layout_agent.shutil, "rmtree", return_value=None):
+            current = {"id": "P1", "file": "x.pdf", "pages": 2, "layout": None,
+                       "scale": 70, "margin_mm": 12}
+            return layout_agent._render(Path("."), Path("s.musicxml"), {"title": "t"},
+                                        current, metrics, base, self.measures(8),
+                                        {"page": 1, "break_before": 5})
+
     def _fake_root(self):
         root = ET.Element("score-partwise")
         part = ET.SubElement(root, "part", {"id": "P1"})

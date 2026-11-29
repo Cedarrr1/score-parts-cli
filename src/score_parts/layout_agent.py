@@ -261,8 +261,12 @@ def _render(batch, source, score, current, metrics, base, measures, args, *, min
         height = measure_map["staff_mm"]
         if height is None or base["staff_mm"] is None or height < base["staff_mm"] - .03:
             raise ValueError("试排缩小了实际谱表高度或无法测量")
-        if any(f["code"] in {"edge_ink", "measure_visibility", "measure_mapping"} for f in candidate["findings"]):
-            raise ValueError("试排出现可见性、映射或裁切疑点")
+        blocking = {"edge_ink", "measure_visibility", "measure_mapping"}
+        inherited = sum(1 for f in base.get("findings") or [] if f.get("code") in blocking)
+        current_issues = sum(1 for f in candidate["findings"] if f.get("code") in blocking)
+        if current_issues > inherited:
+            raise ValueError(f"试排新增了 {current_issues - inherited} 条可见性、映射或裁切疑点"
+                             f"（原版已有 {inherited} 条同类人工核对项）")
     except ValueError:
         shutil.rmtree((batch / candidate["file"]).parent)
         raise
