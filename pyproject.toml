@@ -20,6 +20,7 @@ dependencies = [
 agent = ["openai>=1.75,<3"]
 desktop = ["PySide6-Essentials>=6.7,<7"]
 service = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "openai>=1.75,<3"]
+orchestrator = ["langgraph>=1.0,<2"]
 build = ["PyInstaller>=6.0,<7"]
 
 [project.scripts]

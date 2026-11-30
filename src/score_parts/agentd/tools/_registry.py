@@ -183,9 +183,11 @@ class Registry:
     def names(self) -> list[str]:
         return sorted(self._tools)
 
-    def describe(self) -> list[dict[str, Any]]:
-        return [
-            {
+    def describe(self, *, include_schema: bool = False) -> list[dict[str, Any]]:
+        rows = []
+        for name in self.names():
+            spec = self._tools[name]
+            row = {
                 "name": spec.name,
                 "version": spec.version,
                 "kind": spec.kind,
@@ -194,8 +196,10 @@ class Registry:
                 "operator_only": spec.operator_only,
                 "requires_approval": spec.requires_approval,
             }
-            for spec in (self._tools[name] for name in self.names())
-        ]
+            if include_schema:
+                row["input_schema"] = spec.input_schema
+            rows.append(row)
+        return rows
 
     # -- calling -------------------------------------------------------
     def call(

@@ -49,6 +49,15 @@ def _artifact(path: Path) -> Artifact:
 
 
 def _source_for(ctx: ToolContext, batch_entry: dict[str, Any]) -> Path:
+    """Resolve a batch's source score.
+
+    Batches created inside a session use their imported score handle; batches
+    attached from the desktop store the absolute source path instead.
+    """
+
+    external = (batch_entry or {}).get("source")
+    if external:
+        return Path(str(external))
     store = _store(ctx)
     _entry, source = store.get_import(str(batch_entry["score_id"]))
     return source

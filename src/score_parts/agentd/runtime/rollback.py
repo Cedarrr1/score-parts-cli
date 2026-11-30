@@ -85,7 +85,17 @@ class WriteTransaction:
             return None
         if not target.is_file():
             raise RollbackError(f"只能备份普通文件: {target}")
-        relative = _relative(self.session, target)
+        try:
+            relative = target.relative_to(self.session.root).as_posix()
+            record_path = relative
+        except ValueError:
+            # A batch attached from the desktop lives outside the session; its
+            # manifest/report still need byte-for-byte rollback, so the backup
+            # goes under the session while the restore item keeps the absolute
+            # path that ``apply_undo`` already understands.
+            external = len([item for item in self.restores or [] if Path(item.path).is_absolute()])
+            relative = f"external/{external:03d}/{target.name}"
+            record_path = str(target)
         backup = backup_root / relative
         backup.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(target, backup)
@@ -93,7 +103,7 @@ class WriteTransaction:
         if digest_file(backup) != original:
             raise RollbackError(f"备份校验失败: {relative}")
         return RestoreItem(
-            path=relative,
+            path=record_path,
             sha256=original,
             backup=backup.relative_to(self.session.root).as_posix(),
         )
