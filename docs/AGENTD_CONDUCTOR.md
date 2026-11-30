@@ -62,6 +62,38 @@ result = conductor.resume(result.thread_id, approval_token=token)
 - 审批工具在 `act` 节点用 `interrupt()` 挂起；`resume(thread_id, approval_token=...)` 注入令牌后继续。
 - 检查点为内存 `MemorySaver`：只用于同进程中断/恢复，**不是事实源**；进程退出后可从 journal/回执恢复的是 AgentD 本身。
 
+
+## 2.1 模型策略（OpenAIPolicy）
+
+`src/score_parts/agentd/adapters/openai_policy.py` 实现 `ConductorPolicy`：
+
+```python
+from score_parts.agentd.conductor import NativeConductor
+from score_parts.agentd.adapters.openai_policy import OpenAIPolicy
+
+policy = OpenAIPolicy.from_env()          # OPENAI_API_KEY / OPENAI_BASE_URL / OPENAI_MODEL
+conductor = NativeConductor(registry, session, policy)
+result = conductor.run("检查第 1 声部页数，若超过 12 页给出结论")
+```
+
+- 默认路由：`https://api.deepseek.com`，模型 `deepseek-flash`；任何 OpenAI 兼容 Responses 客户端都可注入（测试用 Fake）。
+- 每轮把 `goal + 工具 schema + 最近 8 条 observation` 作为 JSON 输入；模型必须返回严格 JSON：
+  - `{"action":"tool","tool":...,"params":{...},"rationale":...}`
+  - `{"action":"finish","summary":...}`
+- 输出经 `parse_decision` 校验（未知 action、空工具、params 非对象、非法 JSON 都抛 `PolicyError`）；`NativeConductor` 捕获后以 `execution_error` 停止，不执行任何半成品决策。
+- 密钥只从环境/构造参数读入进程内存，不写会话、不写回执；策略不直接接触 journal/rollback/签收。
+- 审批工具：模型可以“请求”调用 adopt/bundle，但网关会返回 `ApprovalRequired`，`conductor` 暂停等待评审人令牌；模型无法伪造令牌。
+
+## 2.2 打包探针（2026-12-01）
+
+| 探针 | 内容 | onedir | zip | 结果 |
+| --- | --- | --- | --- | --- |
+| `AgentDNative` | AgentD conductor（无 LangGraph） | 61.9 MB / 105 文件 | 30.6 MB | 构建/运行 OK |
+| `AgentDProbe` | AgentD conductor + LangGraph 适配器 | 80.9 MB / 165 文件 | 43.9 MB | 构建/运行 OK |
+| `AgentDLangGraph` | 独立构建并运行带 MemorySaver 的 StateGraph | 42.1 MB / 132 文件 | — | 冻结态运行 OK（value=2） |
+
+结论：PyInstaller 能收集 LangGraph 的动态导入并在冻结进程运行；在 AgentD 探针上引入 LangGraph 的增量约 **+19.0 MB onedir / +13.3 MB zip**，接近但超过“≤15 MB”的建议门槛。是否默认包含需在产品完整构建上复核；在此之前保持可选 extra。
+
 ## 3. 审批令牌
 
 - 令牌由操作者/评审人签发：`approval.issue_token(secret, scope=tool, params=params, actor="agent"|"operator")`。
@@ -87,7 +119,7 @@ result = conductor.resume(result.thread_id, approval_token=token)
 
 ## 6. 限制与风险（需在发布前处理）
 
-1. **打包**：LangGraph 带入 `langchain-core`、`langsmith`、`langgraph-checkpoint`、`httpx2`、`orjson`、`pyyaml` 等约 20 个包；PyInstaller 内存包未重建，隐藏导入/体积（预计 +15–30 MB）未验证。默认 native，不装 extra 时行为不变。
+1. **打包**：LangGraph 带入 `langchain-core`、`langsmith`、`langgraph-checkpoint`、`httpx2`、`orjson`、`pyyaml` 等约 20 个包；探针实测冻结态可运行，增量约 +19 MB onedir / +13.3 MB zip。完整产品构建尚未重打，发布前需复核；默认 native，不装 extra 时行为不变。
 2. **检查点非持久**：`MemorySaver` 不能跨进程恢复；跨进程继续需要改 `SqliteSaver` 或由 AgentD journal 重放（推荐后者）。
 3. **无 LLM policy**：编排层只提供接口；真实模型 policy（工具描述→决策 JSON、失败重试、预算）尚未实现。
 4. **遥测**：LangGraph/langsmith 默认不开 tracing；发布包需确认不因环境变量意外上报。

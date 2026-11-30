@@ -35,6 +35,10 @@ STOP_APPROVAL = "approval_required"
 STOP_ERROR = "execution_error"
 
 
+class PolicyError(RuntimeError):
+    """A policy could not turn model output into a valid decision."""
+
+
 @dataclass(frozen=True)
 class Decision:
     """One policy decision: call a tool, or finish the run."""
@@ -46,8 +50,8 @@ class Decision:
     summary: str = ""
 
     @classmethod
-    def finish_run(cls, summary: str = "") -> "Decision":
-        return cls(finish=True, summary=summary)
+    def finish_run(cls, summary: str = "", rationale: str = "") -> "Decision":
+        return cls(finish=True, summary=summary, rationale=rationale)
 
     @classmethod
     def call(cls, tool: str, params: dict[str, Any] | None = None, rationale: str = "") -> "Decision":
@@ -176,15 +180,27 @@ class NativeConductor:
         goal: str,
         *,
         approve: Callable[[ApprovalRequest], str | None] | None = None,
+        on_observation: Callable[[dict[str, Any]], None] | None = None,
+        stop_on_error: bool = False,
     ) -> ConductorResult:
         tools = self.registry.describe(include_schema=True)
         observations: list[dict[str, Any]] = []
         last_key = ""
         no_progress = 0
         for step in range(1, self.config.max_steps + 1):
-            decision = self.policy.decide(
-                goal=goal, tools=tools, observations=observations, step=step
-            )
+            try:
+                decision = self.policy.decide(
+                    goal=goal, tools=tools, observations=observations, step=step
+                )
+            except PolicyError as error:
+                return ConductorResult(
+                    ok=False,
+                    summary=f"策略无法给出有效决策：{error}",
+                    stop_reason=STOP_ERROR,
+                    steps=len(observations),
+                    observations=observations,
+                    error=str(error),
+                )
             if decision.finish:
                 return ConductorResult(
                     ok=True,
@@ -212,7 +228,13 @@ class NativeConductor:
                     observations=observations,
                     approval_request=envelope.to_dict(),
                 )
-            observations.append(_observation(step, envelope, self.config))
+            observation = _observation(step, envelope, self.config)
+            observations.append(observation)
+            if on_observation is not None:
+                on_observation(observation)
+            if stop_on_error and not envelope.ok:
+                message = str((envelope.error or {}).get("message") or "工具执行失败")
+                return ConductorResult(False, message, STOP_ERROR, step, observations, error=message)
             key = _progress_key(envelope.tool, decision.params)
             no_progress = no_progress + 1 if key == last_key else 0
             if not envelope.ok and key == last_key:

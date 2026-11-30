@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["LangGraphConductor"]
+__all__ = ["LangGraphConductor", "OpenAIPolicy"]
 
 
 def __getattr__(name: str):
@@ -10,4 +10,8 @@ def __getattr__(name: str):
         from .langgraph_conductor import LangGraphConductor
 
         return LangGraphConductor
+    if name == "OpenAIPolicy":
+        from .openai_policy import OpenAIPolicy
+
+        return OpenAIPolicy
     raise AttributeError(name)
