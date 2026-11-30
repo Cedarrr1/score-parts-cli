@@ -52,6 +52,15 @@ def _call(
     return 0 if envelope.ok else 1
 
 
+
+def _add_batch_args(parser: argparse.ArgumentParser, *, require_part: bool = True) -> None:
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--batch", type=Path, help="批次目录（manifest.json 所在）")
+    group.add_argument("--batch-id", default=None, help="会话内批次句柄（CaseStore）")
+    parser.add_argument("--part", required=require_part, default=None,
+                        help="声部 id / 名称 / PDF 文件名")
+    parser.add_argument("--session", required=True, type=Path, help="会话目录（只读工具也会写回执）")
+
 def _common_write(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--session", required=True, type=Path)
     parser.add_argument("--actor", default="operator", choices=("operator", "agent"))
@@ -287,6 +296,38 @@ def _cmd_approve_token(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def _batch_params(args: argparse.Namespace, **extra: Any) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+    if getattr(args, "part", None):
+        params["part"] = args.part
+    if getattr(args, "batch", None):
+        params["batch"] = str(args.batch)
+    if getattr(args, "batch_id", None):
+        params["batch_id"] = args.batch_id
+    params.update({key: value for key, value in extra.items() if value is not None})
+    return params
+
+
+def _cmd_verify(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "verify_output", _batch_params(args))
+
+
+def _cmd_diff(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "diff_candidates",
+                 _batch_params(args, a=args.a, b=args.b))
+
+
+def _cmd_audit(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "audit_delivery",
+                 _batch_params(args, bundle=args.bundle))
+
+
+def _cmd_investigate(args: argparse.Namespace) -> int:
+    return _call(build_default_registry(), _open(args), "investigate",
+                 _batch_params(args, finding_index=args.finding_index,
+                               page=args.page, source=args.source))
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agentctl",
@@ -403,6 +444,29 @@ def build_parser() -> argparse.ArgumentParser:
     bundle.add_argument("--batch-id", required=True)
     bundle.add_argument("--approval-token", required=True)
     bundle.set_defaults(func=_cmd_bundle)
+
+    verify = sub.add_parser("verify", help="独立验证交付 PDF（只读）")
+    _add_batch_args(verify)
+    verify.set_defaults(func=_cmd_verify)
+
+    diff = sub.add_parser("diff", help="逐页对照两个候选/初版（只读）")
+    _add_batch_args(diff)
+    diff.add_argument("--a", required=True, help="initial | current | candidate | discarded:<id>")
+    diff.add_argument("--b", required=True)
+    diff.set_defaults(func=_cmd_diff)
+
+    audit = sub.add_parser("audit", help="审计交付包三态一致（只读）")
+    _add_batch_args(audit, require_part=False)
+    audit.add_argument("--bundle", default=None, help="指定包内 zip；默认最新 delivery*.zip")
+    audit.set_defaults(func=_cmd_audit)
+
+    investigate_cmd = sub.add_parser("investigate", help="调查一条疑点并出具证据链（只读）")
+    _add_batch_args(investigate_cmd)
+    investigate_cmd.add_argument("--finding-index", required=True, type=int)
+    investigate_cmd.add_argument("--page", type=int, default=None)
+    investigate_cmd.add_argument("--source", type=Path, default=None, help="源谱路径（会话未导入时）")
+    investigate_cmd.set_defaults(func=_cmd_investigate)
+
 
     return parser
 

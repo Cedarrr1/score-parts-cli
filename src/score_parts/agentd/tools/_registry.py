@@ -140,6 +140,18 @@ def _validate_value(value: Any, schema: dict[str, Any], *, path: str) -> Any:
     raise ContractError(f"不支持的参数类型: {expected!r} ({path})")
 
 
+def _coerce_jsonable(value: Any) -> Any:
+    """把 Path/元组等转为可序列化值，保证失败回执也能落盘。"""
+
+    if isinstance(value, dict):
+        return {str(key): _coerce_jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_coerce_jsonable(item) for item in value]
+    if isinstance(value, Path):
+        return str(value)
+    return value
+
+
 def validate_params(schema: dict[str, Any], params: dict[str, Any] | None) -> dict[str, Any]:
     if params is None:
         params = {}
@@ -201,7 +213,7 @@ class Registry:
         expected_state: StateSnapshot | str | None = None,
     ) -> Envelope:
         started = time.perf_counter_ns()
-        raw_params: dict[str, Any] = dict(params or {}) if isinstance(params, dict) else {}
+        raw_params: dict[str, Any] = _coerce_jsonable(params or {}) if isinstance(params, dict) else {}
         spec: ToolSpec | None
         try:
             spec = self.get(name)
@@ -360,10 +372,12 @@ def _validate_result(result: ToolResult) -> None:
 
 
 def build_default_registry() -> Registry:
-    from ..tools import approve, read, write
+    from ..tools import approve, audit, read, write
 
     registry = Registry()
     for spec in read.SPECS:
+        registry.register(spec)
+    for spec in audit.SPECS:
         registry.register(spec)
     for spec in write.SPECS:
         registry.register(spec)

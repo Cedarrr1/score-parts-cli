@@ -205,6 +205,9 @@ class MainWindow(QMainWindow):
         self.bundle_button = QPushButton("人工审阅后打包交付")
         self.bundle_button.clicked.connect(self._bundle)
         left_layout.addWidget(self.bundle_button)
+        self.agentd_button = QPushButton("AgentD 交付助手（验版/对照/审计/调查）")
+        self.agentd_button.clicked.connect(self._open_agentd)
+        left_layout.addWidget(self.agentd_button)
         splitter.addWidget(left)
 
         right = QWidget()
@@ -978,6 +981,20 @@ class MainWindow(QMainWindow):
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.batch_dir / "report.html")))
+
+    def _open_agentd(self):
+        """在桌面内打开 AgentD 只读工具（回执写入独立会话目录）。"""
+        if not self.batch_dir or not self.current_part:
+            QMessageBox.information(self, "AgentD", "请先打开批次并选中一个声部。")
+            return
+        try:
+            from .agentd_ui import AgentdDialog
+        except Exception as error:  # pragma: no cover - 依赖缺失时给出可读提示
+            QMessageBox.warning(self, "AgentD", f"无法加载 AgentD 界面：{error}")
+            return
+        part_ref = str(self.current_part.get("id") or self.current_part.get("name") or self.current_part.get("file"))
+        dialog = AgentdDialog(self.batch_dir, part_ref, parent=self)
+        dialog.exec()
 
     def _bundle(self):
         if not self.batch_dir:
