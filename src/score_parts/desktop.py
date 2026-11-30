@@ -46,6 +46,37 @@ class BatchWorker(QThread):
             self.failed.emit(str(error))
 
 
+class AgentdGenerateWorker(QThread):
+    """生成主路径：agentd import + extract_batch（带会话/回执/回滚）。"""
+
+    progress = Signal(int, int, str)
+    completed = Signal(str)
+    failed = Signal(str)
+
+    def __init__(self, sources, output_root, selected, scale, pattern):
+        super().__init__()
+        self.sources, self.output_root = sources, output_root
+        self.selected, self.scale, self.pattern = selected, scale, pattern
+        self.bridge = None
+
+    def run(self):
+        try:
+            from .agentd.bridge import AgentdBridge
+
+            bridge = AgentdBridge.for_output(self.output_root)
+            result = bridge.generate(
+                self.sources,
+                output_root=self.output_root,
+                selected=self.selected,
+                scale=self.scale,
+                filename_pattern=self.pattern,
+            )
+            self.bridge = bridge
+            self.completed.emit(str(Path(result["dir"])))
+        except Exception as error:
+            self.failed.emit(str(error))
+
+
 class LayoutWorker(QThread):
     completed = Signal(object)
     failed = Signal(str)
@@ -100,6 +131,7 @@ class MainWindow(QMainWindow):
         self.worker: QThread | None = None
         self.current_part: dict | None = None
         self.batch_sources = []
+        self.bridge = None
 
         root = QWidget()
         layout = QVBoxLayout(root)
@@ -202,6 +234,9 @@ class MainWindow(QMainWindow):
         agent.clicked.connect(self._layout_agent)
         left_layout.addWidget(agent)
         left_layout.addWidget(report)
+        self.signoff_button = QPushButton("评审签收（人工确认）")
+        self.signoff_button.clicked.connect(self._signoff)
+        left_layout.addWidget(self.signoff_button)
         self.bundle_button = QPushButton("人工审阅后打包交付")
         self.bundle_button.clicked.connect(self._bundle)
         left_layout.addWidget(self.bundle_button)
@@ -357,7 +392,7 @@ class MainWindow(QMainWindow):
         self.ai_button.setEnabled(False)
         self.progress.setRange(0, len(paths))
         self.progress.setValue(0)
-        self.worker = BatchWorker(paths, output, selected, self.scale_spin.value(), self.pattern_edit.text())
+        self.worker = AgentdGenerateWorker(paths, output, selected, self.scale_spin.value(), self.pattern_edit.text())
         self.batch_sources = paths
         self.worker.progress.connect(self._progress)
         self.worker.completed.connect(self._batch_done)
@@ -372,6 +407,9 @@ class MainWindow(QMainWindow):
     def _batch_done(self, directory):
         self.progress.setValue(self.progress.maximum())
         self.batch_dir = Path(directory)
+        bridge = getattr(self.worker, "bridge", None)
+        if bridge is not None:
+            self.bridge = bridge
         self._reload_results()
         failed = sum(item["status"] == "failed" for item in self.manifest["scores"])
         self.status.setText(f"已生成：{self.batch_dir}；失败 {failed} 份。请审阅报告。")
@@ -388,6 +426,9 @@ class MainWindow(QMainWindow):
             try:
                 batch = Path(path).parent
                 read_manifest(batch)
+                from .agentd.bridge import AgentdBridge
+
+                self.bridge = AgentdBridge.for_batch(batch)
                 self.batch_dir = batch
                 self.batch_sources = []
                 self._reload_results()
@@ -400,6 +441,12 @@ class MainWindow(QMainWindow):
                 from .investigation import digest
                 if not score.get("source_sha256") or digest(source) == score["source_sha256"]:
                     return source
+        if self.bridge is not None:
+            from .investigation import digest
+            registered = self.bridge.source_path()
+            if registered is not None:
+                if not score.get("source_sha256") or digest(registered) == score["source_sha256"]:
+                    return registered
         path, _ = QFileDialog.getOpenFileName(self, "选择该批次的原始总谱", "", "总谱 (*.xml *.musicxml *.mxl)")
         if path:
             self.batch_sources.append(Path(path))
@@ -737,10 +784,30 @@ class MainWindow(QMainWindow):
         self.result_list.setCurrentRow(row)
 
     def _undo_layout(self):
-        if not self.current_part or "previous_layout" not in self.current_part:
+        if not self.current_part:
             return
+        if self.bridge is not None:
+            ref = str(self.current_part.get("id") or self.current_part.get("name") or self.current_part["file"])
+            try:
+                result = self.bridge.revert(ref)
+                self.manifest = read_manifest(self.batch_dir)
+                self._reload_results()
+                self.status.setText(f"已撤回 AgentD 写入：{result.get('restores') or result.get('token') or '完成'}")
+                return
+            except Exception as error:
+                message = str(error)
+                if "没有可由 agentd 撤回的写入" not in message:
+                    self._worker_error(message)
+                    return
+        if "previous_layout" not in self.current_part:
+            return
+        row = self.result_list.currentRow()
         score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
-        self._replace_layout(score, self.current_part["previous_layout"])
+        score["outputs"][score["outputs"].index(self.current_part)] = self.current_part["previous_layout"]
+        self.manifest["reviewed"] = False
+        save_manifest(self.batch_dir, self.manifest)
+        self._reload_results()
+        self.result_list.setCurrentRow(row)
 
     def _layout_agent(self):
         if not self.current_part or (self.worker and self.worker.isRunning()):
@@ -919,7 +986,10 @@ class MainWindow(QMainWindow):
         self._replace_layout(score, candidate)
 
     def _compare_layout(self, checked=False, *, investigation=False):
-        if not self.current_part or (isinstance(self.worker, BatchWorker) and self.worker.isRunning()):
+        if not self.current_part or (isinstance(self.worker, QThread) and self.worker.isRunning()):
+            return
+        if self.bridge is None:
+            self._worker_error("批次未接入 AgentD 会话，请重新打开批次")
             return
         score = next(s for s in self.manifest["scores"] if self.current_part in s["outputs"])
         scale, ok = QInputDialog.getInt(self, "单声部重排", "谱面比例", 65, 25, 100)
@@ -941,7 +1011,10 @@ class MainWindow(QMainWindow):
                     return
                 budget[key] = budget.get(key, 0) + 1
                 save_manifest(self.batch_dir, self.manifest)
-            candidate = layout_candidate(self.batch_dir, source, score, self.current_part, scale, margin)
+            ref = str(self.current_part.get("id") or self.current_part.get("name") or self.current_part["file"])
+            candidate = self.bridge.render_layout_candidate(
+                ref, scale=scale, margin_mm=margin, source=source
+            )
             dialog = QDialog(self)
             dialog.setWindowTitle(self.current_part["name"])
             form = QVBoxLayout(dialog)
@@ -962,16 +1035,25 @@ class MainWindow(QMainWindow):
                     target.setPixmap(pixmap)
                 show(0)
                 pages.currentIndexChanged.connect(show)
-            for issue in candidate["findings"]:
-                form.addWidget(QLabel(issue["message"]))
+            for issue in candidate.get("findings", []):
+                form.addWidget(QLabel(issue.get("message", "")))
             buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
             buttons.button(QDialogButtonBox.Ok).setText("接受候选")
             buttons.accepted.connect(dialog.accept)
             buttons.rejected.connect(dialog.reject)
             form.addWidget(buttons)
             if dialog.exec() == QDialog.Accepted:
-                candidate["previous_layout"] = self.current_part
-                self._replace_layout(score, candidate)
+                adopted = self.bridge.adopt(ref)
+                self.manifest = read_manifest(self.batch_dir)
+                self._reload_results()
+                for row in range(self.result_list.count()):
+                    item = self.result_list.item(row)
+                    if item.data(Qt.UserRole) == adopted.get("file"):
+                        self.result_list.setCurrentRow(row)
+                        break
+                self.status.setText(
+                    f"已采用候选（{adopted.get('pages')} 页），旧版已存档；可撤回。"
+                )
         except Exception as error:
             self._worker_error(str(error))
 
@@ -996,8 +1078,38 @@ class MainWindow(QMainWindow):
         dialog = AgentdDialog(self.batch_dir, part_ref, parent=self)
         dialog.exec()
 
+    def _signoff(self):
+        if not self.batch_dir or self.bridge is None:
+            QMessageBox.information(self, "评审签收", "请先打开批次并接入 AgentD 会话。")
+            return
+        default = str(self.settings.value("reviewer", "评审人"))
+        reviewer, ok = QInputDialog.getText(self, "评审签收", "评审人姓名：", text=default)
+        if not ok or not reviewer.strip():
+            return
+        note, ok = QInputDialog.getMultiLineText(self, "评审签收", "评审意见（可留空）：")
+        if not ok:
+            return
+        try:
+            result = self.bridge.record_signoff(reviewer.strip(), note.strip())
+            self.settings.setValue("reviewer", reviewer.strip())
+            self.status.setText(
+                f"评审签收完成：{result['reviewer']} · 绑定 {len(result['parts'])} 份 PDF"
+            )
+        except Exception as error:
+            self._worker_error(str(error))
+
     def _bundle(self):
         if not self.batch_dir:
+            return
+        if self.bridge is None:
+            self._worker_error("批次未接入 AgentD 会话，请重新打开批次")
+            return
+        signoff = self.bridge.signoff()
+        if not signoff:
+            QMessageBox.information(
+                self, "需要评审签收",
+                "主流程要求评审人签收后才能打包交付；请先点击“评审签收”。",
+            )
             return
         groups = []
         count = pages = 0
@@ -1008,11 +1120,16 @@ class MainWindow(QMainWindow):
             groups.append(score["title"] + "：" + "、".join(p["name"] for p in parts))
         summary = "\n".join(groups)
         response = QMessageBox.question(self, "确认人工审阅",
-            f"{summary}\n共 {count} 份 PDF，{pages} 页。已审阅并打包？")
+            f"{summary}\n共 {count} 份 PDF，{pages} 页。\n"
+            f"评审人：{signoff.get('reviewer')}（{signoff.get('decided_at', '')[:16]}）。已审阅并打包？")
         if response == QMessageBox.Yes:
             try:
-                destination = make_bundle(self.batch_dir, confirm_review=True)
-                self.status.setText(f"交付包：{destination}")
+                result = self.bridge.bundle(require_signoff=True)
+                self.manifest = read_manifest(self.batch_dir)
+                self._reload_results()
+                self.status.setText(
+                    f"交付包：{result['archive']}（{result.get('bytes')} 字节，签收人 {signoff.get('reviewer')}）"
+                )
             except Exception as error:
                 self._worker_error(str(error))
 

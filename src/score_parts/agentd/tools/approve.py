@@ -8,20 +8,60 @@ handler itself never sees the token or the session secret.
 from __future__ import annotations
 
 import copy
+import json
 import zipfile
 from pathlib import Path
 from typing import Any
 
 from score_parts import batch as batch_module
 
-from ..contracts.envelope import Artifact, Evidence, digest_file
+from ..contracts.envelope import Artifact, Evidence, digest_file, utc_now
 from ._registry import ToolResult, ToolSpec
 from ._shared import BatchLookupError, load_batch_part
 from .write import WriteError, _artifact, _one_score, _store
 
+SIGNOFF_FILE = "signoff.json"
+
 
 def _manifest_sha(batch_dir: Path) -> str:
     return digest_file(batch_dir / "manifest.json")
+
+
+def _delivery_parts(batch_dir: Path, manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for score in manifest.get("scores", []):
+        for part in score.get("outputs", []):
+            pdf = batch_dir / Path(part["file"])
+            if not pdf.is_file():
+                raise WriteError(f"交付 PDF 不存在: {part['file']}")
+            rows.append({
+                "file": part.get("file"),
+                "sha256": digest_file(pdf),
+                "pages": part.get("pages"),
+            })
+    return rows
+
+
+def read_signoff(batch_dir: Path) -> dict[str, Any]:
+    """Return the reviewer sign-off, rejecting stale or missing records."""
+
+    path = batch_dir / SIGNOFF_FILE
+    if not path.is_file():
+        raise WriteError("尚未评审签收；请先由评审人签收再打包交付")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise WriteError(f"签收记录无法读取: {error}") from error
+    if data.get("decision") != "approved":
+        raise WriteError("评审结论不是“签收通过”，拒绝打包")
+    if not str(data.get("reviewer") or "").strip():
+        raise WriteError("签收记录缺少评审人")
+    manifest = batch_module.read_manifest(batch_dir)
+    if data.get("manifest_sha256") != _manifest_sha(batch_dir):
+        raise WriteError("签收后批次清单已变化，请评审人重新签收")
+    if data.get("parts") != _delivery_parts(batch_dir, manifest):
+        raise WriteError("签收后交付 PDF 已变化，请评审人重新签收")
+    return data
 
 
 def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
@@ -109,6 +149,8 @@ def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler
 def _bundle(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
     store = _store(ctx)
     batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
+    if params.get("require_signoff"):
+        read_signoff(batch_dir)
     manifest_path = batch_dir / "manifest.json"
     report_path = batch_dir / "report.html"
     transaction = store.transaction("bundle_delivery", modify=[manifest_path, report_path])
@@ -151,6 +193,73 @@ def _bundle(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handle
     )
 
 
+def _record_signoff(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
+    store = _store(ctx)
+    batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
+    reviewer = str(params.get("reviewer") or "").strip()
+    if not reviewer:
+        raise WriteError("评审人不能为空")
+    decision = str(params.get("decision") or "approved")
+    if decision != "approved":
+        raise WriteError("只支持“签收通过”（approved）")
+    note = str(params.get("note") or "")
+    path = batch_dir / SIGNOFF_FILE
+    payload = {
+        "format": 1,
+        "reviewer": reviewer,
+        "decision": decision,
+        "note": note,
+        "decided_at": utc_now(),
+        "manifest_sha256": _manifest_sha(batch_dir),
+        "parts": _delivery_parts(batch_dir, manifest),
+        "session_id": ctx.session.session_id if ctx.session else None,
+    }
+    existed = path.exists()
+    transaction = store.transaction(
+        "record_signoff",
+        modify=[path] if existed else [],
+        create=[] if existed else [path],
+    )
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
+    undo = transaction.finish()
+    evidence = [
+        Evidence(
+            source=str(path),
+            locator="signoff:reviewer",
+            claim=f"评审人 {reviewer} 于 {payload['decided_at']} 签收",
+            digest=digest_file(path),
+        ),
+        Evidence(
+            source=str(batch_dir / "manifest.json"),
+            locator="manifest:sha256",
+            claim="签收绑定当前批次清单与全部交付 PDF",
+            digest=payload["manifest_sha256"],
+        ),
+    ]
+    for item in payload["parts"]:
+        evidence.append(Evidence(
+            source=str(batch_dir / Path(item["file"])),
+            locator="signoff:part",
+            claim=f"{item['file']}（{item['pages']} 页）已评审",
+            digest=item["sha256"],
+        ))
+    return ToolResult(
+        result={
+            "batch_id": batch_entry["batch_id"],
+            "reviewer": reviewer,
+            "decision": decision,
+            "decided_at": payload["decided_at"],
+            "manifest_sha256": payload["manifest_sha256"],
+            "parts": payload["parts"],
+            "signoff_sha256": digest_file(path),
+        },
+        artifacts=(_artifact(path),),
+        evidence=tuple(evidence),
+        undo=undo,
+    )
+
+
 _BATCH = {"batch_id": {"type": "string", "minLength": 1}}
 _PART = {"part": {"type": "string", "minLength": 1}}
 
@@ -172,17 +281,38 @@ SPECS = [
     ),
     ToolSpec(
         name="bundle_delivery",
-        version="0.2",
+        version="0.3",
         kind="approve",
-        description="人工签批后把已审阅批次打成 delivery.zip。",
+        description="人工签批后把已审阅批次打成 delivery.zip；可要求评审人签收。",
         input_schema={
             "type": "object",
-            "properties": dict(_BATCH),
+            "properties": {**_BATCH, "require_signoff": {"type": "boolean"}},
             "required": ["batch_id"],
             "additionalProperties": False,
         },
         handler=_bundle,
         requires_approval=True,
+        available=True,
+    ),
+    ToolSpec(
+        name="record_signoff",
+        version="0.3",
+        kind="approve",
+        description="记录评审人签收（绑定当前 manifest 与全部交付 PDF）；非加密签名。",
+        input_schema={
+            "type": "object",
+            "properties": {
+                **_BATCH,
+                "reviewer": {"type": "string", "minLength": 1},
+                "decision": {"type": "string", "enum": ["approved"]},
+                "note": {"type": "string"},
+            },
+            "required": ["batch_id", "reviewer"],
+            "additionalProperties": False,
+        },
+        handler=_record_signoff,
+        operator_only=True,
+        requires_approval=False,
         available=True,
     ),
 ]

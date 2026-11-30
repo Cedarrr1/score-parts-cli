@@ -135,9 +135,8 @@ def _extract_parts(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
         scale=int(params.get("scale", 70)),
         selected=list(params.get("parts") or []),
     )
-    batch_dir = ctx.session.root / record["dir"]
+    _entry, batch_dir, manifest = store.get_batch(record["batch_id"])
     manifest_path = batch_dir / "manifest.json"
-    manifest = batch_module.read_manifest(batch_dir)
     score = _one_score(manifest)
     transaction.add_created(batch_dir)
     undo = transaction.finish()
@@ -392,6 +391,177 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
 # discard_candidate
 # ---------------------------------------------------------------------------
 
+def _extract_batch(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
+    """Export one multi-score batch to an operator-chosen output root.
+
+    This is the desktop's "生成并检查分谱" path: sources come from the session
+    registry, the batch directory is created outside the session (next to the
+    delivery output the operator picked) and then attached as an external batch.
+    """
+
+    store = _store(ctx)
+    items = list(params.get("scores") or [])
+    if not items:
+        raise WriteError("至少需要一个总谱句柄")
+    sources: list[Path] = []
+    selected: dict[str, list[str]] = {}
+    for item in items:
+        _entry, source = store.get_import(str(item["score_id"]))
+        sources.append(source)
+        parts = [str(part) for part in (item.get("parts") or [])]
+        if parts:
+            selected[str(source.resolve())] = parts
+    output_root = Path(str(params["output_root"])).expanduser().resolve()
+    output_root.mkdir(parents=True, exist_ok=True)
+    case_exists = store.case_file.exists()
+    transaction = store.transaction(
+        "extract_batch",
+        modify=[store.case_file] if case_exists else [],
+        create=[] if case_exists else [store.case_file],
+    )
+    batch_dir = batch_module.run_batch(
+        sources,
+        output_root,
+        scale=int(params.get("scale", 70)),
+        filename_pattern=str(params.get("filename_pattern") or "{title} - {part}"),
+        selected=selected or None,
+    )
+    record = store.attach_batch(batch_dir)
+    transaction.add_created(batch_dir)
+    undo = transaction.finish()
+    manifest_path = batch_dir / "manifest.json"
+    manifest = batch_module.read_manifest(batch_dir)
+    rows: list[dict[str, Any]] = []
+    evidence: list[Evidence] = [Evidence(
+        source=str(manifest_path),
+        locator="manifest:scores",
+        claim=f"外部批次 {record['batch_id']} 已在会话登记（{len(manifest.get('scores', []))} 份总谱）",
+        digest=digest_file(manifest_path),
+    )]
+    for score in manifest.get("scores", []):
+        part_rows = []
+        for output in score.get("outputs", []):
+            pdf = batch_dir / output["file"]
+            part_rows.append({
+                "id": output.get("id"),
+                "name": output.get("name"),
+                "file": output.get("file"),
+                "pages": output.get("pages"),
+                "pdf_sha256": digest_file(pdf),
+            })
+            evidence.append(Evidence(
+                source=str(pdf),
+                locator=f"part:{output.get('id')}:pdf",
+                claim=f"{output.get('name')}：{output.get('pages')} 页",
+                digest=digest_file(pdf),
+            ))
+        rows.append({"title": score.get("title"), "outputs": part_rows})
+    return ToolResult(
+        result={
+            "batch_id": record["batch_id"],
+            "dir": batch_dir.as_posix(),
+            "scores": rows,
+            "manifest_sha256": digest_file(manifest_path),
+        },
+        artifacts=(_artifact(manifest_path),),
+        evidence=tuple(evidence),
+        undo=undo,
+    )
+
+
+def _render_layout_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
+    """Render a whole-part candidate at a different scale/margin (legacy 单声部重排)."""
+
+    store = _store(ctx)
+    batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
+    try:
+        _batch, manifest, score, output = load_batch_part(batch_dir, str(params["part"]))
+    except BatchLookupError as error:
+        raise WriteError(str(error)) from error
+    if params.get("source"):
+        source = Path(str(params["source"])).expanduser().resolve()
+    elif batch_entry.get("source"):
+        source = Path(str(batch_entry["source"]))
+    elif batch_entry.get("score_id"):
+        source = _source_for(ctx, batch_entry)
+    else:
+        raise WriteError("该批次没有登记源谱路径；请通过 source 参数提供")
+    if not source.is_file():
+        raise WriteError(f"批次源谱不存在: {source}")
+    scale = int(params.get("scale", 65))
+    margin = int(params.get("margin_mm", 12))
+    manifest_path = batch_dir / "manifest.json"
+    report_path = batch_dir / "report.html"
+    transaction = store.transaction(
+        "render_layout_candidate", modify=[manifest_path, report_path]
+    )
+    try:
+        candidate = batch_module.layout_candidate(
+            batch_dir, source, score, output, scale, margin
+        )
+    except (ValueError, OSError) as error:
+        raise WriteError(f"候选渲染失败: {error}") from error
+    transaction.add_created(batch_dir / str(candidate["file"]))
+    pdf = batch_dir / Path(candidate["file"])
+    candidate["previous_pdf_sha256"] = digest_file(batch_dir / Path(output["file"]))
+    if not candidate.get("candidate_id"):
+        import secrets
+
+        candidate["candidate_id"] = f"cand-{secrets.token_hex(6)}"
+    candidate["pdf_sha256"] = digest_file(pdf)
+    candidate.setdefault("created_at", utc_now())
+    output["layout_candidate"] = candidate
+    manifest["reviewed"] = False
+    batch_module.save_manifest(batch_dir, manifest)
+    undo = transaction.finish()
+    evidence = [
+        Evidence(
+            source=str(pdf),
+            locator="pdf:candidate",
+            claim=(
+                f"整声部重排候选 {candidate.get('candidate_id') or candidate.get('id')}："
+                f"{candidate['pages']} 页，scale={candidate.get('scale')}，margin={candidate.get('margin_mm')} mm"
+            ),
+            digest=digest_file(pdf),
+        ),
+        Evidence(
+            source=str(batch_dir / Path(output["file"])),
+            locator="pdf:current",
+            claim="当前交付版 PDF（采用前保持不变）",
+            digest=digest_file(batch_dir / Path(output["file"])),
+        ),
+        Evidence(
+            source=str(manifest_path),
+            locator="manifest:layout_candidate",
+            claim="候选已登记，等待人工采用",
+            digest=digest_file(manifest_path),
+        ),
+    ]
+    return ToolResult(
+        result={
+            "batch_id": batch_entry["batch_id"],
+            "part": output.get("id"),
+            "part_name": output.get("name"),
+            "candidate_id": candidate.get("candidate_id") or candidate.get("id"),
+            "file": candidate["file"],
+            "pdf_sha256": digest_file(pdf),
+            "previous_pdf_sha256": candidate["previous_pdf_sha256"],
+            "pages": candidate["pages"],
+            "scale": candidate.get("scale"),
+            "margin_mm": candidate.get("margin_mm"),
+            "findings": [
+                {"code": item.get("code"), "severity": item.get("severity"),
+                 "page": item.get("page"), "message": item.get("message")}
+                for item in candidate.get("findings", [])
+            ],
+            "manifest_sha256": digest_file(manifest_path),
+        },
+        artifacts=(_artifact(pdf),),
+        evidence=tuple(evidence),
+        undo=undo,
+    )
+
+
 def _discard_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
     store = _store(ctx)
     batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
@@ -525,6 +695,37 @@ SPECS = [
         available=True,
     ),
     ToolSpec(
+        name="extract_batch",
+        version="0.3",
+        kind="write",
+        description="把多份会话内总谱导出为一个外部批次目录（桌面生成主路径；可回滚整批）。",
+        input_schema={
+            "type": "object",
+            "properties": {
+                "scores": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "score_id": {"type": "string", "minLength": 1},
+                            "parts": {"type": "array", "items": {"type": "string"}},
+                        },
+                        "required": ["score_id"],
+                        "additionalProperties": False,
+                    },
+                },
+                "output_root": {"type": "string", "minLength": 1},
+                "scale": {"type": "integer"},
+                "filename_pattern": {"type": "string"},
+            },
+            "required": ["scores", "output_root"],
+            "additionalProperties": False,
+        },
+        handler=_extract_batch,
+        available=True,
+    ),
+    ToolSpec(
         name="first_layout",
         version="0.2",
         kind="write",
@@ -558,6 +759,26 @@ SPECS = [
             "additionalProperties": False,
         },
         handler=_render_candidate,
+        available=True,
+    ),
+    ToolSpec(
+        name="render_layout_candidate",
+        version="0.3",
+        kind="write",
+        description="按整声部比例/页边距重排候选（旧“单声部重排”路径）；等待人工采用。",
+        input_schema={
+            "type": "object",
+            "properties": {
+                "batch_id": {"type": "string", "minLength": 1},
+                "part": {"type": "string", "minLength": 1},
+                "scale": {"type": "integer"},
+                "margin_mm": {"type": "integer"},
+                "source": _PATH,
+            },
+            "required": ["batch_id", "part"],
+            "additionalProperties": False,
+        },
+        handler=_render_layout_candidate,
         available=True,
     ),
     ToolSpec(

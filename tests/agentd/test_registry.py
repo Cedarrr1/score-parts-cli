@@ -175,8 +175,10 @@ class DefaultRegistryTest(unittest.TestCase):
         names = set(registry.names())
         self.assertTrue({"inspect_score", "analyze_boundaries", "check_layout"} <= names)
         self.assertTrue({"first_layout", "render_candidate", "revert"} <= names)
-        self.assertTrue({"adopt_candidate", "bundle_delivery"} <= names)
-        for name in ("first_layout", "render_candidate", "revert"):
+        self.assertTrue({"extract_batch", "render_layout_candidate"} <= names)
+        self.assertTrue({"adopt_candidate", "bundle_delivery", "record_signoff"} <= names)
+        for name in ("first_layout", "render_candidate", "revert",
+                     "extract_batch", "render_layout_candidate"):
             spec = registry.get(name)
             self.assertTrue(spec.available)
             self.assertEqual(spec.kind, "write")
@@ -186,6 +188,11 @@ class DefaultRegistryTest(unittest.TestCase):
             self.assertTrue(spec.available)
             self.assertEqual(spec.kind, "approve")
             self.assertTrue(spec.requires_approval)
+        signoff = registry.get("record_signoff")
+        self.assertTrue(signoff.available)
+        self.assertEqual(signoff.kind, "approve")
+        self.assertFalse(signoff.requires_approval)
+        self.assertTrue(signoff.operator_only)
         self.assertTrue(registry.get("import_score").operator_only)
 
     def test_read_only_tools_available(self) -> None:

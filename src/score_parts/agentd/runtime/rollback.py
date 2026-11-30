@@ -102,8 +102,18 @@ class WriteTransaction:
         """Register a path created after construction (e.g. a temp dir name)."""
 
         assert self.restores is not None
-        relative = _relative(self.session, path)
-        target = self.session.root / relative
+        target = Path(path).resolve()
+        try:
+            relative = target.relative_to(self.session.root).as_posix()
+        except ValueError:
+            # External batch directories (the desktop's chosen output root) are
+            # created outside the session; record the absolute path instead.
+            absolute = str(target)
+            if not any(item.path == absolute for item in self.restores):
+                self.restores.append(
+                    RestoreItem(path=absolute, sha256=STATE_UNKNOWN, backup=NEW_MARKER)
+                )
+            return
         if target.exists() and target.is_file():
             item = self._capture(target, self.session.backup_dir / self.token)
             if item is not None:
@@ -164,7 +174,10 @@ def apply_undo(session, token: str) -> tuple[list[dict[str, str]], RollbackRecor
         raise RollbackError("回滚记录属于另一个会话")
     actions: list[dict[str, str]] = []
     for item in record.restores:
-        target = session.root / item.path
+        if Path(item.path).is_absolute():
+            target = Path(item.path)
+        else:
+            target = session.root / item.path
         if item.backup == NEW_MARKER:
             _remove(target)
             actions.append({"path": item.path, "action": "removed", "sha256": ""})

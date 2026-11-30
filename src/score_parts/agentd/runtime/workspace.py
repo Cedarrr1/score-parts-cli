@@ -128,23 +128,69 @@ class CaseStore:
         return entry, path
 
     # -- batches --------------------------------------------------------
+    def attach_batch(self, batch_dir: str | Path, *, batch_id: str | None = None,
+                     source: str | Path | None = None) -> dict[str, Any]:
+        """Register an existing batch directory (produced outside the store)."""
+
+        directory = Path(batch_dir).expanduser().resolve()
+        manifest_path = directory / "manifest.json"
+        if not manifest_path.is_file():
+            raise WorkspaceError(f"批次清单不存在: {manifest_path}")
+        manifest = batch_module.read_manifest(directory)
+        ident = _safe_token(batch_id) if batch_id else _safe_token(directory.name)
+        data = self.load()
+        existing = data["batches"].get(ident)
+        if existing is not None and Path(str(existing.get("dir") or "")) != directory:
+            raise WorkspaceError(f"batch_id 已被另一批次占用: {ident}")
+        refreshed_source = (
+            str(Path(source).expanduser().resolve()) if source
+            else (existing or {}).get("source")
+        )
+        record = {
+            "batch_id": ident,
+            "score_id": None,
+            "dir": directory.as_posix(),
+            "external": True,
+            "source": refreshed_source,
+            "manifest_sha256": digest_file(manifest_path),
+            "created_at": (existing or {}).get("created_at") or _now(),
+            "parts": [
+                {
+                    "id": output.get("id"),
+                    "name": output.get("name"),
+                    "file": output.get("file"),
+                    "pages": output.get("pages"),
+                }
+                for score in manifest.get("scores", [])
+                for output in score.get("outputs", [])
+            ],
+        }
+        data["batches"][ident] = record
+        self.save(data)
+        return record
+
     def create_parts(self, score_id: str, *, scale: int = 70,
-                     selected: list[str] | None = None) -> dict[str, Any]:
+                     selected: list[str] | None = None,
+                     output_root: str | Path | None = None) -> dict[str, Any]:
         entry, source = self.get_import(score_id)
         chosen = None
         if selected:
             chosen = {str(source.resolve()): [str(part) for part in selected]}
+        root = Path(output_root).expanduser().resolve() if output_root else self.parts_dir
         batch_dir = batch_module.run_batch(
-            [source], self.parts_dir, scale=int(scale), selected=chosen
+            [source], root, scale=int(scale), selected=chosen
         )
         manifest = batch_module.read_manifest(batch_dir)
         manifest_path = batch_dir / "manifest.json"
         data = self.load()
         batch_id = batch_dir.name
+        external = root != self.parts_dir
         record = {
             "batch_id": batch_id,
             "score_id": str(score_id),
-            "dir": batch_dir.relative_to(self.session.root).as_posix(),
+            "dir": batch_dir.as_posix() if external else batch_dir.relative_to(self.session.root).as_posix(),
+            "external": external,
+            "source": str(source.resolve()),
             "manifest_sha256": digest_file(manifest_path),
             "created_at": _now(),
             "parts": [
@@ -167,7 +213,10 @@ class CaseStore:
         entry = data["batches"].get(str(batch_id))
         if entry is None:
             raise WorkspaceError(f"未知的批次句柄: {batch_id}")
-        batch_dir = self.session.root / entry["dir"]
+        if entry.get("external"):
+            batch_dir = Path(entry["dir"])
+        else:
+            batch_dir = self.session.root / entry["dir"]
         if not (batch_dir / "manifest.json").is_file():
             raise WorkspaceError(f"批次清单丢失: {entry['dir']}")
         return entry, batch_dir, batch_module.read_manifest(batch_dir)
