@@ -18,7 +18,10 @@ from score_parts.agentd.runtime.session import Session
 from score_parts.agentd.runtime.workspace import CaseStore
 from score_parts.agentd.tools._registry import build_default_registry
 
-from .helpers import TempFixture
+try:  # unittest discovery imports modules as top-level names
+    from .helpers import TempFixture
+except ImportError:  # pragma: no cover - discovery path
+    from helpers import TempFixture  # type: ignore[no-redef]
 
 
 class FakeResponses:
