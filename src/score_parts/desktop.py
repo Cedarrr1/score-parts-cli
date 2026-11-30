@@ -243,6 +243,9 @@ class MainWindow(QMainWindow):
         self.agentd_button = QPushButton("AgentD 交付助手（验版/对照/审计/调查）")
         self.agentd_button.clicked.connect(self._open_agentd)
         left_layout.addWidget(self.agentd_button)
+        self.agent_run_button = QPushButton("Agent 运行")
+        self.agent_run_button.clicked.connect(self._open_agent_run)
+        left_layout.addWidget(self.agent_run_button)
         splitter.addWidget(left)
 
         right = QWidget()
@@ -1063,6 +1066,22 @@ class MainWindow(QMainWindow):
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.batch_dir / "report.html")))
+
+    def _open_agent_run(self):
+        if self.worker and self.worker.isRunning():
+            QMessageBox.information(self, "Agent 运行", "请等待当前任务结束。")
+            return
+        if self.bridge is None or not self.current_part:
+            QMessageBox.information(self, "Agent 运行", "请先打开批次并选择声部。")
+            return
+        from .agent_run_ui import AgentRunDialog
+
+        part = self.current_part
+        ref = str(part.get("id") or part.get("name") or part["file"])
+        dialog = AgentRunDialog(self.bridge, ref, self)
+        dialog.exec()
+        if dialog.changed:
+            self._reload_results()
 
     def _open_agentd(self):
         """在桌面内打开 AgentD 只读工具（回执写入独立会话目录）。"""

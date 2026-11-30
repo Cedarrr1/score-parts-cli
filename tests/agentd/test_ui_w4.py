@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import unittest
 from pathlib import Path
 
@@ -84,6 +85,30 @@ class DesktopDialogSmokeTest(TempFixture):
             self.assertIn("agentd-session-", dialog.default_session_dir().name)
             text = dialog.output.toPlainText()
             self.assertEqual(text, "")
+        finally:
+            dialog.close()
+            application.processEvents()
+
+
+class AgentRunDialogSmokeTest(TempFixture):
+    def test_agent_run_dialog_builds_offscreen(self) -> None:
+        try:
+            from PySide6.QtWidgets import QApplication
+            from score_parts.agent_run_ui import AgentRunDialog
+            from score_parts.agentd.bridge import AgentdBridge
+        except ImportError:  # pragma: no cover - 桌面依赖缺失时跳过
+            self.skipTest("PySide6 不可用")
+        application = QApplication.instance() or QApplication([])
+        work = self.root / "batch-agent-run"
+        if not work.exists():
+            shutil.copytree(self.batch_dir, work)
+        bridge = AgentdBridge.for_batch(work)
+        dialog = AgentRunDialog(bridge, self.part_ref())
+        try:
+            self.assertEqual(dialog.policy.count(), 3)
+            self.assertIn("OpenAI", dialog.policy.itemText(0))
+            self.assertTrue(dialog.goal.text().strip())
+            self.assertFalse(dialog.changed)
         finally:
             dialog.close()
             application.processEvents()
