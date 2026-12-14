@@ -1,0 +1,13 @@
+{
+  "first": "repair",
+  "outcome": "repair",
+  "fault": null,
+  "required_capability": null,
+  "codes": [
+    "E_PAGE_LIMIT"
+  ],
+  "reference_layout": {
+    "scale": 60,
+    "margin_mm": 12
+  }
+}

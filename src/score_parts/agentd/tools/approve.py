@@ -75,6 +75,11 @@ def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler
     candidate = output.get("layout_candidate")
     if not candidate:
         raise WriteError("该声部没有待采用的候选；请先调用 render_candidate")
+    if "expected_pdf_sha256" in params and params["expected_pdf_sha256"] != candidate.get("pdf_sha256"):
+        raise WriteError("待采用的候选版已经更换，请重新对照并确认")
+    previous_digest = candidate.get("previous_pdf_sha256")
+    if previous_digest and digest_file(batch_dir / output["file"]) != previous_digest:
+        raise WriteError("原交付 PDF 已变化，请重新生成候选")
     pdf = batch_dir / Path(candidate["file"])
     if not pdf.is_file():
         raise WriteError(f"候选 PDF 不存在: {candidate['file']}")
@@ -102,6 +107,11 @@ def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler
         "layout_session": f"agentd:{ctx.session.session_id}",
         "adopted_at": candidate.get("created_at"),
     }
+    for key in ("template", "template_version"):
+        if key in previous:
+            replacement[key] = previous[key]
+    if candidate.get("layout_metrics"):
+        replacement["layout_metrics"] = candidate["layout_metrics"]
     outputs = score.setdefault("outputs", [])
     outputs[outputs.index(output)] = replacement
     manifest["reviewed"] = False
@@ -149,7 +159,7 @@ def _adopt(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler
 def _bundle(ctx, params: dict[str, Any]) -> ToolResult:  # noqa: ANN001 - handler signature
     store = _store(ctx)
     batch_entry, batch_dir, manifest = store.get_batch(str(params["batch_id"]))
-    if params.get("require_signoff"):
+    if ctx.actor == "agent" or params.get("require_signoff"):
         read_signoff(batch_dir)
     manifest_path = batch_dir / "manifest.json"
     report_path = batch_dir / "report.html"
@@ -271,7 +281,7 @@ SPECS = [
         description="人工签批后采用候选版本；写 previous_layout，可回滚。",
         input_schema={
             "type": "object",
-            "properties": {**_BATCH, **_PART},
+            "properties": {**_BATCH, **_PART, "expected_pdf_sha256": {"type": "string"}},
             "required": ["batch_id", "part"],
             "additionalProperties": False,
         },

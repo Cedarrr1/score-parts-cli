@@ -81,6 +81,12 @@ class WriteToolTest(TempFixture):
         self.assertIn("layout_candidate", output)
         self.assertEqual(output["layout_candidate"]["pdf_sha256"], rendered.result["pdf_sha256"])
 
+        impact = rendered.result["impact"]
+        self.assertEqual(impact["measure"], 75)
+        self.assertEqual(impact["candidate"]["page"], 2)
+        self.assertEqual(impact["candidate"]["system"], 1)
+        self.assertIn(1, impact["changed_pages"])
+        self.assertIn(2, impact["changed_pages"])
         discarded = self.call("discard_candidate", {"batch_id": batch_id, "part": part})
         self.assertTrue(discarded.ok, discarded.error)
         manifest = batch_module.read_manifest(self.session.root / extracted["dir"])
@@ -91,6 +97,18 @@ class WriteToolTest(TempFixture):
         self.assertTrue(reverted.ok, reverted.error)
         manifest = batch_module.read_manifest(self.session.root / extracted["dir"])
         self.assertIn("layout_candidate", manifest["scores"][0]["outputs"][0])
+
+    def test_earlier_turn_tracks_same_measure_across_pages(self):
+        extracted = self.import_and_extract()
+        params = {"batch_id": extracted["batch_id"], "part": extracted["parts"][0]["id"]}
+        boundary = self.call("review_turn", {**params, "page": 1}).result["boundaries"][0]
+        target = boundary["page_start"] - 1
+        rendered = self.call("render_candidate", {**params, "page": 1, "break_before": target})
+        self.assertTrue(rendered.ok, rendered.error)
+        impact = rendered.result["impact"]
+        self.assertEqual((impact["original"]["page"], impact["candidate"]["page"]), (1, 2))
+        self.assertEqual(impact["candidate"]["system"], 1)
+        self.assertEqual(impact["measure"], target)
 
     def test_render_rejects_bad_page_and_break(self) -> None:
         extracted = self.import_and_extract()

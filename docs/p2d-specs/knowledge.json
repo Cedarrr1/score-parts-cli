@@ -1,0 +1,12 @@
+{
+  "files": {
+    "src\\score_parts\\skills\\layout-repair\\references\\rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+    "src\\score_parts\\skills\\layout-repair\\SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+    "src\\score_parts\\skills\\qa-triage\\references\\rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+    "src\\score_parts\\skills\\qa-triage\\SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+    "src\\score_parts\\skills\\score-extract\\references\\rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+    "src\\score_parts\\skills\\score-extract\\SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59"
+  },
+  "skill_fingerprint": "07d2d375781947840742f341886236ae6a9f6f429a78655d81554de864ebb833",
+  "rule": "Exact existing body/reference bytes; no content edits"
+}

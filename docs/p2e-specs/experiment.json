@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "classification": "Exploratory concurrent factorial on fixed corrected executor: none/full x nominal-token/economic policy; not a counterfactual continuation or final skill-value verdict",
+  "base_dataset": "benchmarks/p2-hard-v2",
+  "base_freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "split": "development",
+  "task_selection": "All 12 development tasks; 4 work families; 2 initial controls,6 feasible repairs,4 bounded infeasible",
+  "conditions": [
+    {
+      "id": "none-tokens",
+      "context_mode": "history_state",
+      "skill_mode": "none",
+      "budget_mode": "tokens"
+    },
+    {
+      "id": "none-economic",
+      "context_mode": "history_state",
+      "skill_mode": "none",
+      "budget_mode": "economic"
+    },
+    {
+      "id": "full-tokens",
+      "context_mode": "history_state",
+      "skill_mode": "full",
+      "budget_mode": "tokens"
+    },
+    {
+      "id": "full-economic",
+      "context_mode": "history_state",
+      "skill_mode": "full",
+      "budget_mode": "economic"
+    }
+  ],
+  "repeats": 3,
+  "cells": 144,
+  "description": "D2",
+  "load_policy": "strict",
+  "limits": {
+    "domain_calls": 12,
+    "modifications": 3,
+    "controller_steps": 21
+  },
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "primary": "Paired artifact success on feasible repairs within each skill arm for economic minus token policy. Also report full minus none within each policy and interaction; 18 assigned repair runs per condition.",
+  "secondary": [
+    "Effective modification initiation",
+    "task all-three-success",
+    "T_first/R_first with no-modification missingness",
+    "initially-satisfied success/unnecessary modifications",
+    "explicit correct escalation separate from guards",
+    "requests per run and their allocation",
+    "per-request metered input and local bytes",
+    "cumulative input/output/cache, fixed-policy USD, wall time",
+    "precise guard reasons",
+    "observed-prefix sensitivity at half/central/double monetary cap; no extrapolated continuation"
+  ],
+  "contrasts": [
+    "Within skill economic minus token",
+    "Within policy full minus none",
+    "Difference of within-skill policy gains; source-family clustered bootstrap, exploratory"
+  ],
+  "gates": {
+    "engineering": "State invariants, exact cell coverage, usage accounting, no post-overrun tools, independent artifact oracle, source unchanged, no automatic delivery",
+    "mechanism_signal": "Positive within-progressive modification-initiation difference; report magnitude/uncertainty; no arbitrary significance claim",
+    "product": "Success/pass^3/preservation separate; no statistical noninferiority claim without margin and adequate new families",
+    "next": "No automatic production adoption, relaxation of controls, or skill-line termination. Retain all failures; choose architecture only after reporting success/stability, controls, strict duplicate safety, fixed-policy cost and latency. New balanced holdout is required before deployment."
+  },
+  "execution": "All144 cells rerun concurrently on corrected frozen executor, fixed-seed interleaving and <=4 workers. Register all scripts/runtime/knowledge/pricing/schedule before calls. Errors retained and no automatic ambiguous reruns. No prior cells spliced into factorial.",
+  "budget_visibility": "Both conditions show same cost_budget fields and remaining active raw tokens; policy explicitly visible. Token arm enforces16k plus common64k outer safety; economic enforces USD cap plus64k outer safety. Other limits identical; do not equate these constraints.",
+  "limitations": [
+    "Previously inspected four development families, all P1",
+    "Provider alias configuration fixed, underlying weights not independently frozen",
+    "Cache hits may vary with prior traffic and ordering; actual usage recorded, fixed-seed interleave, no unlogged prewarming",
+    "Monetary policy changes allowed processing, output allowance and visible resources; not pure accounting revaluation",
+    "Economic cap uses frozen peak policy weights, not invoice; off-peak .5x sensitivity is descriptive",
+    "Conservative miss reservation may stop with remaining dollars; classify distinctly",
+    "Full system/state card duplication retained; no claim about optimal static injection or skills generally"
+  ],
+  "delivery": {
+    "full": "Same full bodies/reference preloaded as P2d, explicit in state card; both load tools hidden and runtime rejects unoffered tools",
+    "none": "No skill index/body/reference/loading tools; same 8 schemas as full",
+    "interpretation": "Full content remains duplicated across system/state card as existing implementation; delivery fixed in all policy cells; no content or dedup change"
+  },
+  "knowledge_files": {
+    "src\\score_parts\\skills\\layout-repair\\references\\rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+    "src\\score_parts\\skills\\layout-repair\\SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+    "src\\score_parts\\skills\\qa-triage\\references\\rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+    "src\\score_parts\\skills\\qa-triage\\SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+    "src\\score_parts\\skills\\score-extract\\references\\rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+    "src\\score_parts\\skills\\score-extract\\SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59"
+  },
+  "cost_feasibility": "USD cap .0048 = 16000 all-miss input tokens at frozen peak .30/million. Not selected by outcomes; excludes hypothetical future-cache assumptions. Test fixed-rate economic policy, not actual invoice discounts.",
+  "token_caps": {
+    "tokens": 16000,
+    "economic": 64000
+  },
+  "raw_safety_tokens": 64000,
+  "prices": {
+    "input": 0.3,
+    "cached": 0.006,
+    "output": 1.2
+  },
+  "cost_limit_usd": 0.0048,
+  "reservation": "Economic preflight charges estimated next input entirely as miss and reserves >=256 output tokens; max output <=1024 and affordability bound. Actual cached usage charged afterwards; raw cap and USD actual overrun checked before any action."
+}

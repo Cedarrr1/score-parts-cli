@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-24",
+  "purpose": "Pre-P0/P1 engineering baseline; old acceptance cases are development data",
+  "files": {
+    "src/score_parts/__init__.py": "870a51b88c4afde403221139040bd8671d03e1a93dfa589ae48410d81369f443",
+    "src/score_parts/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/score_parts/agent.py": "1c3eaf2af9c638aaf4bca3c31a7e0419f2dfa1205f2211cd0fd999e0f2d6805d",
+    "src/score_parts/agent_bundle.py": "3d30957c82ddfcf7f54a64b0b598fbce08c98991cb86f7d51d2d679b8eb1e0ad",
+    "src/score_parts/agent_tools.py": "f6d9c8e791516ea07390fa28f46811e212767a86d4a02e60066a6f8ee603ed5e",
+    "src/score_parts/ai_client.py": "670de2bcb4a36fe61eea4ee4f2570f7b7f7eec871fb4575107d62b6fc643eebf",
+    "src/score_parts/ai_service.py": "713fb346da205a4f5155d1257e173e3881e7f3816972aee8d962c396a905dbf9",
+    "src/score_parts/batch.py": "8564f132e18191d37c69735f1759edd69cf216517ff22681abb770b7536124a9",
+    "src/score_parts/batch_cli.py": "871bc9d41d8854c94f8d8df0f6d3b41ada9786543111c81085764c56413e013a",
+    "src/score_parts/benchmark.py": "729959c0af660f6ff2a69a3ff661719416e40b1f2224356bf1ee58f72eaa74a8",
+    "src/score_parts/cli.py": "71fdd1fd7ad48eecd83d54821412473a4d1aaaaf874adb9080ee0236dc38ae1f",
+    "src/score_parts/desktop.py": "51c0587dac078f10c08d87f1f31572ddb2e0f0dccdc367a3aec1160accb8d8d4",
+    "src/score_parts/engine.py": "9b33253198524b368250a151a8ea453d1f5c8b9d249a058871b71e26bc4813f7",
+    "src/score_parts/model_adapter.py": "3926d44025e000a3dcd3ff30176d91396783f709550607357b9158a65a519b1c",
+    "src/score_parts/quality.py": "34be1ea3b27f98fc6d6dcc246b9f4686b415890a0d62832f8a89501a79fd0967",
+    "src/score_parts/skill_library.py": "53aeeba569a486527d69a11a1a7c7a2ecf93f648c9e2372d951aad2d7eef6e2c",
+    "src/score_parts/skills/layout-repair/references/rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+    "src/score_parts/skills/layout-repair/SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+    "src/score_parts/skills/qa-triage/references/rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+    "src/score_parts/skills/qa-triage/SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+    "src/score_parts/skills/score-extract/references/rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+    "src/score_parts/skills/score-extract/SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59",
+    "src/score_parts/verifier.py": "cdcd93aa4cc1c59ef42b55a4cf4756610e2440eb21f6227522d5b260a2bf7778"
+  },
+  "tools": [
+    {
+      "type": "function",
+      "name": "inspect_score",
+      "description": "Restricted score tool: inspect_score. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "extract_part",
+      "description": "Restricted score tool: extract_part. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "render_part",
+      "description": "Restricted score tool: render_part. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "integer",
+            "enum": [
+              70,
+              65,
+              60
+            ]
+          },
+          "margin_mm": {
+            "type": "integer",
+            "enum": [
+              12,
+              15,
+              18
+            ]
+          },
+          "dry_run": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "verify_part",
+      "description": "Restricted score tool: verify_part. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "inspect_layout",
+      "description": "Restricted score tool: inspect_layout. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "apply_layout_patch",
+      "description": "Restricted score tool: apply_layout_patch. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "integer",
+            "enum": [
+              70,
+              65,
+              60
+            ]
+          },
+          "margin_mm": {
+            "type": "integer",
+            "enum": [
+              12,
+              15,
+              18
+            ]
+          },
+          "dry_run": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "model": "deepseek-flash",
+  "limits": {
+    "domain_calls": 12,
+    "modifications": 3,
+    "tokens": 16000
+  },
+  "input_estimator": "observed-usage-plus-utf8-growth-v1",
+  "historical_plan_sha256": "fd578562a6ad7e61b9013050c77aecde2f056d2b8b2e3e66851bf50a5e461df4"
+}

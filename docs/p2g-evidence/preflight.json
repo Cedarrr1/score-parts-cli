@@ -1,0 +1,54 @@
+{
+  "classification": "Replay engineering no API; bootstrap comparison excludes only execution timestamps; raw snapshot audits retain timestamps",
+  "same_bootstrap_evidence_all_strategies": true,
+  "audits": [
+    {
+      "strategy": "routed",
+      "stop": "escalated",
+      "requests": 2,
+      "audit": {
+        "pass": true,
+        "contexts": 2,
+        "domain_calls": 3,
+        "repair_decisions": 2,
+        "handoffs": 0
+      }
+    },
+    {
+      "strategy": "rules",
+      "stop": "verified_complete",
+      "requests": 0,
+      "audit": {
+        "pass": true,
+        "contexts": 0,
+        "domain_calls": 3,
+        "repair_decisions": 1,
+        "handoffs": 0
+      }
+    },
+    {
+      "strategy": "model",
+      "stop": "escalated",
+      "requests": 2,
+      "audit": {
+        "pass": true,
+        "contexts": 2,
+        "domain_calls": 3,
+        "repair_decisions": 2,
+        "handoffs": 0
+      }
+    },
+    {
+      "strategy": "rule_once_then_model",
+      "stop": "verified_complete",
+      "requests": 0,
+      "audit": {
+        "pass": true,
+        "contexts": 0,
+        "domain_calls": 3,
+        "repair_decisions": 1,
+        "handoffs": 0
+      }
+    }
+  ]
+}

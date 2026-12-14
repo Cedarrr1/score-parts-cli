@@ -1,0 +1,9 @@
+{
+  "source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "retrieved_date": "2026-11-24",
+  "model": "deepseek-flash",
+  "unit": "USD per million tokens",
+  "off_peak": {"input": 0.15, "cached": 0.003, "output": 0.6},
+  "peak": {"input": 0.3, "cached": 0.006, "output": 1.2},
+  "interpretation": "Usage-based lower/upper rate estimates, not actual invoice or verified per-call billing. No provider balance query."
+}

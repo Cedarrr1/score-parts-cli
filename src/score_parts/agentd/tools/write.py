@@ -15,6 +15,8 @@ from typing import Any
 
 from score_parts import batch as batch_module
 from score_parts import layout_agent
+from score_parts.quality import render_page_png
+from score_parts.investigation import investigate
 
 from ..contracts.envelope import (
     Artifact,
@@ -59,6 +61,8 @@ def _source_for(ctx: ToolContext, batch_entry: dict[str, Any]) -> Path:
     if external:
         return Path(str(external))
     store = _store(ctx)
+    if not batch_entry.get("score_id"):
+        raise WriteError("此批次尚未关联原始总谱，请在工作台选择生成该分谱的 MusicXML 或 MXL 文件。")
     _entry, source = store.get_import(str(batch_entry["score_id"]))
     return source
 
@@ -296,17 +300,29 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
         raise WriteError(f"page 必须为 1–{int(output['pages']) - 1}（指被断开的页）")
     metrics = layout_agent._metrics(batch_dir, source, score, output)
     page_starts = [entry[0][0] for entry in metrics["pages"]]
-    current_start = page_starts[page]
-    next_start = page_starts[page + 1] if page + 1 < len(page_starts) else len(measures) + 1
-    if break_before <= current_start:
-        raise WriteError(f"break_before={break_before} 必须大于当前页起点 {current_start}")
-    if break_before >= next_start:
-        raise WriteError(f"break_before={break_before} 必须小于下一页起点 {next_start}")
+    targets = {page: break_before}
+    for item in params.get("additional_turns", []):
+        other = item["page"]
+        if other in targets or not 1 <= other < len(page_starts):
+            raise WriteError(f"重复或无效的页界 {other}")
+        targets[other] = item["break_before"]
     starts = page_starts[1:]
-    systems = {system[0] for page_entry in metrics["pages"] for system in page_entry if system[0] != 1}
-    systems = {system for system in systems if not (current_start < system <= break_before)}
-    starts[page - 1] = break_before
-    systems.add(break_before)
+    systems = {system[0] for sheet in metrics["pages"] for system in sheet if system[0] != 1}
+    for boundary, target in targets.items():
+        current = page_starts[boundary]
+        limit = page_starts[boundary + 1] if boundary + 1 < len(page_starts) else len(measures) + 1
+        if target <= page_starts[boundary - 1]:
+            raise WriteError(f"第 {boundary} 页目标小节必须大于当前页起点")
+        if target >= limit:
+            raise WriteError(f"第 {boundary} 页目标小节必须小于下一页起点")
+        if target == current:
+            raise WriteError(f"第 {boundary} 页目标小节已经是该页的起点")
+        systems = {system for system in systems if not current < system <= target}
+        starts[boundary - 1] = target
+    if starts != sorted(set(starts)):
+        raise WriteError("多个目标页界交叉，请调整目标")
+    systems.update(starts)
+    current_start = page_starts[page]
     layout = {"page_breaks": starts, "system_breaks": sorted(systems)}
     spacing = params.get("spacing_system")
     if spacing is not None:
@@ -315,7 +331,6 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
     margin = int(params.get("margin_mm", output.get("margin_mm", 12)))
     manifest_path = batch_dir / "manifest.json"
     report_path = batch_dir / "report.html"
-    transaction = store.transaction("render_candidate", modify=[manifest_path, report_path])
     probe: dict[str, Any] = {}
     try:
         candidate = batch_module.layout_candidate(
@@ -324,6 +339,38 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
     except (ValueError, OSError, RuntimeError) as error:
         raise WriteError(f"候选未通过交付检查: {error}") from error
     candidate_dir = (batch_dir / Path(candidate["file"])).parent
+    try:
+        pages = probe.get("pages", [])
+        coverage = [m for sheet in pages for system in sheet for m in system]
+        if coverage != list(range(1, len(measures) + 1)):
+            raise WriteError("候选无法核实全部小节的顺序与覆盖")
+        if (len(pages) != candidate["pages"] or len(pages) != len(page_starts)
+                or [sheet[0][0] for sheet in pages if sheet] != [page_starts[0], *starts]):
+            actual = [sheet[0][0] for sheet in pages if sheet]
+            differences = [f"第 {n+1} 页预期 {wanted}，实际 {actual[n] if n < len(actual) else '缺页'}"
+                           for n, wanted in enumerate([page_starts[0], *starts])
+                           if n >= len(actual) or actual[n] != wanted]
+            raise WriteError("实际分页与目标不符：" + "；".join(differences) + f"（共 {len(pages)} 页）")
+        def locate(sheets):
+            return next({"page": i, "system": j} for i, sheet in enumerate(sheets, 1)
+                        for j, system in enumerate(sheet, 1) if break_before in system)
+
+        changed_pages = [i for i in range(1, len(pages) + 1)
+                         if render_page_png(batch_dir / output["file"], i)
+                         != render_page_png(batch_dir / candidate["file"], i)]
+        impact = {"measure": break_before, "printed": measures[break_before-1].get("number"),
+                  "original": locate(metrics["pages"]), "candidate": locate(pages),
+                  "previous_start": current_start, "changed_pages": changed_pages}
+        for version, part in (("original", output), ("candidate", candidate)):
+            position = impact[version]
+            issue = {"code": "page_turn_target", "page": position["page"], "measure_index": break_before}
+            _, proof = investigate(batch_dir, score, part, issue, source, output=candidate_dir / "proofs")
+            if proof.get("region") and proof.get("events") is not None:
+                position["region"] = proof["region"]
+    except Exception:
+        shutil.rmtree(candidate_dir)
+        raise
+    transaction = store.transaction("render_candidate", modify=[manifest_path, report_path])
     transaction.add_created(candidate_dir)
     import secrets
 
@@ -335,6 +382,8 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
         "pdf_sha256": digest_file(pdf_path),
         "pages": candidate["pages"],
         "staff_mm": probe.get("staff_mm"),
+        "impact": impact,
+        "layout_metrics": dict(probe, pdf_sha256=digest_file(pdf_path)),
         "last_page_fill": candidate.get("last_page_fill"),
         "paper": candidate.get("paper"),
         "layout": layout,
@@ -344,6 +393,9 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
         "created_at": utc_now(),
         "previous_pdf_sha256": digest_file(batch_dir / output["file"]),
     }
+    verified_turns = [{"page": boundary, "previous": page_starts[boundary], "target": target,
+                       "actual": pages[boundary][0][0]} for boundary, target in targets.items()]
+    record["verified_turns"] = verified_turns
     output["layout_candidate"] = record
     batch_module.save_manifest(batch_dir, _manifest)
     undo = transaction.finish()
@@ -388,6 +440,9 @@ def _render_candidate(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
             "margin_mm": margin,
             "page": page,
             "break_before": break_before,
+            "verified_turns": verified_turns,
+            "impact": impact,
+            "findings": record["findings"],
             "previous_pdf_sha256": record["previous_pdf_sha256"],
         },
         artifacts=(_artifact(pdf_path),),
@@ -435,7 +490,7 @@ def _extract_batch(ctx: ToolContext, params: dict[str, Any]) -> ToolResult:
         filename_pattern=str(params.get("filename_pattern") or "{title} - {part}"),
         selected=selected or None,
     )
-    record = store.attach_batch(batch_dir)
+    record = store.attach_batch(batch_dir, source=sources[0] if len(sources) == 1 else None)
     transaction.add_created(batch_dir)
     undo = transaction.finish()
     manifest_path = batch_dir / "manifest.json"
@@ -760,6 +815,9 @@ SPECS = [
                 "part": {"type": "string", "minLength": 1},
                 "page": {"type": "integer"},
                 "break_before": {"type": "integer"},
+                "additional_turns": {"type": "array", "items": {"type": "object",
+                    "properties": {"page": {"type": "integer"}, "break_before": {"type": "integer"}},
+                    "required": ["page", "break_before"], "additionalProperties": False}},
                 "scale": {"type": "integer"},
                 "margin_mm": {"type": "integer"},
                 "spacing_system": {"type": "integer"},

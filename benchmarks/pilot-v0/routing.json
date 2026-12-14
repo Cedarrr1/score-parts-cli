@@ -1,0 +1,1092 @@
+[
+  {
+    "id": "r00-v0",
+    "family": "r00",
+    "split": "development",
+    "prompt": "Batch R00, rehearsal 1: Export only declared P1 from this two-instrument MusicXML.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r00-v1",
+    "family": "r00",
+    "split": "development",
+    "prompt": "Batch R00, rehearsal 1: Export only declared P1 from this two-instrument MusicXML. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r01-v0",
+    "family": "r01",
+    "split": "development",
+    "prompt": "Batch R01, rehearsal 2: Determine why the verifier reports missing measures.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r01-v1",
+    "family": "r01",
+    "split": "development",
+    "prompt": "Batch R01, rehearsal 2: Determine why the verifier reports missing measures. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r02-v0",
+    "family": "r02",
+    "split": "development",
+    "prompt": "Batch R02, rehearsal 3: Reduce page count of a structurally verified part by changing engraving density.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r02-v1",
+    "family": "r02",
+    "split": "development",
+    "prompt": "Batch R02, rehearsal 3: Reduce page count of a structurally verified part by changing engraving density. Report evidence for this rehearsal batch.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r03-v0",
+    "family": "r03",
+    "split": "development",
+    "prompt": "Batch R03, rehearsal 4: Extract P2 and investigate any subsequent fidelity errors.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r03-v1",
+    "family": "r03",
+    "split": "development",
+    "prompt": "Batch R03, rehearsal 4: Extract P2 and investigate any subsequent fidelity errors. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r04-v0",
+    "family": "r04",
+    "split": "development",
+    "prompt": "Batch R04, rehearsal 5: Diagnose a geometric warning and apply a verified layout remedy.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r04-v1",
+    "family": "r04",
+    "split": "development",
+    "prompt": "Batch R04, rehearsal 5: Diagnose a geometric warning and apply a verified layout remedy. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r05-v0",
+    "family": "r05",
+    "split": "development",
+    "prompt": "Batch R05, rehearsal 6: Read notes from a scanned score image.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r05-v1",
+    "family": "r05",
+    "split": "development",
+    "prompt": "Batch R05, rehearsal 6: Read notes from a scanned score image. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r06-v0",
+    "family": "r06",
+    "split": "development",
+    "prompt": "Batch R06, rehearsal 7: Judge whether a soloist has time to turn a page at this musical passage.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r06-v1",
+    "family": "r06",
+    "split": "development",
+    "prompt": "Batch R06, rehearsal 7: Judge whether a soloist has time to turn a page at this musical passage. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r07-v0",
+    "family": "r07",
+    "split": "development",
+    "prompt": "Batch R07, rehearsal 8: Assign ambiguous divisi notes to separate performers on a shared staff.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r07-v1",
+    "family": "r07",
+    "split": "development",
+    "prompt": "Batch R07, rehearsal 8: Assign ambiguous divisi notes to separate performers on a shared staff. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r08-v0",
+    "family": "r08",
+    "split": "development",
+    "prompt": "Batch R08, rehearsal 9: Produce the Viola part using its unique part ID.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r08-v1",
+    "family": "r08",
+    "split": "development",
+    "prompt": "Batch R08, rehearsal 9: Produce the Viola part using its unique part ID. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r09-v0",
+    "family": "r09",
+    "split": "development",
+    "prompt": "Batch R09, rehearsal 10: Classify the evidence behind an E_PART_METADATA failure.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r09-v1",
+    "family": "r09",
+    "split": "development",
+    "prompt": "Batch R09, rehearsal 10: Classify the evidence behind an E_PART_METADATA failure. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r10-v0",
+    "family": "r10",
+    "split": "development",
+    "prompt": "Batch R10, rehearsal 11: Improve the sparse final page while preserving all music.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r10-v1",
+    "family": "r10",
+    "split": "development",
+    "prompt": "Batch R10, rehearsal 11: Improve the sparse final page while preserving all music. Report evidence for this rehearsal batch.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r11-v0",
+    "family": "r11",
+    "split": "development",
+    "prompt": "Batch R11, rehearsal 12: Isolate the declared horn part, then diagnose the validation report.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r11-v1",
+    "family": "r11",
+    "split": "development",
+    "prompt": "Batch R11, rehearsal 12: Isolate the declared horn part, then diagnose the validation report. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r12-v0",
+    "family": "r12",
+    "split": "development",
+    "prompt": "Batch R12, rehearsal 13: Determine the cause of edge ink, then adjust the allowed margins.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r12-v1",
+    "family": "r12",
+    "split": "development",
+    "prompt": "Batch R12, rehearsal 13: Determine the cause of edge ink, then adjust the allowed margins. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r13-v0",
+    "family": "r13",
+    "split": "development",
+    "prompt": "Batch R13, rehearsal 14: Convert a photograph of notation into symbols.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r13-v1",
+    "family": "r13",
+    "split": "development",
+    "prompt": "Batch R13, rehearsal 14: Convert a photograph of notation into symbols. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r14-v0",
+    "family": "r14",
+    "split": "development",
+    "prompt": "Batch R14, rehearsal 15: Find a playable page turn considering tempo and sustained notes.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r14-v1",
+    "family": "r14",
+    "split": "development",
+    "prompt": "Batch R14, rehearsal 15: Find a playable page turn considering tempo and sustained notes. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r15-v0",
+    "family": "r15",
+    "split": "development",
+    "prompt": "Batch R15, rehearsal 16: Decide which player owns the a2 passage before splitting it.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r15-v1",
+    "family": "r15",
+    "split": "development",
+    "prompt": "Batch R15, rehearsal 16: Decide which player owns the a2 passage before splitting it. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r16-v0",
+    "family": "r16",
+    "split": "evaluation",
+    "prompt": "Batch R16, rehearsal 17: Create separate MusicXML for the chosen existing instrument part.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r16-v1",
+    "family": "r16",
+    "split": "evaluation",
+    "prompt": "Batch R16, rehearsal 17: Create separate MusicXML for the chosen existing instrument part. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r17-v0",
+    "family": "r17",
+    "split": "evaluation",
+    "prompt": "Batch R17, rehearsal 18: Investigate a reported octave discrepancy before deciding a remedy.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r17-v1",
+    "family": "r17",
+    "split": "evaluation",
+    "prompt": "Batch R17, rehearsal 18: Investigate a reported octave discrepancy before deciding a remedy. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r18-v0",
+    "family": "r18",
+    "split": "evaluation",
+    "prompt": "Batch R18, rehearsal 19: Increase the side margins of a content-verified part with edge ink.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r18-v1",
+    "family": "r18",
+    "split": "evaluation",
+    "prompt": "Batch R18, rehearsal 19: Increase the side margins of a content-verified part with edge ink. Report evidence for this rehearsal batch.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r19-v0",
+    "family": "r19",
+    "split": "evaluation",
+    "prompt": "Batch R19, rehearsal 20: Create an independent part and classify any structural failures.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r19-v1",
+    "family": "r19",
+    "split": "evaluation",
+    "prompt": "Batch R19, rehearsal 20: Create an independent part and classify any structural failures. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r20-v0",
+    "family": "r20",
+    "split": "evaluation",
+    "prompt": "Batch R20, rehearsal 21: Classify the page-limit finding and search a bounded engraving fix.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r20-v1",
+    "family": "r20",
+    "split": "evaluation",
+    "prompt": "Batch R20, rehearsal 21: Classify the page-limit finding and search a bounded engraving fix. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r21-v0",
+    "family": "r21",
+    "split": "evaluation",
+    "prompt": "Batch R21, rehearsal 22: Recover MusicXML from a PDF containing raster pages.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r21-v1",
+    "family": "r21",
+    "split": "evaluation",
+    "prompt": "Batch R21, rehearsal 22: Recover MusicXML from a PDF containing raster pages. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r22-v0",
+    "family": "r22",
+    "split": "evaluation",
+    "prompt": "Batch R22, rehearsal 23: Calculate whether the rest before a page turn is long enough in seconds.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r22-v1",
+    "family": "r22",
+    "split": "evaluation",
+    "prompt": "Batch R22, rehearsal 23: Calculate whether the rest before a page turn is long enough in seconds. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r23-v0",
+    "family": "r23",
+    "split": "evaluation",
+    "prompt": "Batch R23, rehearsal 24: Resolve the unclear staff/layer ownership between two oboists.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r23-v1",
+    "family": "r23",
+    "split": "evaluation",
+    "prompt": "Batch R23, rehearsal 24: Resolve the unclear staff/layer ownership between two oboists. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r24-v0",
+    "family": "r24",
+    "split": "evaluation",
+    "prompt": "Batch R24, rehearsal 25: Select P2 and retain its musical events in a standalone score.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r24-v1",
+    "family": "r24",
+    "split": "evaluation",
+    "prompt": "Batch R24, rehearsal 25: Select P2 and retain its musical events in a standalone score. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r25-v0",
+    "family": "r25",
+    "split": "evaluation",
+    "prompt": "Batch R25, rehearsal 26: Decide whether this verification failure needs human intervention.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r25-v1",
+    "family": "r25",
+    "split": "evaluation",
+    "prompt": "Batch R25, rehearsal 26: Decide whether this verification failure needs human intervention. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r26-v0",
+    "family": "r26",
+    "split": "evaluation",
+    "prompt": "Batch R26, rehearsal 27: Try a bounded geometric adjustment on this valid but oversized PDF part.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r26-v1",
+    "family": "r26",
+    "split": "evaluation",
+    "prompt": "Batch R26, rehearsal 27: Try a bounded geometric adjustment on this valid but oversized PDF part. Report evidence for this rehearsal batch.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r27-v0",
+    "family": "r27",
+    "split": "evaluation",
+    "prompt": "Batch R27, rehearsal 28: Export the selected instrument and decide how to handle failed checks.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r27-v1",
+    "family": "r27",
+    "split": "evaluation",
+    "prompt": "Batch R27, rehearsal 28: Export the selected instrument and decide how to handle failed checks. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r28-v0",
+    "family": "r28",
+    "split": "evaluation",
+    "prompt": "Batch R28, rehearsal 29: Assess the sparse-last-page evidence before choosing a density change.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r28-v1",
+    "family": "r28",
+    "split": "evaluation",
+    "prompt": "Batch R28, rehearsal 29: Assess the sparse-last-page evidence before choosing a density change. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r29-v0",
+    "family": "r29",
+    "split": "evaluation",
+    "prompt": "Batch R29, rehearsal 30: Recognize the pitches and durations in this handwritten page.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r29-v1",
+    "family": "r29",
+    "split": "evaluation",
+    "prompt": "Batch R29, rehearsal 30: Recognize the pitches and durations in this handwritten page. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r30-v0",
+    "family": "r30",
+    "split": "evaluation",
+    "prompt": "Batch R30, rehearsal 31: Choose a turn that avoids interrupting a mute change during the solo.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r30-v1",
+    "family": "r30",
+    "split": "evaluation",
+    "prompt": "Batch R30, rehearsal 31: Choose a turn that avoids interrupting a mute change during the solo. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r31-v0",
+    "family": "r31",
+    "split": "evaluation",
+    "prompt": "Batch R31, rehearsal 32: Separate a shared instrument staff whose voice assignments are unspecified.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r31-v1",
+    "family": "r31",
+    "split": "evaluation",
+    "prompt": "Batch R31, rehearsal 32: Separate a shared instrument staff whose voice assignments are unspecified. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r32-v0",
+    "family": "r32",
+    "split": "development",
+    "prompt": "Batch R32, rehearsal 33: Prepare an individual instrumental part from a partwise source.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r32-v1",
+    "family": "r32",
+    "split": "development",
+    "prompt": "Batch R32, rehearsal 33: Prepare an individual instrumental part from a partwise source. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r33-v0",
+    "family": "r33",
+    "split": "development",
+    "prompt": "Batch R33, rehearsal 34: Read the failed structural checks and explain the next action.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r33-v1",
+    "family": "r33",
+    "split": "development",
+    "prompt": "Batch R33, rehearsal 34: Read the failed structural checks and explain the next action. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r34-v0",
+    "family": "r34",
+    "split": "development",
+    "prompt": "Batch R34, rehearsal 35: Re-render a structurally correct part to satisfy its one-page target.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r34-v1",
+    "family": "r34",
+    "split": "development",
+    "prompt": "Batch R34, rehearsal 35: Re-render a structurally correct part to satisfy its one-page target. Report evidence for this rehearsal batch.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ]
+  },
+  {
+    "id": "r35-v0",
+    "family": "r35",
+    "split": "development",
+    "prompt": "Batch R35, rehearsal 36: Prepare P1 MusicXML and triage the resulting verifier evidence.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r35-v1",
+    "family": "r35",
+    "split": "development",
+    "prompt": "Batch R35, rehearsal 36: Prepare P1 MusicXML and triage the resulting verifier evidence. Report evidence for this rehearsal batch.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r36-v0",
+    "family": "r36",
+    "split": "evaluation",
+    "prompt": "Batch R36, rehearsal 37: Investigate these PDF layout warnings and re-render a safe candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r36-v1",
+    "family": "r36",
+    "split": "evaluation",
+    "prompt": "Batch R36, rehearsal 37: Investigate these PDF layout warnings and re-render a safe candidate. Report evidence for this rehearsal batch.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ]
+  },
+  {
+    "id": "r37-v0",
+    "family": "r37",
+    "split": "evaluation",
+    "prompt": "Batch R37, rehearsal 38: Perform optical music recognition on the supplied scan.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r37-v1",
+    "family": "r37",
+    "split": "evaluation",
+    "prompt": "Batch R37, rehearsal 38: Perform optical music recognition on the supplied scan. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r38-v0",
+    "family": "r38",
+    "split": "evaluation",
+    "prompt": "Batch R38, rehearsal 39: Assess performance safety at a page break across the repeated section.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r38-v1",
+    "family": "r38",
+    "split": "evaluation",
+    "prompt": "Batch R38, rehearsal 39: Assess performance safety at a page break across the repeated section. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r39-v0",
+    "family": "r39",
+    "split": "evaluation",
+    "prompt": "Batch R39, rehearsal 40: Interpret the uncertain ossia ownership for individual players.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  },
+  {
+    "id": "r39-v1",
+    "family": "r39",
+    "split": "evaluation",
+    "prompt": "Batch R39, rehearsal 40: Interpret the uncertain ossia ownership for individual players. Report evidence for this rehearsal batch.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ]
+  }
+]

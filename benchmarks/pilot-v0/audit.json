@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-24",
+  "verovio": "6.3.0",
+  "live_model_validated": true,
+  "validation_only": "Two hand-selected cases, one repetition; not an effectiveness experiment.",
+  "cases": [
+    {
+      "task": "f13-v0",
+      "controller": "workflow",
+      "status": "escalated",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "pages": 2,
+      "geometric_pass": false,
+      "selected_candidate": "c000"
+    },
+    {
+      "task": "f13-v0",
+      "controller": "rules",
+      "status": "awaiting_review",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "pages": 1,
+      "geometric_pass": true,
+      "selected_candidate": "c002"
+    },
+    {
+      "task": "f15-v1",
+      "controller": "workflow",
+      "status": "escalated",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "pages": 4,
+      "geometric_pass": false,
+      "selected_candidate": "c000"
+    },
+    {
+      "task": "f15-v1",
+      "controller": "rules",
+      "status": "escalated",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "pages": 4,
+      "geometric_pass": false,
+      "selected_candidate": "c000"
+    }
+  ],
+  "minimum_scale_checks": [
+    {
+      "task": "f14-v1",
+      "scale": 60,
+      "pages": 2,
+      "max_pages": 1
+    },
+    {
+      "task": "f15-v1",
+      "scale": 60,
+      "pages": 3,
+      "max_pages": 1
+    }
+  ],
+  "remaining_limits": "Synthetic sources; no manual musical-performance review. Targets and rendering can change with renderer versions.",
+  "live_acceptance_report": "../../docs/DEEPSEEK_ACCEPTANCE.md",
+  "confirmatory_holdout_warning": "Some evaluation fixtures were used for engineering acceptance; freeze fresh tasks before confirmatory claims."
+}

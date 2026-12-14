@@ -6,6 +6,25 @@ A Windows-first desktop workflow for orchestra librarians: import partwise Music
 
 输入须为 partwise 格式的 MusicXML。MXL 优先读取 `META-INF/container.xml` 指定的总谱；每个 `score-part` 生成一份分谱。原总谱的分页与换行会在分谱中重新排版，音符、休止符、力度和奏法等记谱内容保留在所选声部中。排练或出版前请人工核对分谱，尤其是翻页位置。安装与命令说明见下文。
 
+## 多轮交互排版与评测
+
+桌面端的交互排版支持跨轮更新目标、引用历史版本和确认候选。研究代码与原有批处理 CLI 共用谱面生成与验收能力。
+
+| 模块 | 代码与实验 |
+| --- | --- |
+| 路由与执行 | [路由](src/score_parts/layout_router.py)限定当前可选动作，[控制器](src/score_parts/task_controller.py)校验状态、来源与权限。参见 [G7f](docs/G7f.md) 和 [G14](docs/G14-HARNESS.md)。 |
+| 任务记忆 | [任务记忆](src/score_parts/task_memory.py)维护当前目标与版本关系。参见 [G13](docs/G13-MEMORY.md) 和 [Memory 与 ToolSandbox 对照](docs/G20-MEMORY-TOOLSANDBOX.md)。 |
+| 求解与验收 | [多目标排版](src/score_parts/multi_layout.py)与[独立验收](src/score_parts/verifier.py)配合使用。参见 [G8–G9](docs/G8-G9.md)。 |
+
+安装下方桌面依赖后，可在仓库根目录运行本地测试。可选服务与编排器依赖见 [pyproject.toml](pyproject.toml)。
+
+```powershell
+$env:QT_QPA_PLATFORM = "offscreen"
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
+```
+
+[benchmarks](benchmarks/) 收录基础评测样本。[tools](tools/) 包含数据构建、实验和审计脚本。实验报告中的 `output/` 和 `tmp/` 路径指向本地运行产物。部分研究实验还需要外部语料、独立环境或模型服务，常规测试不复跑在线实验。
+
 ## Install and start
 
 Python 3.10 or newer is required. For a source checkout:

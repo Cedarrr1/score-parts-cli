@@ -139,7 +139,11 @@ def _observation(step: int, envelope: Envelope, config: ConductorConfig) -> dict
     if config.result_limit > 0:
         text = json.dumps(result, ensure_ascii=False, default=str)
         if len(text) > config.result_limit:
-            result = {"truncated": True, "preview": text[: config.result_limit]}
+            if envelope.tool == "render_candidate" and envelope.ok:
+                result = {key: result[key] for key in ("candidate_id", "page", "break_before", "impact",
+                          "verified_turns", "previous_pdf_sha256") if key in result}
+            else:
+                result = {"truncated": True, "preview": text[: config.result_limit]}
     return {
         "step": step,
         "tool": envelope.tool,

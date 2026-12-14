@@ -1,0 +1,3237 @@
+{
+  "stage": "complete",
+  "analysis_script_sha256": "a672334e7ccbf679b2fc92b22d1bbe8fa3794c25293369366d31c157b96ad728",
+  "dataset": {
+    "valid": true,
+    "freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+    "execution_tasks": 24,
+    "routing_tasks": 64,
+    "families": 8,
+    "runtime_checked": true
+  },
+  "development_offline": {
+    "arms": {
+      "rules": {
+        "tasks": 12,
+        "pass@1": 0.75,
+        "pass^3": null,
+        "correct_escalation_rate": 0.25,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 1,
+          "budget_stop": 0,
+          "runtime_stop": 3,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 8
+        },
+        "mean_wall_ms": 21983.25,
+        "cost_usd": null
+      },
+      "workflow": {
+        "tasks": 12,
+        "pass@1": 0.16666666666666666,
+        "pass^3": null,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 12
+        },
+        "mean_wall_ms": 9987.583333333334,
+        "cost_usd": null
+      }
+    },
+    "paired_differences": [
+      {
+        "left": "rules",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.5833333333333334,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5833333333333334,
+        "ci95": [
+          -0.6666666666666666,
+          -0.4166666666666667
+        ],
+        "families": 4
+      }
+    ],
+    "note": "pilot; bootstrap clusters by source family",
+    "by_difficulty": {
+      "already_satisfied": {
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "bounded_infeasible": {
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.25,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 0.5,
+          "budget_stops": 0
+        }
+      },
+      "geometric_recovery": {
+        "rules": {
+          "tasks": 3,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 3,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "page_reduction": {
+        "rules": {
+          "tasks": 3,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 3,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 1.0,
+          "budget_stops": 0
+        }
+      }
+    }
+  },
+  "routing_development": {
+    "policies": {
+      "legacy": {
+        "requests": 32,
+        "unique_prompts": 8,
+        "exact": 0.59375,
+        "unsupported_exact": 0.0,
+        "supported_exact": 0.7916666666666666,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 12,
+                "fp": 8,
+                "fn": 0,
+                "tn": 12,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75
+              },
+              "qa-triage": {
+                "tp": 11,
+                "fp": 7,
+                "fn": 1,
+                "tn": 13,
+                "precision": 0.6111111111111112,
+                "recall": 0.9166666666666666,
+                "f1": 0.7333333333333333
+              },
+              "layout-repair": {
+                "tp": 8,
+                "fp": 6,
+                "fn": 0,
+                "tn": 18,
+                "precision": 0.5714285714285714,
+                "recall": 1.0,
+                "f1": 0.7272727272727273
+              }
+            },
+            "macro_f1": 0.7368686868686868,
+            "exact": 0.59375,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      },
+      "scope": {
+        "requests": 32,
+        "unique_prompts": 8,
+        "exact": 0.96875,
+        "unsupported_exact": 1.0,
+        "supported_exact": 0.9583333333333334,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 12,
+                "fp": 0,
+                "fn": 0,
+                "tn": 20,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "qa-triage": {
+                "tp": 11,
+                "fp": 0,
+                "fn": 1,
+                "tn": 20,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "f1": 0.9565217391304348
+              },
+              "layout-repair": {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "tn": 24,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "macro_f1": 0.9855072463768115,
+            "exact": 0.96875,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      }
+    },
+    "sampling_note": "Eight distinct prompt texts per split. Work copies vary exposed index order; they are repeated observations, not independent intents.",
+    "paired_delta_scope_minus_legacy": {
+      "delta": 0.375,
+      "contrast_clusters": 4,
+      "ci95_exploratory": [
+        0.125,
+        0.5
+      ],
+      "note": "Four contrast groups only; no claim of broad or unseen-intent generalization"
+    }
+  },
+  "routing_evaluation": {
+    "policies": {
+      "legacy": {
+        "requests": 96,
+        "unique_prompts": 8,
+        "exact": 0.7291666666666666,
+        "unsupported_exact": 0.0,
+        "supported_exact": 0.9722222222222222,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 36,
+                "fp": 14,
+                "fn": 0,
+                "tn": 46,
+                "precision": 0.72,
+                "recall": 1.0,
+                "f1": 0.8372093023255814
+              },
+              "qa-triage": {
+                "tp": 36,
+                "fp": 3,
+                "fn": 0,
+                "tn": 57,
+                "precision": 0.9230769230769231,
+                "recall": 1.0,
+                "f1": 0.96
+              },
+              "layout-repair": {
+                "tp": 24,
+                "fp": 12,
+                "fn": 0,
+                "tn": 60,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+              }
+            },
+            "macro_f1": 0.8657364341085271,
+            "exact": 0.7291666666666666,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      },
+      "scope": {
+        "requests": 96,
+        "unique_prompts": 8,
+        "exact": 0.9895833333333334,
+        "unsupported_exact": 1.0,
+        "supported_exact": 0.9861111111111112,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 36,
+                "fp": 0,
+                "fn": 0,
+                "tn": 60,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "qa-triage": {
+                "tp": 36,
+                "fp": 1,
+                "fn": 0,
+                "tn": 59,
+                "precision": 0.972972972972973,
+                "recall": 1.0,
+                "f1": 0.9863013698630136
+              },
+              "layout-repair": {
+                "tp": 24,
+                "fp": 0,
+                "fn": 0,
+                "tn": 72,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "macro_f1": 0.9954337899543378,
+            "exact": 0.9895833333333334,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      }
+    },
+    "sampling_note": "Eight distinct prompt texts per split. Work copies vary exposed index order; they are repeated observations, not independent intents.",
+    "paired_delta_scope_minus_legacy": {
+      "delta": 0.2604166666666667,
+      "contrast_clusters": 4,
+      "ci95_exploratory": [
+        0.0,
+        0.5208333333333334
+      ],
+      "note": "Four contrast groups only; no claim of broad or unseen-intent generalization"
+    }
+  },
+  "execution_contract_audit": {
+    "runs_audited": 180,
+    "all_contracts_pass": true,
+    "fresh_selected_candidates_checked": 180,
+    "fresh_hard_check_failures": 0,
+    "usage_incomplete_runs": 0,
+    "model_usage_events": 750
+  },
+  "failure_examples": [
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-workflow-0"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-workflow-1"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-workflow-2"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-rules-0"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-rules-1"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-rules-2"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w02-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-overcompression-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-workflow-0"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-workflow-1"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-workflow-2"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-rules-0"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-rules-1"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-rules-2"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-none",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-none-2"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w02-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w02-bounded-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-workflow-0"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-workflow-1"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-workflow-2"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-rules-0"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-rules-1"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "unsupported_or_early_escalation",
+      "stop_reason": "escalated",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-rules-2"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w06-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-overcompression-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-workflow-0"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-workflow-1"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-workflow-2"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-rules-0"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-rules-1"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-rules-2"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-none",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-none-2"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w06-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard1\\p2b-w06-bounded-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-workflow-0"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-workflow-1"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-workflow-2"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "unsatisfied_finish",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w04-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-page-target-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-workflow-0"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-workflow-1"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-workflow-2"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w04-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-overcompression-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-workflow-0"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-workflow-1"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-workflow-2"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-rules-0"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-rules-1"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-rules-2"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-none",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-none-2"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w04-bounded-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-workflow-0"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-workflow-1"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-workflow-2"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "unsatisfied_finish",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-none",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "unsatisfied_finish",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-none-2"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w08-page-target",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "page_reduction",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-page-target-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-workflow-0"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-workflow-1"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-workflow-2"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w08-overcompression",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "geometric_recovery",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-overcompression-agent-progressive-ack-2"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "workflow",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-workflow-0"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "workflow",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-workflow-1"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "workflow",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "workflow_complete",
+      "stop_reason": "workflow_complete",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-workflow-2"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "rules",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-rules-0"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "rules",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-rules-1"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "rules",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_no_progress",
+      "stop_reason": "no_progress",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-rules-2"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-none",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-none-0"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-none",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-none-1"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-none",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "protected_repeat",
+      "stop_reason": "repeated_action",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-none-2"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 0,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-0"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-1"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-2"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-ack-0"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 1,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-ack-1"
+    },
+    {
+      "task_id": "p2b-w08-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 2,
+      "difficulty": "bounded_infeasible",
+      "category": "budget_without_target",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "page_regret": 1,
+      "finding_codes": [
+        "sparse_last_page",
+        "E_PAGE_LIMIT"
+      ],
+      "run_dir": "output\\p2b\\execution-evaluation-shard2\\p2b-w08-bounded-agent-progressive-ack-2"
+    }
+  ],
+  "failure_categories": {
+    "workflow": {
+      "workflow_complete": 30
+    },
+    "rules": {
+      "unsupported_or_early_escalation": 6,
+      "protected_no_progress": 12
+    },
+    "agent-none": {
+      "budget_without_target": 6,
+      "protected_repeat": 7,
+      "protected_no_progress": 1,
+      "unsatisfied_finish": 3
+    },
+    "agent-progressive": {
+      "budget_without_target": 30
+    },
+    "agent-progressive-ack": {
+      "budget_without_target": 30
+    }
+  },
+  "execution_budget_profiles": {
+    "workflow": {
+      "runs": 36,
+      "usage_measured_totals": {
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cache_read": 0
+      },
+      "usage_incomplete_runs": 0,
+      "mean_controller_calls": 0.0,
+      "mean_domain_calls": 2.0,
+      "mean_skill_document_loads": 0.0,
+      "no_modification_runs": 36,
+      "acknowledgment_runs": 0,
+      "mean_decisions_until_first_domain": 0.0
+    },
+    "rules": {
+      "runs": 36,
+      "usage_measured_totals": {
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "cache_read": 0
+      },
+      "usage_incomplete_runs": 0,
+      "mean_controller_calls": 4.166666666666667,
+      "mean_domain_calls": 3.5,
+      "mean_skill_document_loads": 0.0,
+      "no_modification_runs": 6,
+      "acknowledgment_runs": 0,
+      "mean_decisions_until_first_domain": 1.0
+    },
+    "agent-none": {
+      "runs": 36,
+      "usage_measured_totals": {
+        "tokens_in": 449649,
+        "tokens_out": 10758,
+        "cache_read": 358144
+      },
+      "usage_incomplete_runs": 0,
+      "mean_controller_calls": 6.638888888888889,
+      "mean_domain_calls": 6.25,
+      "mean_skill_document_loads": 0.0,
+      "no_modification_runs": 6,
+      "acknowledgment_runs": 0,
+      "mean_decisions_until_first_domain": 1.0
+    },
+    "agent-progressive": {
+      "runs": 36,
+      "usage_measured_totals": {
+        "tokens_in": 452945,
+        "tokens_out": 10697,
+        "cache_read": 380032
+      },
+      "usage_incomplete_runs": 0,
+      "mean_controller_calls": 7.083333333333333,
+      "mean_domain_calls": 4.194444444444445,
+      "mean_skill_document_loads": 2.7222222222222223,
+      "no_modification_runs": 33,
+      "acknowledgment_runs": 0,
+      "mean_decisions_until_first_domain": 1.6666666666666667
+    },
+    "agent-progressive-ack": {
+      "runs": 36,
+      "usage_measured_totals": {
+        "tokens_in": 456607,
+        "tokens_out": 10961,
+        "cache_read": 383616
+      },
+      "usage_incomplete_runs": 0,
+      "mean_controller_calls": 7.111111111111111,
+      "mean_domain_calls": 4.083333333333333,
+      "mean_skill_document_loads": 2.8333333333333335,
+      "no_modification_runs": 34,
+      "acknowledgment_runs": 1,
+      "mean_decisions_until_first_domain": 1.6111111111111112
+    }
+  },
+  "execution_all": {
+    "arms": {
+      "agent-none": {
+        "tasks": 12,
+        "pass@1": 0.5277777777777778,
+        "pass^3": 0.4166666666666667,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 14,
+          "runtime_stop": 8,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 14
+        },
+        "mean_wall_ms": 24205.555555555555,
+        "cost_usd": null
+      },
+      "agent-progressive": {
+        "tasks": 12,
+        "pass@1": 0.16666666666666666,
+        "pass^3": 0.16666666666666666,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 30,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 6
+        },
+        "mean_wall_ms": 16055.888888888889,
+        "cost_usd": null
+      },
+      "agent-progressive-ack": {
+        "tasks": 12,
+        "pass@1": 0.16666666666666666,
+        "pass^3": 0.16666666666666666,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 30,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 6
+        },
+        "mean_wall_ms": 15545.527777777777,
+        "cost_usd": null
+      },
+      "rules": {
+        "tasks": 12,
+        "pass@1": 0.5,
+        "pass^3": 0.5,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 6,
+          "budget_stop": 0,
+          "runtime_stop": 12,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 18
+        },
+        "mean_wall_ms": 19957.027777777777,
+        "cost_usd": null
+      },
+      "workflow": {
+        "tasks": 12,
+        "pass@1": 0.16666666666666666,
+        "pass^3": 0.16666666666666666,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 36
+        },
+        "mean_wall_ms": 8737.361111111111,
+        "cost_usd": null
+      }
+    },
+    "paired_differences": [
+      {
+        "left": "agent-none",
+        "right": "agent-progressive",
+        "regression_rate_right_vs_left": 0.3611111111111111,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.3611111111111111,
+        "ci95": [
+          -0.4444444444444444,
+          -0.27777777777777773
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.3611111111111111,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.3611111111111111,
+        "ci95": [
+          -0.4444444444444444,
+          -0.27777777777777773
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.1388888888888889,
+        "gain_rate_right_vs_left": 0.1111111111111111,
+        "delta_right_minus_left": -0.027777777777777762,
+        "ci95": [
+          -0.27777777777777773,
+          0.22222222222222224
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.3611111111111111,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.3611111111111111,
+        "ci95": [
+          -0.4444444444444444,
+          -0.27777777777777773
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.3333333333333333,
+        "delta_right_minus_left": 0.3333333333333333,
+        "ci95": [
+          0.0,
+          0.6666666666666666
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.3333333333333333,
+        "delta_right_minus_left": 0.3333333333333333,
+        "ci95": [
+          0.0,
+          0.6666666666666666
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "rules",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.3333333333333333,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.3333333333333333,
+        "ci95": [
+          -0.6666666666666666,
+          0.0
+        ],
+        "families": 4
+      }
+    ],
+    "note": "pilot; bootstrap clusters by source family",
+    "by_difficulty": {
+      "already_satisfied": {
+        "agent-none": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "agent-progressive": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "agent-progressive-ack": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "bounded_infeasible": {
+        "agent-none": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 4
+        },
+        "agent-progressive": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.3333333333333333,
+          "budget_stops": 12
+        },
+        "agent-progressive-ack": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.5,
+          "budget_stops": 12
+        },
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.5,
+          "budget_stops": 0
+        }
+      },
+      "geometric_recovery": {
+        "agent-none": {
+          "tasks": 4,
+          "pass@1": 0.9166666666666666,
+          "pass^3": 0.75,
+          "mean_page_regret": 0.0,
+          "budget_stops": 9
+        },
+        "agent-progressive": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 12
+        },
+        "agent-progressive-ack": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 12
+        },
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.5,
+          "pass^3": 0.5,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "page_reduction": {
+        "agent-none": {
+          "tasks": 2,
+          "pass@1": 0.3333333333333333,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 1
+        },
+        "agent-progressive": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 6
+        },
+        "agent-progressive-ack": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 6
+        },
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 0
+        }
+      }
+    }
+  },
+  "execution_feasible": {
+    "arms": {
+      "agent-none": {
+        "tasks": 8,
+        "pass@1": 0.7916666666666666,
+        "pass^3": 0.625,
+        "correct_escalation_rate": null,
+        "model_correct_escalation_rate": null,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 10,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 14
+        },
+        "mean_wall_ms": 24130.208333333332,
+        "cost_usd": null
+      },
+      "agent-progressive": {
+        "tasks": 8,
+        "pass@1": 0.25,
+        "pass^3": 0.25,
+        "correct_escalation_rate": null,
+        "model_correct_escalation_rate": null,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 18,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 6
+        },
+        "mean_wall_ms": 15773.75,
+        "cost_usd": null
+      },
+      "agent-progressive-ack": {
+        "tasks": 8,
+        "pass@1": 0.25,
+        "pass^3": 0.25,
+        "correct_escalation_rate": null,
+        "model_correct_escalation_rate": null,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 18,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 6
+        },
+        "mean_wall_ms": 15418.75,
+        "cost_usd": null
+      },
+      "rules": {
+        "tasks": 8,
+        "pass@1": 0.75,
+        "pass^3": 0.75,
+        "correct_escalation_rate": null,
+        "model_correct_escalation_rate": null,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 6,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 18
+        },
+        "mean_wall_ms": 16201.125,
+        "cost_usd": null
+      },
+      "workflow": {
+        "tasks": 8,
+        "pass@1": 0.25,
+        "pass^3": 0.25,
+        "correct_escalation_rate": null,
+        "model_correct_escalation_rate": null,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 24
+        },
+        "mean_wall_ms": 8924.208333333334,
+        "cost_usd": null
+      }
+    },
+    "paired_differences": [
+      {
+        "left": "agent-none",
+        "right": "agent-progressive",
+        "regression_rate_right_vs_left": 0.5416666666666666,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5416666666666666,
+        "ci95": [
+          -0.6666666666666666,
+          -0.41666666666666663
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.5416666666666666,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5416666666666666,
+        "ci95": [
+          -0.6666666666666666,
+          -0.41666666666666663
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.20833333333333334,
+        "gain_rate_right_vs_left": 0.16666666666666666,
+        "delta_right_minus_left": -0.041666666666666644,
+        "ci95": [
+          -0.41666666666666663,
+          0.33333333333333337
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.5416666666666666,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5416666666666666,
+        "ci95": [
+          -0.6666666666666666,
+          -0.41666666666666663
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.5,
+        "delta_right_minus_left": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.5,
+        "delta_right_minus_left": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "rules",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.5,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5,
+        "ci95": [
+          -1.0,
+          0.0
+        ],
+        "families": 4
+      }
+    ],
+    "note": "pilot; bootstrap clusters by source family",
+    "by_difficulty": {
+      "already_satisfied": {
+        "agent-none": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "agent-progressive": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "agent-progressive-ack": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "geometric_recovery": {
+        "agent-none": {
+          "tasks": 4,
+          "pass@1": 0.9166666666666666,
+          "pass^3": 0.75,
+          "mean_page_regret": 0.0,
+          "budget_stops": 9
+        },
+        "agent-progressive": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 12
+        },
+        "agent-progressive-ack": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 12
+        },
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.5,
+          "pass^3": 0.5,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "page_reduction": {
+        "agent-none": {
+          "tasks": 2,
+          "pass@1": 0.3333333333333333,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 1
+        },
+        "agent-progressive": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 6
+        },
+        "agent-progressive-ack": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 6
+        },
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": 1.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 1.0,
+          "budget_stops": 0
+        }
+      }
+    }
+  },
+  "execution_infeasible": {
+    "arms": {
+      "agent-none": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass^3": 0.0,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 4,
+          "runtime_stop": 8,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 0
+        },
+        "mean_wall_ms": 24356.25,
+        "cost_usd": null
+      },
+      "agent-progressive": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass^3": 0.0,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 12,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 0
+        },
+        "mean_wall_ms": 16620.166666666668,
+        "cost_usd": null
+      },
+      "agent-progressive-ack": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass^3": 0.0,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 12,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 0
+        },
+        "mean_wall_ms": 15799.083333333334,
+        "cost_usd": null
+      },
+      "rules": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass^3": 0.0,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 12,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 0
+        },
+        "mean_wall_ms": 27468.833333333332,
+        "cost_usd": null
+      },
+      "workflow": {
+        "tasks": 4,
+        "pass@1": 0.0,
+        "pass^3": 0.0,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 12
+        },
+        "mean_wall_ms": 8363.666666666666,
+        "cost_usd": null
+      }
+    },
+    "paired_differences": [
+      {
+        "left": "agent-none",
+        "right": "agent-progressive",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-none",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "agent-progressive-ack",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "rules",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "agent-progressive-ack",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      },
+      {
+        "left": "rules",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.0,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 4
+      }
+    ],
+    "note": "pilot; bootstrap clusters by source family",
+    "by_difficulty": {
+      "bounded_infeasible": {
+        "agent-none": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 4
+        },
+        "agent-progressive": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.3333333333333333,
+          "budget_stops": 12
+        },
+        "agent-progressive-ack": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.5,
+          "budget_stops": 12
+        },
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": 0.0,
+          "mean_page_regret": 0.5,
+          "budget_stops": 0
+        }
+      }
+    }
+  },
+  "ack_exposure": [
+    {
+      "task_id": "p2b-w04-bounded",
+      "arm": "agent-progressive-ack",
+      "repeat": 0,
+      "success": false,
+      "load_acknowledgments": 1
+    }
+  ],
+  "page_regret_coverage": {
+    "agent-none": {
+      "available": 36,
+      "total": 36
+    },
+    "agent-progressive": {
+      "available": 36,
+      "total": 36
+    },
+    "agent-progressive-ack": {
+      "available": 36,
+      "total": 36
+    },
+    "rules": {
+      "available": 36,
+      "total": 36
+    },
+    "workflow": {
+      "available": 36,
+      "total": 36
+    }
+  },
+  "usage": {
+    "measured_record_totals": {
+      "tokens_in": 1593799,
+      "tokens_out": 44976,
+      "cache_read": 1275392
+    },
+    "missing_records": 0,
+    "estimated_usd_bounds": {
+      "off_peak": 0.078572826,
+      "peak": 0.157145652
+    },
+    "invoice_usd": null,
+    "note": "At partial stages, in-flight requests and unfinished receipts are not included; estimates use published fixed peak/off-peak rates"
+  }
+}

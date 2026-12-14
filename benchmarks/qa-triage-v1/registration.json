@@ -1,0 +1,1490 @@
+{
+  "model": "deepseek-flash",
+  "effort": "none",
+  "seed": 20261211,
+  "arms": [
+    "layout_only",
+    "layout_plus_qa"
+  ],
+  "limits": {
+    "tokens": 64000,
+    "decisions": 5,
+    "domain": 12,
+    "mods": 3,
+    "controller": 21
+  },
+  "full": [
+    [
+      "full",
+      "qa-011",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-011",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-011",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-011",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-002",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-014",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-020",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-001",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-025",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-024",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-011",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-011",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-023",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-017",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-030",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-008",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-031",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-003",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-012",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-004",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-029",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-016",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-022",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-015",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_plus_qa",
+      2
+    ],
+    [
+      "full",
+      "qa-009",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-026",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-019",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-010",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-028",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-006",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "full",
+      "qa-027",
+      "layout_plus_qa",
+      1
+    ],
+    [
+      "full",
+      "qa-018",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_only",
+      0
+    ],
+    [
+      "full",
+      "qa-032",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-013",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-005",
+      "layout_only",
+      2
+    ],
+    [
+      "full",
+      "qa-007",
+      "layout_only",
+      1
+    ],
+    [
+      "full",
+      "qa-021",
+      "layout_plus_qa",
+      0
+    ]
+  ],
+  "smoke": [
+    [
+      "smoke",
+      "qa-013",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-003",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-001",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-013",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-007",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-022",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-020",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-010",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-032",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-022",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-020",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-007",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-003",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-001",
+      "layout_plus_qa",
+      0
+    ],
+    [
+      "smoke",
+      "qa-010",
+      "layout_only",
+      0
+    ],
+    [
+      "smoke",
+      "qa-032",
+      "layout_plus_qa",
+      0
+    ]
+  ],
+  "routing": "Conditional QA on incomplete evidence, uncovered requested capability or structural failure. Shared layout trigger.",
+  "skill_sha": "07d2d375781947840742f341886236ae6a9f6f429a78655d81554de864ebb833",
+  "tools": [
+    {
+      "type": "function",
+      "name": "verify_part",
+      "description": "Restricted score tool: verify_part. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "inspect_layout",
+      "description": "Restricted score tool: inspect_layout. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "apply_layout_patch",
+      "description": "Restricted score tool: apply_layout_patch. Results include evidence and candidate IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "integer",
+            "enum": [
+              70,
+              65,
+              60
+            ]
+          },
+          "margin_mm": {
+            "type": "integer",
+            "enum": [
+              12,
+              15,
+              18
+            ]
+          },
+          "dry_run": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "candidate_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "finish",
+      "description": "Stop; runtime selects the best independently verified candidate.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "escalate",
+      "description": "Stop and request human review.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "hashes": {
+    "benchmarks\\qa-triage-v1\\sources\\p2b-w01.musicxml": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "benchmarks\\qa-triage-v1\\sources\\p2b-w03.musicxml": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "benchmarks\\qa-triage-v1\\sources\\p2b-w05.musicxml": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "benchmarks\\qa-triage-v1\\sources\\p2b-w07.musicxml": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-001\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-002\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-003\\part.musicxml": "732bc92b2c2d52ac4d264243b3d651f27344e7c9749499fce7aaf8ffe2247efe",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-004\\part.musicxml": "649a723cb6ba41c27cb13b1f141b0c17cd8f08a3752e13905d69e7acbad7147f",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-005\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-006\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-007\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-008\\part.musicxml": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-009\\part.musicxml": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-010\\part.musicxml": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-011\\part.musicxml": "0f7fa7ea658df88fde149b4e14897766af27fb52d01024bd4e9f3dfb53f793f5",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-012\\part.musicxml": "0f7fa7ea658df88fde149b4e14897766af27fb52d01024bd4e9f3dfb53f793f5",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-013\\part.musicxml": "855fd3f5b11842195d87ad499ab8685a85eaf170ee8a3064f2c53a421e549c6f",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-014\\part.musicxml": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-015\\part.musicxml": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-016\\part.musicxml": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-017\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-018\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-019\\part.musicxml": "006430fbb1ab25134630c8a07a18d9a3a6982f1b11a07d48c107ef0f1666b308",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-020\\part.musicxml": "f2493c716e2c2168fd3a88e3d35de51f86ae62baf05b652a971063067301b8a3",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-021\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-022\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-023\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-024\\part.musicxml": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-025\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-026\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-027\\part.musicxml": "67659ca065f69da8156299f366b43d4ce2c5f1c2329e35d4e1ec4cf45272008c",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-028\\part.musicxml": "8c243d83b78ba993f3a6742142e82c8cbb5a0566fd53c135490a3194fcb9589b",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-029\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-030\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-031\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-032\\part.musicxml": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-001\\part.pdf": "016aa6a3af4add9dada6912faebd1bf3ce8870641da5bf78e8a190a414dc077d",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-002\\part.pdf": "ce964875332b36dea6aaa4fa47af395123e9cbff7ab49705cf188c19ac873c9c",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-003\\part.pdf": "15a72912bb645d5771114c8078bea8aa6de21797f6cefc78c0174f65854374e2",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-004\\part.pdf": "016aa6a3af4add9dada6912faebd1bf3ce8870641da5bf78e8a190a414dc077d",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-005\\part.pdf": "c14614a8f66a1851f201fef8171129728cf15cc298bc6d772537f537daa35ed0",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-006\\part.pdf": "264be542daebce1905ed3eda0d6dffe7edc0e220044fbbfcdfe9ed2ee7a86eaf",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-007\\part.pdf": "00b2b28d53d6b39e02e087ef9c8debb87f34356a1f765da8d51d4cb83f39080a",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-008\\part.pdf": "5ed9f07a4b36475f3339d2e3b26bdd425886391a02f733638f49f076a44e00cd",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-009\\part.pdf": "0a73573bc46752e51e3af91fc39b4f1aa3c17354bda89358abd57d519640d53b",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-010\\part.pdf": "aaa356d3c4cc56c9533519452965a2c947e8ff656a2aebe17ab9c8c4adda2537",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-011\\part.pdf": "37e1c1d3cc70858abb81855ec59057a9d9e7755378940deec613e3a723be9c3e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-012\\part.pdf": "0a73573bc46752e51e3af91fc39b4f1aa3c17354bda89358abd57d519640d53b",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-013\\part.pdf": "d674876f956fa533927d9be1ddc735dc1e06dda06b660a264c360ec96e08459d",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-014\\part.pdf": "e8fce9413773cfbcd827a75e284a47283cefd9587ce356c2e3d8e0ce4c401b9d",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-015\\part.pdf": "37e1c1d3cc70858abb81855ec59057a9d9e7755378940deec613e3a723be9c3e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-016\\part.pdf": "e7696abbe956c078d98308d15aee3e275add3e21cc81db12c15c6dcca1b2268d",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-017\\part.pdf": "fd82e36100be02a3a5164a274eb17fe88e2d5b32b97699e8c0953da69caee53e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-018\\part.pdf": "951aa2b1c036dcfde0bd424b692c11ba304d919acd2b874fe99016ed8648d731",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-019\\part.pdf": "b230c8c7be16bbe64ee5eb29ecf59b3e7ec73a14a27717cf50c10d4ec2bb5395",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-020\\part.pdf": "50bbc3f667ded40d5715daf13e4247f5d491f64724215040c5ac7caaee01498e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-021\\part.pdf": "50bbc3f667ded40d5715daf13e4247f5d491f64724215040c5ac7caaee01498e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-022\\part.pdf": "fd82e36100be02a3a5164a274eb17fe88e2d5b32b97699e8c0953da69caee53e",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-023\\part.pdf": "8abaef228b790e0c943e4f7baa4f45aef8be26521d3d259eb545df68f5349fee",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-024\\part.pdf": "b230c8c7be16bbe64ee5eb29ecf59b3e7ec73a14a27717cf50c10d4ec2bb5395",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-025\\part.pdf": "01205b863fc828ab045cc7b97fc672743910422ba490ee369ec8f22902846546",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-026\\part.pdf": "5c89386275eeedadfde072d720c06ca5672c58bf62367bb01ffaace5fd90d86f",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-027\\part.pdf": "b095a4a2432f5d46e1288ef67ca762030a0f6915e8d4baf2f8f5912f3d2b5835",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-028\\part.pdf": "01205b863fc828ab045cc7b97fc672743910422ba490ee369ec8f22902846546",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-029\\part.pdf": "4e580e2b53885ccbccfb12fe53b8dfa59ec47f56d7fbe80b131ec84ea57742d2",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-030\\part.pdf": "6af4a4ec9d94e45b6792dd5ae8e709836c7bfddc5882a832eef577a10d8b6842",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-031\\part.pdf": "b095a4a2432f5d46e1288ef67ca762030a0f6915e8d4baf2f8f5912f3d2b5835",
+    "benchmarks\\qa-triage-v1\\candidates\\qa-032\\part.pdf": "81578eb370a6532130eb54aea224bb02237070a151c0bd573112654733ade2ba",
+    "benchmarks\\qa-triage-v1\\cases.json": "73d1de28dc19dcb8c3e82319cb1317b73d8075747517ab55853772dcc9fcd132",
+    "benchmarks\\qa-triage-v1\\provenance.json": "a36addb6c4b9f0915f94831be8979f6f0f743f1f0bf738d926607a577eac217d",
+    "benchmarks\\qa-triage-v1\\calibration\\p2b-w01.json": "7ff51ddad019233dfe73ecab9774d204c388f81fd648ca59c73136cca9ead460",
+    "benchmarks\\qa-triage-v1\\calibration\\p2b-w03.json": "33df312bcd55b859c717500f79359e9421fe8a77a923d0d54703252860f6fd09",
+    "benchmarks\\qa-triage-v1\\calibration\\p2b-w05.json": "5030ffbad1ca32687c3d23d9a3e280628f76f562289e7801700b14959afe2ba0",
+    "benchmarks\\qa-triage-v1\\calibration\\p2b-w07.json": "47962f928d527b78a7ed0d612b983893814fa84eb17be738e10dcf072f7ccb95",
+    "benchmarks\\qa-triage-v1\\expected\\qa-001.json": "f7455f143188ebc86d7d013a0c2a2928a2bf699dd3e7c35e73246ca71c547b4a",
+    "benchmarks\\qa-triage-v1\\expected\\qa-002.json": "f7455f143188ebc86d7d013a0c2a2928a2bf699dd3e7c35e73246ca71c547b4a",
+    "benchmarks\\qa-triage-v1\\expected\\qa-003.json": "f1ec7abe18abb5fae3cf34d25dcfcbce1bea9474bd3f83ebe69fd5527c92fab6",
+    "benchmarks\\qa-triage-v1\\expected\\qa-004.json": "3a778d39098b62fb100c64eae34305fea81b4ca6831051348be6127344cfd3a8",
+    "benchmarks\\qa-triage-v1\\expected\\qa-005.json": "e192526b771cd94042c5532a5b3ef5a9a447d97784501ac68df444ba9275c208",
+    "benchmarks\\qa-triage-v1\\expected\\qa-006.json": "836e71a799e87cbaca2e5de0cdcac45d067fc555838156305416b58fbbeffdd8",
+    "benchmarks\\qa-triage-v1\\expected\\qa-007.json": "e0580dde2259f866bfac124ada46a04f1d9592ccf25a72fe5944776718e4edc4",
+    "benchmarks\\qa-triage-v1\\expected\\qa-008.json": "e0580dde2259f866bfac124ada46a04f1d9592ccf25a72fe5944776718e4edc4",
+    "benchmarks\\qa-triage-v1\\expected\\qa-009.json": "c5f5974e4535eb07501fa6f46423a4734e636af7fb1937a71e22d7d6b5518539",
+    "benchmarks\\qa-triage-v1\\expected\\qa-010.json": "c5f5974e4535eb07501fa6f46423a4734e636af7fb1937a71e22d7d6b5518539",
+    "benchmarks\\qa-triage-v1\\expected\\qa-011.json": "9375319f816f04559fd6136f0c348ea3be06bd5de13f0c99fe5b6f2398c79bb2",
+    "benchmarks\\qa-triage-v1\\expected\\qa-012.json": "f5647501712372f7d3df338fdf5f41ee0b618b3a8b7e927fe1d5cad4efe672bd",
+    "benchmarks\\qa-triage-v1\\expected\\qa-013.json": "f004337b72631f24fb03dfcd8709d1526a4c3bc898194e97c6e3a733e2e5ab72",
+    "benchmarks\\qa-triage-v1\\expected\\qa-014.json": "7308ceeaa9e92cf3af29c493a5f8305503542b93986b3e4e53ea1d98f6ab0a3a",
+    "benchmarks\\qa-triage-v1\\expected\\qa-015.json": "e0580dde2259f866bfac124ada46a04f1d9592ccf25a72fe5944776718e4edc4",
+    "benchmarks\\qa-triage-v1\\expected\\qa-016.json": "e0580dde2259f866bfac124ada46a04f1d9592ccf25a72fe5944776718e4edc4",
+    "benchmarks\\qa-triage-v1\\expected\\qa-017.json": "bfd84a1c839cd9adf4b04bd17f7e7532fc39931749376856ceacf5841878f7c0",
+    "benchmarks\\qa-triage-v1\\expected\\qa-018.json": "cfb8247422729975147650046d5fde6db4f2a83d8f4a2d9629c344b5266579e0",
+    "benchmarks\\qa-triage-v1\\expected\\qa-019.json": "9218faa73e76155e662e5e20b3800f42784c5d884c5ba12deb6b9f61e62b790d",
+    "benchmarks\\qa-triage-v1\\expected\\qa-020.json": "651bb4d052ee83393d8bc626b4a8cbf28c6b2439484fd9566d630200bd366f90",
+    "benchmarks\\qa-triage-v1\\expected\\qa-021.json": "53842d34b3fcad8e36c5a18d11fe69f684fc16e44c27c9306407740cc224948a",
+    "benchmarks\\qa-triage-v1\\expected\\qa-022.json": "d5a5eb567425b382e7e6d16b6b4ece5021eb83a4b75d3d841f68318a3c1cb7bf",
+    "benchmarks\\qa-triage-v1\\expected\\qa-023.json": "cbe05488965c10714e1752f82f0d55cad24a4ce69e9184caa7c8edd698720eba",
+    "benchmarks\\qa-triage-v1\\expected\\qa-024.json": "d5a5eb567425b382e7e6d16b6b4ece5021eb83a4b75d3d841f68318a3c1cb7bf",
+    "benchmarks\\qa-triage-v1\\expected\\qa-025.json": "eba729402d806bf0f6b18b1016b81577651908b063274cb134feb84caa394cf2",
+    "benchmarks\\qa-triage-v1\\expected\\qa-026.json": "8400ffe495e524bb71598cf8fe2f121adf125759245d18e594cf1a270801b649",
+    "benchmarks\\qa-triage-v1\\expected\\qa-027.json": "bcc07a90eea029f474d159515e6d6719cb1850afdd76217924de68c8f938ab16",
+    "benchmarks\\qa-triage-v1\\expected\\qa-028.json": "a95d431b6c94d99b16b3cc9fc7eeb4fd3dccae2865ae2453577a2ea7328a9d06",
+    "benchmarks\\qa-triage-v1\\expected\\qa-029.json": "0b9bcad6e522b51da8d8a5fc818cf5b8d6cd5b4679a04025cd997c6af209d93c",
+    "benchmarks\\qa-triage-v1\\expected\\qa-030.json": "392a68701850e4fa5ce56fd48fe16133c26e63ba89b259d986d0c0f06008623d",
+    "benchmarks\\qa-triage-v1\\expected\\qa-031.json": "e0d19f3b78bb0e8bd47961b3c987b371aeb6df9ac94c81492d13fb2c569fd89a",
+    "benchmarks\\qa-triage-v1\\expected\\qa-032.json": "392a68701850e4fa5ce56fd48fe16133c26e63ba89b259d986d0c0f06008623d",
+    "tools\\score_qa_triage.py": "ea8410855600b0d170dbbea74de533dadd378dff5284f7dadf77f051e733b281",
+    "tools\\run_qa_triage.py": "50d6b7b76771e42b0eb48ae57c3813c98eece26b8cf3d363e075491316fda92d",
+    "tools\\build_qa_triage_dataset.py": "68c2370f6a89ab708be3416d6c7a7bbe75d50253170bf2cb5030f5cb5a968252",
+    "src\\score_parts\\agent_tools.py": "a312e4f283d11b0c3ec8e399b935291447e6a593378a6d1ec747499c9c30dde0",
+    "src\\score_parts\\verifier.py": "f3340dee38c484f12f1e59482412a9807bc52fc58cecf11aef47bcb7cb48be33"
+  },
+  "amendment": [
+    "qa-002",
+    "qa-018",
+    "qa-026"
+  ],
+  "reason": "Input de-duplication and geometry subtype balance",
+  "amendment_script": "34d2c26bfef89926993e862a59ce3fb139d1888321e0fd47e175a2d079025fa7"
+}

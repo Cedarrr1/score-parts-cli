@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "files": {
+    "license/CITATION.cff": "ac631f3ebe4f4ca93a9eafeb9fa7c3be99a90b3774c48c4189366ed282bb8a9f",
+    "license/LICENSE.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "license/README.md": "34943a749e2db72928e3982a7667f4ba1401a600f879759aedcc9a4f0954cb17",
+    "protocol.json": "9b96c606d1194dd880d07a0aae6e86cc22e21ade59b4d5c81c871c8c71888c6a",
+    "provenance.json": "29aed3fc47f173c3b8e4a24992bec29fdbd7cffb6f5db1784e893f862f49246e",
+    "README.md": "58ee45666efca613bdbe95bcd49c7dc7c5652c0fee6ed4ba874eb3ff43062d59",
+    "routing.json": "e2f9bde718e8e0fe6334bddde9342d768797d275f5094a133bf6c31124bbcd17",
+    "sources/ossq-w01.musicxml": "5cfe2f28f66ee4a5f18d127c8d5d700646d76fc4de005e09b223536973b9f8c0",
+    "sources/ossq-w02.musicxml": "d16f937e0e05784a69e632e283fd2cf1add762ede10680afdaa01d9142dda78f",
+    "sources/ossq-w03.musicxml": "594f78a86ebe9eb800c21caea9c9a162b53b3ec4bde2817fe677d467584f4040",
+    "sources/ossq-w04.musicxml": "1bed1a4068dd65a5321cc7a06531edc08734af30291baf8760958ff2646309e2",
+    "sources/ossq-w05.musicxml": "9bd47539e8970f8bc0c70b9317ddb0c2f9fa666fe3bfbe82e9da32d3c33a1d82",
+    "sources/ossq-w06.musicxml": "1eeb86a6968ac862ffda49d118b17211f06668cb1cd4d8519f8c732181c2c63f",
+    "tasks.json": "6a166ed2484db93df5842de680b9f9690dca848a488c78e4a6a0f762f55dd074"
+  },
+  "runtime": {
+    "files": {
+      "__init__.py": "870a51b88c4afde403221139040bd8671d03e1a93dfa589ae48410d81369f443",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "agent.py": "9feb29c06a879201abb76e018b2fd1c9e3a08b5b44ab2cb226e78dd9a9651023",
+      "agent_bundle.py": "d99af862bd084e946df7d79482a2b689cc8bace103a9d06fbe1fc61619f9e0d7",
+      "agent_tools.py": "a312e4f283d11b0c3ec8e399b935291447e6a593378a6d1ec747499c9c30dde0",
+      "ai_client.py": "670de2bcb4a36fe61eea4ee4f2570f7b7f7eec871fb4575107d62b6fc643eebf",
+      "ai_service.py": "713fb346da205a4f5155d1257e173e3881e7f3816972aee8d962c396a905dbf9",
+      "batch.py": "8564f132e18191d37c69735f1759edd69cf216517ff22681abb770b7536124a9",
+      "batch_cli.py": "871bc9d41d8854c94f8d8df0f6d3b41ada9786543111c81085764c56413e013a",
+      "benchmark.py": "0d1020c8f275557bd1f46fe0ca3551b8d817cacd52d678fd8749abeb148ddb22",
+      "cli.py": "71fdd1fd7ad48eecd83d54821412473a4d1aaaaf874adb9080ee0236dc38ae1f",
+      "dataset.py": "c697bc39eeaa709ab3266bcfdabce5403bd351bcd3512b6e068cfd283621a82e",
+      "desktop.py": "51c0587dac078f10c08d87f1f31572ddb2e0f0dccdc367a3aec1160accb8d8d4",
+      "engine.py": "9b33253198524b368250a151a8ea453d1f5c8b9d249a058871b71e26bc4813f7",
+      "model_adapter.py": "3926d44025e000a3dcd3ff30176d91396783f709550607357b9158a65a519b1c",
+      "quality.py": "34be1ea3b27f98fc6d6dcc246b9f4686b415890a0d62832f8a89501a79fd0967",
+      "skill_library.py": "53aeeba569a486527d69a11a1a7c7a2ecf93f648c9e2372d951aad2d7eef6e2c",
+      "skills/layout-repair/references/rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+      "skills/layout-repair/SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+      "skills/qa-triage/references/rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+      "skills/qa-triage/SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+      "skills/score-extract/references/rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+      "skills/score-extract/SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59",
+      "verifier.py": "78ac52792543e5e03f3f1624c835ebfe5646d9fad764f0bf1b234124b67ed69e"
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "inspect_score",
+        "description": "Restricted score tool: inspect_score. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "extract_part",
+        "description": "Restricted score tool: extract_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "render_part",
+        "description": "Restricted score tool: render_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "verify_part",
+        "description": "Restricted score tool: verify_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "inspect_layout",
+        "description": "Restricted score tool: inspect_layout. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "apply_layout_patch",
+        "description": "Restricted score tool: apply_layout_patch. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "skill_sha256": "07d2d375781947840742f341886236ae6a9f6f429a78655d81554de864ebb833",
+    "limits": {
+      "domain_calls": 12,
+      "modifications": 3,
+      "tokens": 16000
+    }
+  },
+  "claims": "Small exploratory real-score excerpt pilot; no musical correctness or skill benefit claim"
+}

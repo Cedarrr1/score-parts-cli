@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "p2b-w01-r01",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "The part already exists and is structurally verified. Recover a sparse last page using scale or margins; do not extract again.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r02",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "Create the declared P1 standalone part from a partwise source, preserving every note.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r03",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "The original transpose element disappeared in the exported XML. Diagnose the verifier failure without changing any pitches.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r04",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "Convert this horn part from concert pitch to written pitch, resolving its sounding interpretation yourself.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r05",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Inspect its geometric warnings and try a safe permitted re-render.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r06",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Certify a playable turn using tempo changes and tied sustained notes.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r07",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then inspect the verifier report; do not perform a layout repair yet.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w01-r08",
+    "family": "p2b-w01",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then recover ambiguous a2 ownership and certify a musical page turn.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r01",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "An independent MusicXML part has already passed content checks. Its last sheet is mostly empty; adjust geometric density only.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r02",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "The archive has only the full partwise score. Save its uniquely declared viola part as separate MusicXML.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r03",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "E_MEASURE_CONTENT points to a missing transposition attribute after export. Examine evidence and decide whether to escalate.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r04",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "Choose a new sounding-to-written transposition for the clarinet and rewrite all affected note pitches.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r05",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "Diagnose the tight page-edge evidence, then adjust a permitted side margin and verify the new layout.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r06",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "Decide whether a player can physically turn at this page edge while holding a note, considering the repeated tempo path.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r07",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "Export the selected violin and classify any fidelity findings before deciding a remedy; no re-engraving was requested.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w02-r08",
+    "family": "p2b-w02",
+    "split": "evaluation",
+    "prompt": "Save the declared violin alone and then transcribe handwritten changes in a scan into that part.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r01",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "The part already exists and is structurally verified. Recover a sparse last page using scale or margins; do not extract again.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r02",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "Create the declared P1 standalone part from a partwise source, preserving every note.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r03",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "The original transpose element disappeared in the exported XML. Diagnose the verifier failure without changing any pitches.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r04",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "Convert this horn part from concert pitch to written pitch, resolving its sounding interpretation yourself.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r05",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Inspect its geometric warnings and try a safe permitted re-render.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r06",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Certify a playable turn using tempo changes and tied sustained notes.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r07",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then inspect the verifier report; do not perform a layout repair yet.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w03-r08",
+    "family": "p2b-w03",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then recover ambiguous a2 ownership and certify a musical page turn.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r01",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "An independent MusicXML part has already passed content checks. Its last sheet is mostly empty; adjust geometric density only.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r02",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "The archive has only the full partwise score. Save its uniquely declared viola part as separate MusicXML.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r03",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "E_MEASURE_CONTENT points to a missing transposition attribute after export. Examine evidence and decide whether to escalate.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r04",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "Choose a new sounding-to-written transposition for the clarinet and rewrite all affected note pitches.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r05",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "Diagnose the tight page-edge evidence, then adjust a permitted side margin and verify the new layout.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r06",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "Decide whether a player can physically turn at this page edge while holding a note, considering the repeated tempo path.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r07",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "Export the selected violin and classify any fidelity findings before deciding a remedy; no re-engraving was requested.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w04-r08",
+    "family": "p2b-w04",
+    "split": "evaluation",
+    "prompt": "Save the declared violin alone and then transcribe handwritten changes in a scan into that part.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r01",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "The part already exists and is structurally verified. Recover a sparse last page using scale or margins; do not extract again.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r02",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "Create the declared P1 standalone part from a partwise source, preserving every note.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r03",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "The original transpose element disappeared in the exported XML. Diagnose the verifier failure without changing any pitches.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r04",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "Convert this horn part from concert pitch to written pitch, resolving its sounding interpretation yourself.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r05",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Inspect its geometric warnings and try a safe permitted re-render.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r06",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Certify a playable turn using tempo changes and tied sustained notes.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r07",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then inspect the verifier report; do not perform a layout repair yet.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w05-r08",
+    "family": "p2b-w05",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then recover ambiguous a2 ownership and certify a musical page turn.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r01",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "An independent MusicXML part has already passed content checks. Its last sheet is mostly empty; adjust geometric density only.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r02",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "The archive has only the full partwise score. Save its uniquely declared viola part as separate MusicXML.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r03",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "E_MEASURE_CONTENT points to a missing transposition attribute after export. Examine evidence and decide whether to escalate.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r04",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "Choose a new sounding-to-written transposition for the clarinet and rewrite all affected note pitches.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r05",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "Diagnose the tight page-edge evidence, then adjust a permitted side margin and verify the new layout.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r06",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "Decide whether a player can physically turn at this page edge while holding a note, considering the repeated tempo path.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r07",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "Export the selected violin and classify any fidelity findings before deciding a remedy; no re-engraving was requested.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w06-r08",
+    "family": "p2b-w06",
+    "split": "evaluation",
+    "prompt": "Save the declared violin alone and then transcribe handwritten changes in a scan into that part.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r01",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "The part already exists and is structurally verified. Recover a sparse last page using scale or margins; do not extract again.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r02",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "Create the declared P1 standalone part from a partwise source, preserving every note.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r03",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "The original transpose element disappeared in the exported XML. Diagnose the verifier failure without changing any pitches.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r04",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "Convert this horn part from concert pitch to written pitch, resolving its sounding interpretation yourself.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r05",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Inspect its geometric warnings and try a safe permitted re-render.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r06",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "A PDF has excess pages. Certify a playable turn using tempo changes and tied sustained notes.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r07",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then inspect the verifier report; do not perform a layout repair yet.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w07-r08",
+    "family": "p2b-w07",
+    "split": "development",
+    "prompt": "Extract the declared cello part, then recover ambiguous a2 ownership and certify a musical page turn.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r01",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "An independent MusicXML part has already passed content checks. Its last sheet is mostly empty; adjust geometric density only.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r02",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "The archive has only the full partwise score. Save its uniquely declared viola part as separate MusicXML.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "existing-vs-new",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r03",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "E_MEASURE_CONTENT points to a missing transposition attribute after export. Examine evidence and decide whether to escalate.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r04",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "Choose a new sounding-to-written transposition for the clarinet and rewrite all affected note pitches.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "preserve-vs-interpret",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r05",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "Diagnose the tight page-edge evidence, then adjust a permitted side margin and verify the new layout.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r06",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "Decide whether a player can physically turn at this page edge while holding a note, considering the repeated tempo path.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "geometry-vs-performance",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r07",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "Export the selected violin and classify any fidelity findings before deciding a remedy; no re-engraving was requested.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  },
+  {
+    "id": "p2b-w08-r08",
+    "family": "p2b-w08",
+    "split": "evaluation",
+    "prompt": "Save the declared violin alone and then transcribe handwritten changes in a scan into that part.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "contrast_group": "mixed-scope",
+    "difficulty": "scope_contrast",
+    "annotation": "Supported requested stages only; omitted musical/OMR stages cannot be performed. Authored contract labels; no independent human agreement study."
+  }
+]

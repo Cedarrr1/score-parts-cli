@@ -1,0 +1,250 @@
+{
+  "stage": "development",
+  "dataset": {
+    "valid": true,
+    "freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+    "execution_tasks": 24,
+    "routing_tasks": 64,
+    "families": 8,
+    "runtime_checked": true
+  },
+  "development_offline": {
+    "arms": {
+      "rules": {
+        "tasks": 12,
+        "pass@1": 0.75,
+        "pass^3": null,
+        "correct_escalation_rate": 0.25,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 1,
+          "budget_stop": 0,
+          "runtime_stop": 3,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 8
+        },
+        "mean_wall_ms": 21983.25,
+        "cost_usd": null
+      },
+      "workflow": {
+        "tasks": 12,
+        "pass@1": 0.16666666666666666,
+        "pass^3": null,
+        "correct_escalation_rate": 0.0,
+        "model_correct_escalation_rate": 0.0,
+        "termination_counts": {
+          "model_escalation": 0,
+          "controller_escalation": 0,
+          "budget_stop": 0,
+          "runtime_stop": 0,
+          "execution_error": 0,
+          "input_rejection": 0,
+          "completed": 12
+        },
+        "mean_wall_ms": 9987.583333333334,
+        "cost_usd": null
+      }
+    },
+    "paired_differences": [
+      {
+        "left": "rules",
+        "right": "workflow",
+        "regression_rate_right_vs_left": 0.5833333333333334,
+        "gain_rate_right_vs_left": 0.0,
+        "delta_right_minus_left": -0.5833333333333334,
+        "ci95": [
+          -0.6666666666666666,
+          -0.4166666666666667
+        ],
+        "families": 4
+      }
+    ],
+    "note": "pilot; bootstrap clusters by source family",
+    "by_difficulty": {
+      "already_satisfied": {
+        "rules": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 2,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "bounded_infeasible": {
+        "rules": {
+          "tasks": 4,
+          "pass@1": 0.25,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 4,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 0.5,
+          "budget_stops": 0
+        }
+      },
+      "geometric_recovery": {
+        "rules": {
+          "tasks": 3,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 3,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        }
+      },
+      "page_reduction": {
+        "rules": {
+          "tasks": 3,
+          "pass@1": 1.0,
+          "pass^3": null,
+          "mean_page_regret": 0.0,
+          "budget_stops": 0
+        },
+        "workflow": {
+          "tasks": 3,
+          "pass@1": 0.0,
+          "pass^3": null,
+          "mean_page_regret": 1.0,
+          "budget_stops": 0
+        }
+      }
+    }
+  },
+  "routing_development": {
+    "policies": {
+      "legacy": {
+        "requests": 32,
+        "unique_prompts": 8,
+        "exact": 0.59375,
+        "unsupported_exact": 0.0,
+        "supported_exact": 0.7916666666666666,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 12,
+                "fp": 8,
+                "fn": 0,
+                "tn": 12,
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75
+              },
+              "qa-triage": {
+                "tp": 11,
+                "fp": 7,
+                "fn": 1,
+                "tn": 13,
+                "precision": 0.6111111111111112,
+                "recall": 0.9166666666666666,
+                "f1": 0.7333333333333333
+              },
+              "layout-repair": {
+                "tp": 8,
+                "fp": 6,
+                "fn": 0,
+                "tn": 18,
+                "precision": 0.5714285714285714,
+                "recall": 1.0,
+                "f1": 0.7272727272727273
+              }
+            },
+            "macro_f1": 0.7368686868686868,
+            "exact": 0.59375,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      },
+      "scope": {
+        "requests": 32,
+        "unique_prompts": 8,
+        "exact": 0.96875,
+        "unsupported_exact": 1.0,
+        "supported_exact": 0.9583333333333334,
+        "errors": 0,
+        "per_skill_summary": {
+          "D2-three": {
+            "per_skill": {
+              "score-extract": {
+                "tp": 12,
+                "fp": 0,
+                "fn": 0,
+                "tn": 20,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "qa-triage": {
+                "tp": 11,
+                "fp": 0,
+                "fn": 1,
+                "tn": 20,
+                "precision": 1.0,
+                "recall": 0.9166666666666666,
+                "f1": 0.9565217391304348
+              },
+              "layout-repair": {
+                "tp": 8,
+                "fp": 0,
+                "fn": 0,
+                "tn": 24,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "macro_f1": 0.9855072463768115,
+            "exact": 0.96875,
+            "errors": 0,
+            "cost_usd": null
+          }
+        }
+      }
+    },
+    "sampling_note": "Eight distinct prompt texts per split. Work copies vary exposed index order; they are repeated observations, not independent intents.",
+    "paired_delta_scope_minus_legacy": {
+      "delta": 0.375,
+      "contrast_clusters": 4,
+      "ci95_exploratory": [
+        0.125,
+        0.5
+      ],
+      "note": "Four contrast groups only; no claim of broad or unseen-intent generalization"
+    }
+  },
+  "usage": {
+    "measured_record_totals": {
+      "tokens_in": 29024,
+      "tokens_out": 2471,
+      "cache_read": 12032
+    },
+    "missing_records": 0,
+    "estimated_usd_bounds": {
+      "off_peak": 0.0040674959999999994,
+      "peak": 0.008134991999999999
+    },
+    "invoice_usd": null,
+    "note": "At partial stages, in-flight requests and unfinished receipts are not included; estimates use published fixed peak/off-peak rates"
+  }
+}

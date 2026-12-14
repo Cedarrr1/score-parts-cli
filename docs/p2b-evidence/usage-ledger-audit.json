@@ -1,0 +1,55 @@
+{
+  "requests_with_measured_usage": 1070,
+  "phases": {
+    "routing-development-legacy": {
+      "requests": 32,
+      "tokens_in": 13104,
+      "tokens_out": 1284,
+      "cache_read": 5376
+    },
+    "routing-development-scope": {
+      "requests": 32,
+      "tokens_in": 15920,
+      "tokens_out": 1187,
+      "cache_read": 6656
+    },
+    "routing-evaluation-legacy": {
+      "requests": 96,
+      "tokens_in": 39420,
+      "tokens_out": 3697,
+      "cache_read": 19584
+    },
+    "routing-evaluation-scope": {
+      "requests": 96,
+      "tokens_in": 47868,
+      "tokens_out": 3581,
+      "cache_read": 24576
+    },
+    "execution-smoke": {
+      "requests": 64,
+      "tokens_in": 118286,
+      "tokens_out": 2811,
+      "cache_read": 97408
+    },
+    "execution-evaluation-shard1": {
+      "requests": 368,
+      "tokens_in": 658327,
+      "tokens_out": 15657,
+      "cache_read": 543744
+    },
+    "execution-evaluation-shard2": {
+      "requests": 382,
+      "tokens_in": 700874,
+      "tokens_out": 16759,
+      "cache_read": 578048
+    }
+  },
+  "totals": {
+    "tokens_in": 1593799,
+    "tokens_out": 44976,
+    "cache_read": 1275392
+  },
+  "all_usage_matches_analysis": true,
+  "analysis_sha256": "e927068eaaac592cc90f86620447358b28a97af4c3038493f226d62a21e205d0",
+  "excludes": "Deterministic workflow/rules and replay; no generated model tokens; provider model-list probe is not a generation request"
+}

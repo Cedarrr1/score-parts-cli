@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-25",
+  "classification": "Exploratory previously inspected development; new workflows, no historical pooling",
+  "dataset": "benchmarks/p2-hard-v2",
+  "development_ids": [
+    "p2b-w01-page-target",
+    "p2b-w01-overcompression",
+    "p2b-w01-bounded",
+    "p2b-w03-page-target",
+    "p2b-w03-overcompression",
+    "p2b-w03-bounded",
+    "p2b-w05-page-target",
+    "p2b-w05-overcompression",
+    "p2b-w05-bounded",
+    "p2b-w07-page-target",
+    "p2b-w07-overcompression",
+    "p2b-w07-bounded"
+  ],
+  "strategies": [
+    "routed",
+    "rules",
+    "model",
+    "rule_once_then_model"
+  ],
+  "repeats": 3,
+  "cells": 144,
+  "seed": 20261125,
+  "max_workers": 4,
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "prices": {
+    "input": 0.3,
+    "cached": 0.006,
+    "output": 1.2
+  },
+  "limits": {
+    "tokens": 16000,
+    "domain_calls": 12,
+    "modifications": 3,
+    "repair_decisions": 21
+  },
+  "budget": "tokens; no visible monetary cap; prices for measured cost only; actual usage validated and observed overrun blocks action; cost reservation algorithm unchanged",
+  "bootstrap": "All strategies extract/render/verify with same initial layout;2 domain calls and walltime counted, no repair decision or model request. Includes actual observations in history.",
+  "signature": {
+    "version": "failure-signature-v1",
+    "ignore": [
+      "page_turn_review"
+    ],
+    "geometry": [
+      "edge_ink",
+      "tight_margin",
+      "sparse_last_page"
+    ],
+    "page": "E_PAGE_LIMIT",
+    "priority": [
+      "verification_failed",
+      "satisfied",
+      "unsupported",
+      "page_only/geometry_only/mixed"
+    ],
+    "routed": {
+      "page_only": "rules",
+      "geometry_only": "model",
+      "mixed": "model"
+    },
+    "unknown": "Stop unsupported, no layout fix. Verification failure stops. No expected/difficulty/calibration given to controller."
+  },
+  "control": "Initial actor fixed; no later routing changes. rule_once_then_model makes exactly1 successful rule modification before unmet handoff, no resets. Rule parameters frozen existing order, parent=best candidate. No rule cleanup after model.",
+  "rules": {
+    "edge_ink_or_tight_margin": [
+      [
+        70,
+        15
+      ],
+      [
+        70,
+        18
+      ],
+      [
+        65,
+        18
+      ]
+    ],
+    "otherwise": [
+      [
+        65,
+        12
+      ],
+      [
+        60,
+        12
+      ],
+      [
+        60,
+        15
+      ]
+    ],
+    "dedup": "all previously attempted content/layout"
+  },
+  "model": "Same none prompt and8tools/history_state; model lazily initialized only if called; cumulative previous usage and observed-byte estimator. No skill text or routing hints injected.",
+  "completion": "After each tool operation inspect covered goals before another request. Verified complete is runtime completion, review required. Model escalation separate. Unmet finish gets at most1 feedback opportunity within budget;second stops.",
+  "guards": "Shared3mods/12domain/21repairdecisions, steps count rule+API; no_progress>=2 stops; repeat protections unchanged. Raw completed candidate may survive protected stop, outcome recorded independently.",
+  "infeasibility": "Never use frozen9-grid to route or prompt.3mod limit is budget stop, rule options exhausted is protected stop, neither is proven infeasibility or correct model escalation.",
+  "primary": "Feasible repair independent artifact success; paired new strategies only. routed vs rule_once_then_model and both vsrules/model.",
+  "secondary": [
+    "signature and original difficulty strata",
+    "task all3success",
+    "first modification and missingness",
+    "model requests/decisionsteps/usage/cache",
+    "complete cost inclfailedruns per success",
+    "runtime completion vsmodel escalation vsprotectedstop",
+    "controls unnecessary changes",
+    "walltime"
+  ],
+  "statistics": "Paired task+repeat differences; source-family clustered10000bootstrap seed20261125 exploratory. No R mediation, inferential claims, historical pooling or posthoc extra runs.",
+  "gate": "All input/artifact/usage/guard audits pass and no unsafe completion. Nominate a hybrid only if feasible success strictly greater than bothrules/model, initialcontrols allpass andunmodified, feasible cost/success nohigherthanmodel. Zero successes cost/success null. No default change, newholdout required.",
+  "failure": "Retain no usage/API/workerfailures, no retry or automaticrerun; incomplete engineering audit cannot pass.",
+  "limitations": [
+    "Only4works P1 previously inspected",
+    "Same alias/config does not guarantee provider weights",
+    "Common bootstrap+completion bundled equally; cannot claim their isolated effects",
+    "No desktop/P3/newholdout/skills/cacheadmission changes"
+  ]
+}

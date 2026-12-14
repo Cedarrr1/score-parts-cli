@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "classification": "Retrospective descriptive specification; outcomes already inspected; not causal mediation or preregistration of P2b",
+  "base_freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "runtime_archive_sha256": "2d67b8a89a3cf502f130a9c7c05a9aad8b09bf8d277a38b49fbdab26025c1601",
+  "population": "All 180 original evaluation cells; 108 model cells for model-request summaries; no exclusion or rerun",
+  "strata": {
+    "feasible_repair": [
+      "page_reduction",
+      "geometric_recovery"
+    ],
+    "initially_satisfied": [
+      "already_satisfied"
+    ],
+    "bounded_infeasible": [
+      "bounded_infeasible"
+    ]
+  },
+  "metrics": {
+    "R": "Count model_usage events. Offline arms R=0. model_usage_unavailable is missing, never zero.",
+    "effective_modification": "tool_result apply_layout_patch with tool_ok true and dry_run false, with a new artifact candidate ID",
+    "T_first": "Cumulative measured tokens_in+tokens_out through the request producing the first effective modification. Null if absent; also report stopped_before_modification and stop reason. Not imputed.",
+    "R_first": "Number of model_usage events through first effective modification. Null if absent.",
+    "repeat_evidence_calls": "Successful explicit inspect_layout/verify_part on an unchanged candidate xml+pdf hash, layout and max_pages after an earlier successful verification including automatic render/patch. Counts first explicit recheck after render. Excludes dry runs and runtime final recheck outside decision loop.",
+    "load_calls_after_satisfied": "Actual load_skill/load_reference decisions (acks included) after skill-stage satisfaction: score-extract after successful extract; layout-repair after an automatic report with hard_pass and no actionable findings; qa-triage unclassified (no independent stage completion witness). Satisfaction evaluated before the load.",
+    "blocked_by_estimate": "For historical token_limit only, reconstruct original history/schema bytes and observed-usage-plus-utf8-growth-v1 from archived code. Distinguish reconstructed_next_request_estimate, remaining_floor, observed_overrun, unknown. New runs use direct budget_guard events; no merging provenance."
+  },
+  "reporting": {
+    "quantiles": "p25,p50,p75 linear interpolation; include n_observed,n_missing; per arm x stratum; repeats not independent works",
+    "same_R": "Descriptive paired task+repeat subset at R=7, feasible repairs only. Post-treatment selection, not causal identification.",
+    "hashes": "Spec, script, archived schema source and all original input artifacts recorded; originals never rewritten"
+  }
+}

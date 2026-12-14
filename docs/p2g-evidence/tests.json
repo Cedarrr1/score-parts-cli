@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "unix": 1795613547.4863324,
+  "command": [
+    "D:\\\u4e50\u8c31\\score-parts-cli\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "tests": 121,
+  "log_sha256": "29d3dd59a0a924b1370a8174845f59827eeb0cc1c3a8c4258c86cc062680573f",
+  "classification": "Complete pre-registration suite;104 prior and17new tests"
+}

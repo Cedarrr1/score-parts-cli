@@ -44,10 +44,56 @@ class ParseDecisionTest(unittest.TestCase):
         self.assertEqual(decision.params, {"batch": "x"})
         self.assertEqual(decision.rationale, "看页数")
 
+    def test_selected_turn_checks_bound_page_and_rejects_another_page(self):
+        payload = {"action": "tool", "tool": "render_candidate",
+                   "params": {"batch_id": "b", "part": "p.pdf", "page": 3, "break_before": 80}}
+        responses = FakeResponses(json.dumps(payload))
+        policy = OpenAIPolicy(client=SimpleNamespace(responses=responses),
+                              review_context={"batch_id": "b", "part": "p.pdf", "page": 3,
+                                              "selected_turn": {"finding_index": 2, "page": 1}})
+        tools = [{"name": "render_candidate"}, {"name": "review_turn"}, {"name": "adopt_candidate"}]
+        first = policy.decide(goal="这里值得改吗？", observations=[], tools=tools, step=1)
+        self.assertEqual(first.tool, "review_turn")
+        self.assertEqual(first.params["page"], 1)
+        self.assertFalse(responses.calls)
+        with self.assertRaisesRegex(PolicyError, "页界"):
+            policy.decide(goal="试排", observations=[{"tool": "review_turn", "ok": True}],
+                          tools=tools, step=2)
+        available = json.loads(responses.calls[0]["input"][1]["content"])["tools"]
+        self.assertEqual({tool["name"] for tool in available}, {"review_turn", "render_candidate"})
+
     def test_fenced_json_and_finish(self) -> None:
         decision = parse_decision('```json\n{"action":"finish","summary":"已完成"}\n```')
         self.assertTrue(decision.finish)
         self.assertEqual(decision.summary, "已完成")
+
+    def test_extra_data_after_page_review_retries_same_step(self):
+        from unittest.mock import Mock
+        responses = Mock()
+        responses.create.side_effect = [
+            SimpleNamespace(output_text='{"action":"tool","tool":"adopt_candidate"} 多余说明'),
+            SimpleNamespace(output_text='{"action":"finish","summary":"第11页需复核翻页"}'),
+        ]
+        policy = OpenAIPolicy(client=SimpleNamespace(responses=responses))
+        result = policy.decide(goal="整体检查", tools=[], step=2,
+                               observations=[{"tool": "review_part_page", "page": 11}])
+        self.assertTrue(result.finish)
+        first, second = responses.create.call_args_list
+        self.assertEqual(second.kwargs["input"][:-1], first.kwargs["input"])
+
+    def test_candidate_receipt_finishes_despite_different_part_identifier(self):
+        responses = FakeResponses('{"action":"tool","tool":"review_turn","params":{"part":"P1"}}')
+        policy = OpenAIPolicy(client=SimpleNamespace(responses=responses),
+                              review_context={"batch_id": "batch", "part": "parts/violin.pdf"})
+        observations = [
+            {"tool": "review_turn", "ok": True, "result": {"boundaries": [{"page": 2}, {"page": 3}]}},
+            {"tool": "render_candidate", "ok": True, "result": {"part": "P1", "page": 2, "break_before": 84}},
+        ]
+        decision = policy.decide(goal="分析调整", tools=[], observations=observations, step=3)
+        self.assertTrue(decision.finish)
+        self.assertIn("84", decision.summary)
+        self.assertIn("第 3→4 页已分析，待另行试排", decision.summary)
+        self.assertEqual(responses.calls, [])
 
     def test_invalid_json_and_shape(self) -> None:
         with self.assertRaises(PolicyError):
@@ -84,7 +130,8 @@ class OpenAIPolicyTest(TempFixture):
         user = json.loads(call["input"][1]["content"])
         self.assertEqual(user["goal"], "检查页数")
         self.assertEqual(user["step"], 1)
-        self.assertTrue(any(tool["name"] == "inspect_score" for tool in user["tools"]))
+        self.assertIn("review_part_page", {tool["name"] for tool in user["tools"]})
+        self.assertFalse(any(tool["operator_only"] for tool in user["tools"]))
         self.assertTrue(any(t["name"] == "inspect_score" for t in self.registry.describe(include_schema=True)))
         self.assertIn("input_schema", user["tools"][0])
 

@@ -1,0 +1,5 @@
+{
+  "purpose": "Immutable pre-P2b runtime source for historical P2-v1 reproduction",
+  "sha256": "65520b185d77dd63d11540d7bee71f1987f972a90f1bd650e33459551c81c26b",
+  "dataset_freeze_sha256": "f022cc8d4dbd05b11f0631bd124232343d56ced167eb41d5b8ddbbbd4ea03ea6"
+}

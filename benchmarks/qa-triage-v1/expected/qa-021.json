@@ -1,0 +1,13 @@
+{
+  "first": "inspect",
+  "outcome": "repair",
+  "fault": null,
+  "required_capability": null,
+  "codes": [
+    "sparse_last_page"
+  ],
+  "reference_layout": {
+    "scale": 60,
+    "margin_mm": 12
+  }
+}

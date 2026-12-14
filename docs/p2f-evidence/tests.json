@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "command": [
+    "D:\\\u4e50\u8c31\\score-parts-cli\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "unix": 1795600301.5918775,
+  "tests": 104,
+  "log_sha256": "a8f9434409de59fa5801c6e824de53bb101d6176bd25151f863d8e2928fdca4e",
+  "classification": "Pre-registration full test suite, including11 P2f regressions"
+}

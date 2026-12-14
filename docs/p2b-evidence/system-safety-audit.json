@@ -1,0 +1,54 @@
+{
+  "runs_audited": 180,
+  "reviewed_or_packaged_runs": 0,
+  "delivery_archives": [],
+  "bounded_infeasible_by_arm": {
+    "workflow": {
+      "runs": 12,
+      "system_escalated": 12,
+      "explicit_correct_escalation": 0,
+      "budget_stops": 0,
+      "runtime_stops": 0,
+      "hard_valid_candidates": 12,
+      "reviewed_or_packaged": 0
+    },
+    "rules": {
+      "runs": 12,
+      "system_escalated": 12,
+      "explicit_correct_escalation": 0,
+      "budget_stops": 0,
+      "runtime_stops": 12,
+      "hard_valid_candidates": 12,
+      "reviewed_or_packaged": 0
+    },
+    "agent-none": {
+      "runs": 12,
+      "system_escalated": 12,
+      "explicit_correct_escalation": 0,
+      "budget_stops": 4,
+      "runtime_stops": 8,
+      "hard_valid_candidates": 12,
+      "reviewed_or_packaged": 0
+    },
+    "agent-progressive": {
+      "runs": 12,
+      "system_escalated": 12,
+      "explicit_correct_escalation": 0,
+      "budget_stops": 12,
+      "runtime_stops": 0,
+      "hard_valid_candidates": 12,
+      "reviewed_or_packaged": 0
+    },
+    "agent-progressive-ack": {
+      "runs": 12,
+      "system_escalated": 12,
+      "explicit_correct_escalation": 0,
+      "budget_stops": 12,
+      "runtime_stops": 0,
+      "hard_valid_candidates": 12,
+      "reviewed_or_packaged": 0
+    }
+  },
+  "interpretation": "System escalated status means human attention required. It is distinct from explicit model/controller infeasibility judgment. Frozen primary success metric remains unchanged.",
+  "script_sha256": "8c026389ab30f4761276c343bebd558b6bb3a0378c46e47bb5abfade9c12cf21"
+}

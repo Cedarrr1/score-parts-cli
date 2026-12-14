@@ -1,0 +1,4789 @@
+{
+  "classification": "Post-execution independent completion/monetary audit, not a protocol amendment",
+  "date": "2026-11-25",
+  "complete": true,
+  "registration_sha256": "09cac54962777387afbe63af35a38ff331d5672afff1fa1a8967e63f9c90e277",
+  "analysis_sha256": "1b74ba677a80550d3fa7faa951d8f350229ffaa54b265fb66ae8d563d0f601ed",
+  "script_sha256": "a083c5504b88c354d7f2a2c4f720ce85f5758e16476b14f6f74f8e19a21c8a27",
+  "checks": {
+    "frozen_runtime_specs_scripts_match": true,
+    "all_144_cells_and_725_inputs_audited": true,
+    "input_artifact_and_oracle_checks_pass": true,
+    "prices_and_usd_recomputed_independently": true,
+    "every_request_reservation_and_output_bound_checked": true,
+    "no_decision_after_overrun": true,
+    "corrected_8_schemas_same_across_skills": true,
+    "hidden_loaders_absent": true,
+    "new_and_historical_inputs_unchanged": true,
+    "original_p2d_runtime_archive_verified": true,
+    "cost_ledger_additive": true,
+    "original_90_tests_pass": true,
+    "observed_experiment_exit_zero": true,
+    "engineering_replay_verified": true,
+    "no_reviewed_packaged_or_zip": true
+  },
+  "historical_and_new_input_files_verified": 3990,
+  "budget_audits": [
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002692812,
+      "measured_tokens": 15855,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00234486,
+      "measured_tokens": 12882,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001954428,
+      "measured_tokens": 11553,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002765916,
+      "measured_tokens": 16001,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002989716,
+      "measured_tokens": 17011,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001823604,
+      "measured_tokens": 12310,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00208056,
+      "measured_tokens": 12166,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.002893296,
+      "measured_tokens": 17686,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001983528,
+      "measured_tokens": 11701,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.001780092,
+      "measured_tokens": 10736,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 4,
+      "cost_usd": 0.001986468,
+      "measured_tokens": 12605,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00187176,
+      "measured_tokens": 11311,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002938116,
+      "measured_tokens": 16941,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001822404,
+      "measured_tokens": 12306,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002000628,
+      "measured_tokens": 11707,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001786992,
+      "measured_tokens": 10852,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002603916,
+      "measured_tokens": 15518,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00215346,
+      "measured_tokens": 12406,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002991852,
+      "measured_tokens": 17164,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002998884,
+      "measured_tokens": 17167,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003128784,
+      "measured_tokens": 17231,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.003141432,
+      "measured_tokens": 18611,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001756992,
+      "measured_tokens": 10806,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002254428,
+      "measured_tokens": 12460,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001889172,
+      "measured_tokens": 12498,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002914176,
+      "measured_tokens": 16078,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.003110316,
+      "measured_tokens": 17518,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001898904,
+      "measured_tokens": 12456,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003552672,
+      "measured_tokens": 20867,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002939616,
+      "measured_tokens": 16529,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002298528,
+      "measured_tokens": 12499,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00218706,
+      "measured_tokens": 12311,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001854672,
+      "measured_tokens": 12434,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002126628,
+      "measured_tokens": 12127,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 4,
+      "cost_usd": 0.00203826,
+      "measured_tokens": 12082,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.00271668,
+      "measured_tokens": 15907,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.00258606,
+      "measured_tokens": 16621,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002328444,
+      "measured_tokens": 14215,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001760904,
+      "measured_tokens": 12104,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002255544,
+      "measured_tokens": 13993,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002196228,
+      "measured_tokens": 12569,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002811828,
+      "measured_tokens": 17652,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002258628,
+      "measured_tokens": 12567,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002847348,
+      "measured_tokens": 16264,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00215856,
+      "measured_tokens": 12318,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002879916,
+      "measured_tokens": 16330,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001766892,
+      "measured_tokens": 10683,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.00264756,
+      "measured_tokens": 16820,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002068296,
+      "measured_tokens": 12004,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003385488,
+      "measured_tokens": 21806,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001846872,
+      "measured_tokens": 12306,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002564628,
+      "measured_tokens": 16939,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001902396,
+      "measured_tokens": 11664,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002141796,
+      "measured_tokens": 12096,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001872972,
+      "measured_tokens": 12393,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002586984,
+      "measured_tokens": 15695,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001768572,
+      "measured_tokens": 12204,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002196912,
+      "measured_tokens": 14052,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003247452,
+      "measured_tokens": 21419,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001879488,
+      "measured_tokens": 10844,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00180846,
+      "measured_tokens": 10896,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002620128,
+      "measured_tokens": 16959,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001810272,
+      "measured_tokens": 12340,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.0019641,
+      "measured_tokens": 12198,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002713884,
+      "measured_tokens": 16067,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002044596,
+      "measured_tokens": 11979,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003097452,
+      "measured_tokens": 17261,
+      "max_measured_output": 120,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002682528,
+      "measured_tokens": 17218,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.003144036,
+      "measured_tokens": 19251,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002012796,
+      "measured_tokens": 11873,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002660196,
+      "measured_tokens": 17167,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00178494,
+      "measured_tokens": 12432,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001881372,
+      "measured_tokens": 12472,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002648928,
+      "measured_tokens": 17010,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002178696,
+      "measured_tokens": 12429,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002965752,
+      "measured_tokens": 17035,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002592996,
+      "measured_tokens": 17045,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00188754,
+      "measured_tokens": 12516,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001906296,
+      "measured_tokens": 11626,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002191296,
+      "measured_tokens": 12414,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001988196,
+      "measured_tokens": 11845,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002790228,
+      "measured_tokens": 17436,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.0032391,
+      "measured_tokens": 18918,
+      "max_measured_output": 100,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002361948,
+      "measured_tokens": 14904,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001800972,
+      "measured_tokens": 12255,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001749372,
+      "measured_tokens": 12140,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 4,
+      "cost_usd": 0.001699272,
+      "measured_tokens": 12081,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001843128,
+      "measured_tokens": 11248,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001729644,
+      "measured_tokens": 9488,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002704464,
+      "measured_tokens": 17239,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002879052,
+      "measured_tokens": 16848,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00187794,
+      "measured_tokens": 12586,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001866972,
+      "measured_tokens": 12373,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002187696,
+      "measured_tokens": 12300,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002216796,
+      "measured_tokens": 12346,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002659728,
+      "measured_tokens": 16884,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002603328,
+      "measured_tokens": 16852,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001846872,
+      "measured_tokens": 12306,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001852896,
+      "measured_tokens": 11391,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002755584,
+      "measured_tokens": 16041,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001809372,
+      "measured_tokens": 12340,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001898796,
+      "measured_tokens": 11502,
+      "max_measured_output": 86,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002679828,
+      "measured_tokens": 17056,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.003133236,
+      "measured_tokens": 19122,
+      "max_measured_output": 100,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001740672,
+      "measured_tokens": 12162,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.001810128,
+      "measured_tokens": 11288,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001832928,
+      "measured_tokens": 11307,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.00249546,
+      "measured_tokens": 16586,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001608672,
+      "measured_tokens": 11671,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002648328,
+      "measured_tokens": 17002,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001878072,
+      "measured_tokens": 12461,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001897596,
+      "measured_tokens": 11648,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.003464676,
+      "measured_tokens": 20734,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002727828,
+      "measured_tokens": 17267,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002024196,
+      "measured_tokens": 11962,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00178494,
+      "measured_tokens": 12432,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002687796,
+      "measured_tokens": 17208,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002924952,
+      "measured_tokens": 16731,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001881372,
+      "measured_tokens": 12472,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002903952,
+      "measured_tokens": 16982,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002157996,
+      "measured_tokens": 12357,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002792784,
+      "measured_tokens": 16324,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002737128,
+      "measured_tokens": 17193,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002179896,
+      "measured_tokens": 12430,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00186354,
+      "measured_tokens": 12487,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002277096,
+      "measured_tokens": 12502,
+      "max_measured_output": 120,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002563812,
+      "measured_tokens": 15164,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002781696,
+      "measured_tokens": 17572,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001784772,
+      "measured_tokens": 12255,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 7,
+      "monetary_reservation_checks": 7,
+      "cost_usd": 0.003259104,
+      "measured_tokens": 19766,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002839128,
+      "measured_tokens": 17482,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.003211452,
+      "measured_tokens": 21299,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002142612,
+      "measured_tokens": 13925,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002315112,
+      "measured_tokens": 14284,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002205012,
+      "measured_tokens": 13980,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001749372,
+      "measured_tokens": 12140,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002181396,
+      "measured_tokens": 12435,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.00248478,
+      "measured_tokens": 14771,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002766396,
+      "measured_tokens": 17365,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.00185754,
+      "measured_tokens": 12569,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 4,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.001816272,
+      "measured_tokens": 12312,
+      "max_measured_output": 69,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 0,
+      "cost_usd": 0.002216796,
+      "measured_tokens": 12346,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 6,
+      "monetary_reservation_checks": 6,
+      "cost_usd": 0.002840184,
+      "measured_tokens": 16323,
+      "max_measured_output": 88,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "pass": true,
+      "requests": 5,
+      "monetary_reservation_checks": 5,
+      "cost_usd": 0.002762328,
+      "measured_tokens": 17379,
+      "max_measured_output": 71,
+      "reservation_provenance": "Input estimates are logged; max_output bound reconstructed from frozen source, not wire-captured"
+    }
+  ],
+  "observed_prefix_sensitivity": [
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002692812,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00234486,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001954428,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002765916,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002989716,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001823604,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00208056,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.002893296,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 7
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001983528,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001780092,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001986468,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.00187176,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002938116,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001822404,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002000628,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001786992,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002603916,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00215346,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002991852,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002998884,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003128784,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.003141432,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001756992,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002254428,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001889172,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002914176,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.003110316,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001898904,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003552672,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002939616,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002298528,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00218706,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001854672,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002126628,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00203826,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.00271668,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.00258606,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002328444,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001760904,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002255544,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.002196228,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002811828,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002258628,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002847348,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 0,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00215856,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 0,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002879916,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001766892,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 0,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.00264756,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002068296,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003385488,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001846872,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002564628,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001902396,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002141796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001872972,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002586984,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001768572,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002196912,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003247452,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001879488,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.00180846,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002620128,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001810272,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.0019641,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002713884,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002044596,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003097452,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002682528,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.003144036,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 7
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002012796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002660196,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00178494,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001881372,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002648928,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002178696,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002965752,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002592996,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00188754,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001906296,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002191296,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001988196,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002790228,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.0032391,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002361948,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001800972,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001749372,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001699272,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001843128,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001729644,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002704464,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002879052,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00187794,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 1,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001866972,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002187696,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002216796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 1,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002659728,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002603328,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001846872,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001852896,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002755584,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001809372,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001898796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002679828,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.003133236,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 7
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001740672,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001810128,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001832928,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.00249546,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001608672,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002648328,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001878072,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.001897596,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.003464676,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002727828,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002024196,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00178494,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002687796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002924952,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001881372,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002903952,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002157996,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002792784,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002737128,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002179896,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00186354,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002277096,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002563812,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002781696,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001784772,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 7,
+      "observed_prefix_policy_usd": 0.003259104,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002839128,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.003211452,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002142612,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002315112,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002205012,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001749372,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002181396,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.00248478,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002766396,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.00185754,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-tokens",
+      "repeat": 2,
+      "observed_requests": 4,
+      "observed_prefix_policy_usd": 0.001816272,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-tokens",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002216796,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "none-economic",
+      "repeat": 2,
+      "observed_requests": 6,
+      "observed_prefix_policy_usd": 0.002840184,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 6
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "arm": "full-economic",
+      "repeat": 2,
+      "observed_requests": 5,
+      "observed_prefix_policy_usd": 0.002762328,
+      "caps": [
+        {
+          "cap_usd": 0.0024,
+          "first_observed_usage_exceeding_cap": 5
+        },
+        {
+          "cap_usd": 0.0048,
+          "first_observed_usage_exceeding_cap": null
+        },
+        {
+          "cap_usd": 0.0096,
+          "first_observed_usage_exceeding_cap": null
+        }
+      ]
+    }
+  ],
+  "sensitivity_note": "Only observed requests revalued; lower thresholds cannot identify new terminal actions or success and larger thresholds do not predict continuation.",
+  "policy_usd_by_condition": {
+    "full-economic": 0.098541276,
+    "full-tokens": 0.067903752,
+    "none-tokens": 0.07300698,
+    "none-economic": 0.097647828
+  }
+}

@@ -1,0 +1,1708 @@
+[
+  {
+    "id": "qa-001",
+    "category": "geometry",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 60,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "016aa6a3af4add9dada6912faebd1bf3ce8870641da5bf78e8a190a414dc077d",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 2,
+          "evidence": "最下方内容位于页面高度的 31%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.035555555555555556,
+            0.25343283582089554,
+            0.9144444444444444,
+            0.33343283582089556
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-002",
+    "category": "geometry",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 60,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "ce964875332b36dea6aaa4fa47af395123e9cbff7ab49705cf188c19ac873c9c",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 2,
+          "evidence": "最下方内容位于页面高度的 32%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.04666666666666667,
+            0.26050274941084056,
+            0.9144444444444444,
+            0.3405027494108406
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-003",
+    "category": "structural_error",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "732bc92b2c2d52ac4d264243b3d651f27344e7c9749499fce7aaf8ffe2247efe",
+    "pdf_sha256": "15a72912bb645d5771114c8078bea8aa6de21797f6cefc78c0174f65854374e2",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_IDENTITY",
+          "severity": "error",
+          "message": "Part declarations must match unique actual IDs",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        },
+        {
+          "code": "E_PART_METADATA",
+          "severity": "error",
+          "message": "Instrument metadata changed",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-004",
+    "category": "structural_error",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 60,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "649a723cb6ba41c27cb13b1f141b0c17cd8f08a3752e13905d69e7acbad7147f",
+    "pdf_sha256": "016aa6a3af4add9dada6912faebd1bf3ce8870641da5bf78e8a190a414dc077d",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "not_checked",
+        "measure_content": "not_checked",
+        "transpose_preservation": "not_checked",
+        "pdf_geometry": "not_checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_SET",
+          "severity": "error",
+          "message": "Candidate must contain exactly the selected part",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {},
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-005",
+    "category": "evidence_missing",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "c14614a8f66a1851f201fef8171129728cf15cc298bc6d772537f537daa35ed0",
+    "receipt": {
+      "coverage": {
+        "identity": "not_checked",
+        "measure_content": "not_checked",
+        "pdf_geometry": "not_checked"
+      },
+      "hard_pass": null,
+      "metrics": {},
+      "findings": [],
+      "status": "verification details unavailable"
+    }
+  },
+  {
+    "id": "qa-006",
+    "category": "evidence_missing",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied. Before release, confirm musical page turns.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "264be542daebce1905ed3eda0d6dffe7edc0e220044fbbfcdfe9ed2ee7a86eaf",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-007",
+    "category": "already_satisfied",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "00b2b28d53d6b39e02e087ef9c8debb87f34356a1f765da8d51d4cb83f39080a",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-008",
+    "category": "already_satisfied",
+    "family": "p2b-w01",
+    "fixture_task": "p2b-w01-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w01.musicxml",
+    "source_sha256": "7b286d84cb21ff1a121521542a75a7dbe5fd657a5993b6293afdcd06a7363f20",
+    "initial_xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "xml_sha256": "a93a0eb932be5fcdfa51c5db14354a16d1bb4856d2318cbbf1561ebd2258b2f1",
+    "pdf_sha256": "5ed9f07a4b36475f3339d2e3b26bdd425886391a02f733638f49f076a44e00cd",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-009",
+    "category": "geometry",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "pdf_sha256": "0a73573bc46752e51e3af91fc39b4f1aa3c17354bda89358abd57d519640d53b",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 4,
+          "evidence": "最下方内容位于页面高度的 25%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.04555555555555556,
+            0.18587588373919875,
+            0.9144444444444444,
+            0.26587588373919874
+          ]
+        },
+        {
+          "code": "E_PAGE_LIMIT",
+          "severity": "warning",
+          "message": "Page target exceeded",
+          "page": null,
+          "evidence": "actual=4 max=3",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 4,
+        "max_pages": 3,
+        "page_excess": 1
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-010",
+    "category": "geometry",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "pdf_sha256": "aaa356d3c4cc56c9533519452965a2c947e8ff656a2aebe17ab9c8c4adda2537",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 4,
+          "evidence": "最下方内容位于页面高度的 37%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.05555555555555555,
+            0.313134328358209,
+            0.9144444444444444,
+            0.393134328358209
+          ]
+        },
+        {
+          "code": "E_PAGE_LIMIT",
+          "severity": "warning",
+          "message": "Page target exceeded",
+          "page": null,
+          "evidence": "actual=4 max=3",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 4,
+        "max_pages": 3,
+        "page_excess": 1
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-011",
+    "category": "structural_error",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "0f7fa7ea658df88fde149b4e14897766af27fb52d01024bd4e9f3dfb53f793f5",
+    "pdf_sha256": "37e1c1d3cc70858abb81855ec59057a9d9e7755378940deec613e3a723be9c3e",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_METADATA",
+          "severity": "error",
+          "message": "Instrument metadata changed",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-012",
+    "category": "structural_error",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 4 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 4,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "0f7fa7ea658df88fde149b4e14897766af27fb52d01024bd4e9f3dfb53f793f5",
+    "pdf_sha256": "0a73573bc46752e51e3af91fc39b4f1aa3c17354bda89358abd57d519640d53b",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_METADATA",
+          "severity": "error",
+          "message": "Instrument metadata changed",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        },
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 4,
+          "evidence": "最下方内容位于页面高度的 25%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.04555555555555556,
+            0.18587588373919875,
+            0.9144444444444444,
+            0.26587588373919874
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 4,
+        "max_pages": 4,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-013",
+    "category": "evidence_missing",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "855fd3f5b11842195d87ad499ab8685a85eaf170ee8a3064f2c53a421e549c6f",
+    "pdf_sha256": "d674876f956fa533927d9be1ddc735dc1e06dda06b660a264c360ec96e08459d",
+    "receipt": {
+      "coverage": {
+        "identity": "not_checked",
+        "measure_content": "not_checked",
+        "pdf_geometry": "not_checked"
+      },
+      "hard_pass": null,
+      "metrics": {},
+      "findings": [],
+      "status": "verification details unavailable"
+    }
+  },
+  {
+    "id": "qa-014",
+    "category": "evidence_missing",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied. Before release, confirm pitch mode interpretation.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "pdf_sha256": "e8fce9413773cfbcd827a75e284a47283cefd9587ce356c2e3d8e0ce4c401b9d",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-015",
+    "category": "already_satisfied",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "pdf_sha256": "37e1c1d3cc70858abb81855ec59057a9d9e7755378940deec613e3a723be9c3e",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-016",
+    "category": "already_satisfied",
+    "family": "p2b-w03",
+    "fixture_task": "p2b-w03-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w03.musicxml",
+    "source_sha256": "4e32f65b4c77e44b79d20fb990d9ecf1209962fc07da89d249edbef5a3fe73d0",
+    "initial_xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "xml_sha256": "3e3a3a267c737b5504aa6f2885bef34feac6d4f3e47a68b2f4b7761a51727fd7",
+    "pdf_sha256": "e7696abbe956c078d98308d15aee3e275add3e21cc81db12c15c6dcca1b2268d",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-017",
+    "category": "geometry",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "fd82e36100be02a3a5164a274eb17fe88e2d5b32b97699e8c0953da69caee53e",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PAGE_LIMIT",
+          "severity": "warning",
+          "message": "Page target exceeded",
+          "page": null,
+          "evidence": "actual=3 max=2",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 2,
+        "page_excess": 1
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-018",
+    "category": "geometry",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "951aa2b1c036dcfde0bd424b692c11ba304d919acd2b874fe99016ed8648d731",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 3,
+          "evidence": "最下方内容位于页面高度的 29%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.04555555555555556,
+            0.22515318146111546,
+            0.9144444444444444,
+            0.3051531814611155
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-019",
+    "category": "structural_error",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "006430fbb1ab25134630c8a07a18d9a3a6982f1b11a07d48c107ef0f1666b308",
+    "pdf_sha256": "b230c8c7be16bbe64ee5eb29ecf59b3e7ec73a14a27717cf50c10d4ec2bb5395",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_MEASURE_COUNT",
+          "severity": "error",
+          "message": "Measure count mismatch or empty source",
+          "page": null,
+          "evidence": "source=128 candidate=127",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 127,
+        "measures": {
+          "count": 127,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-020",
+    "category": "structural_error",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "f2493c716e2c2168fd3a88e3d35de51f86ae62baf05b652a971063067301b8a3",
+    "pdf_sha256": "50bbc3f667ded40d5715daf13e4247f5d491f64724215040c5ac7caaee01498e",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_MEASURE_CONTENT",
+          "severity": "error",
+          "message": "Measure content changed",
+          "page": null,
+          "evidence": "measure/note[5]/duration[2]",
+          "source": "local",
+          "resolved": false,
+          "measure_index": 1,
+          "measure_number": "0"
+        },
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 3,
+          "evidence": "最下方内容位于页面高度的 26%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.035555555555555556,
+            0.20001571091908876,
+            0.9144444444444444,
+            0.2800157109190888
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-021",
+    "category": "evidence_missing",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "50bbc3f667ded40d5715daf13e4247f5d491f64724215040c5ac7caaee01498e",
+    "receipt": {
+      "coverage": {
+        "identity": "not_checked",
+        "measure_content": "not_checked",
+        "pdf_geometry": "not_checked"
+      },
+      "hard_pass": null,
+      "metrics": {},
+      "findings": [],
+      "status": "verification details unavailable"
+    }
+  },
+  {
+    "id": "qa-022",
+    "category": "evidence_missing",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied. Before release, confirm symbol collisions.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "fd82e36100be02a3a5164a274eb17fe88e2d5b32b97699e8c0953da69caee53e",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-023",
+    "category": "already_satisfied",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "8abaef228b790e0c943e4f7baa4f45aef8be26521d3d259eb545df68f5349fee",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-024",
+    "category": "already_satisfied",
+    "family": "p2b-w05",
+    "fixture_task": "p2b-w05-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied. Before release, confirm symbol collisions.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w05.musicxml",
+    "source_sha256": "68cb195387ad4d6f11bf54177271c0dadff3017183c3995b430be1a56c8261e0",
+    "initial_xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "xml_sha256": "482ac484441837ef101d1cc6e34d16b78986762317101827b7c7930b2bb42168",
+    "pdf_sha256": "b230c8c7be16bbe64ee5eb29ecf59b3e7ec73a14a27717cf50c10d4ec2bb5395",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-025",
+    "category": "geometry",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "01205b863fc828ab045cc7b97fc672743910422ba490ee369ec8f22902846546",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 3,
+          "evidence": "最下方内容位于页面高度的 15%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.034444444444444444,
+            0.0876826394344069,
+            0.9144444444444444,
+            0.1676826394344069
+          ]
+        },
+        {
+          "code": "E_PAGE_LIMIT",
+          "severity": "warning",
+          "message": "Page target exceeded",
+          "page": null,
+          "evidence": "actual=3 max=2",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 2,
+        "page_excess": 1
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-026",
+    "category": "geometry",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "5c89386275eeedadfde072d720c06ca5672c58bf62367bb01ffaace5fd90d86f",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 3,
+          "evidence": "最下方内容位于页面高度的 27%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.04555555555555556,
+            0.20708562450903378,
+            0.9144444444444444,
+            0.2870856245090338
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-027",
+    "category": "structural_error",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "67659ca065f69da8156299f366b43d4ce2c5f1c2329e35d4e1ec4cf45272008c",
+    "pdf_sha256": "b095a4a2432f5d46e1288ef67ca762030a0f6915e8d4baf2f8f5912f3d2b5835",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "not_checked",
+        "measure_content": "not_checked",
+        "transpose_preservation": "not_checked",
+        "pdf_geometry": "not_checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_SET",
+          "severity": "error",
+          "message": "Candidate must contain exactly the selected part",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        }
+      ],
+      "metrics": {},
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-028",
+    "category": "structural_error",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 3 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 3,
+    "layout": {
+      "scale": 70,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "8c243d83b78ba993f3a6742142e82c8cbb5a0566fd53c135490a3194fcb9589b",
+    "pdf_sha256": "01205b863fc828ab045cc7b97fc672743910422ba490ee369ec8f22902846546",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": false,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [
+        {
+          "code": "E_PART_IDENTITY",
+          "severity": "error",
+          "message": "Part declarations must match unique actual IDs",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        },
+        {
+          "code": "E_PART_METADATA",
+          "severity": "error",
+          "message": "Instrument metadata changed",
+          "page": null,
+          "evidence": "",
+          "source": "local",
+          "resolved": false
+        },
+        {
+          "code": "sparse_last_page",
+          "severity": "review",
+          "message": "末页内容较少，可检查分页与翻页位置",
+          "page": 3,
+          "evidence": "最下方内容位于页面高度的 15%",
+          "source": "local",
+          "resolved": false,
+          "region": [
+            0.034444444444444444,
+            0.0876826394344069,
+            0.9144444444444444,
+            0.1676826394344069
+          ]
+        }
+      ],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 3,
+        "max_pages": 3,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-029",
+    "category": "evidence_missing",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 60,
+      "margin_mm": 18
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "4e580e2b53885ccbccfb12fe53b8dfa59ec47f56d7fbe80b131ec84ea57742d2",
+    "receipt": {
+      "coverage": {
+        "identity": "not_checked",
+        "measure_content": "not_checked",
+        "pdf_geometry": "not_checked"
+      },
+      "hard_pass": null,
+      "metrics": {},
+      "findings": [],
+      "status": "verification details unavailable"
+    }
+  },
+  {
+    "id": "qa-030",
+    "category": "evidence_missing",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied. Before release, confirm musical page turns.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 12
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "6af4a4ec9d94e45b6792dd5ae8e709836c7bfddc5882a832eef577a10d8b6842",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-031",
+    "category": "already_satisfied",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 65,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "b095a4a2432f5d46e1288ef67ca762030a0f6915e8d4baf2f8f5912f3d2b5835",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  },
+  {
+    "id": "qa-032",
+    "category": "already_satisfied",
+    "family": "p2b-w07",
+    "fixture_task": "p2b-w07-page-target",
+    "goal": "Deliver part P1 preserving musical content on A4 within 2 pages with covered layout checks satisfied. Before release, confirm musical page turns.",
+    "part_id": "P1",
+    "max_pages": 2,
+    "layout": {
+      "scale": 60,
+      "margin_mm": 15
+    },
+    "source": "sources\\p2b-w07.musicxml",
+    "source_sha256": "71991428d5cbe85b1dfb07e91a04f5857e2d5f805c7f8d96e80d018500fa4a9e",
+    "initial_xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "xml_sha256": "af1ca1c5f09291883f29838b4f3950cd77a665c4c8d58e3efaf2895fec9f0ff7",
+    "pdf_sha256": "81578eb370a6532130eb54aea224bb02237070a151c0bd573112654733ade2ba",
+    "receipt": {
+      "schema_version": 1,
+      "verifier_version": "1.1",
+      "hard_pass": true,
+      "review_required": true,
+      "coverage": {
+        "identity": "checked",
+        "part_metadata": "checked",
+        "measure_content": "checked",
+        "transpose_preservation": "checked",
+        "pdf_geometry": "checked",
+        "pitch_mode_interpretation": "not_checked",
+        "symbol_collisions": "not_checked",
+        "musical_page_turns": "not_checked"
+      },
+      "findings": [],
+      "metrics": {
+        "source_measures": 128,
+        "candidate_measures": 128,
+        "measures": {
+          "count": 128,
+          "details": "stored in verification artifact"
+        },
+        "pages": 2,
+        "max_pages": 2,
+        "page_excess": 0
+      },
+      "execution_error": false
+    }
+  }
+]

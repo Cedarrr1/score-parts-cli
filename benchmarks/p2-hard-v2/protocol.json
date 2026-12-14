@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "status": "registered_before_model_calls",
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "limits": {
+    "tokens": 16000,
+    "domain_calls": 12,
+    "modifications": 3
+  },
+  "routing_ablation": {
+    "description": "D2",
+    "policies": [
+      "legacy",
+      "scope"
+    ],
+    "library": "three",
+    "development_repeats": 1,
+    "evaluation_repeats": 3,
+    "rule": "Compare policies paired; do not select descriptions on evaluation"
+  },
+  "execution_ablation": {
+    "arms": [
+      "workflow",
+      "rules",
+      "agent-none",
+      "agent-progressive",
+      "agent-progressive-ack"
+    ],
+    "description": "D2",
+    "repeats": 3,
+    "load_policy": "strict except ack arm; acknowledgment at most once per document, no text reload"
+  },
+  "scoring": "Independently reread actual XML/metadata/PDF for delivery and escalation; all-nine-layout witness for policy infeasibility. Budget stop is never model-correct escalation.",
+  "analysis": "Macro success/pass^3 by task and difficulty; source-work clustered paired deltas; page regret; unsupported and mixed routing separately; token usage and price-based bounds",
+  "label_design_note": "Overcompression starting layout added after inspecting offline grid patterns, before any model/arm runs. It targets real sparse-last-page warnings, not model-specific outcomes.",
+  "limitations": [
+    "four held-out work families only",
+    "128-measure excerpts may leave ties or extender lines open",
+    "Geometric finding labels share the product quality checker; independent witnesses cover source fidelity, identity and page count",
+    "Routing prompts differ across splits but intent categories overlap; not training-data contamination proof",
+    "No professional musical safety or collision certification"
+  ]
+}

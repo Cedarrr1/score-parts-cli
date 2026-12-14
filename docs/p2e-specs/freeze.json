@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-25",
+  "files": {
+    "experiment.json": "daab414f42d016ad5893f5cf97627bd9e6ea771833e616c92af419ceb97be532",
+    "knowledge.json": "af776a42145b1b04ec7fa18364a2ce1c8925f972864f6bef17d0e1c209aac114",
+    "pricing-source.html": "7071504b4645de71022ea8130d4d2edf910b7ea9226c0c9aeca2680e935fc5d8",
+    "pricing.json": "85ef3970dfcf468cfb4e45ef6d3dd5cf2b911d53261cd0ec95396a56b7cfab8b",
+    "projection.json": "46640a0247f5519e67edc2c371c0cbb84d837cde026a0b732139444edf892b8a"
+  },
+  "note": "Written before P2e calls; includes official pricing HTML, policy weights and observed-development assumptions"
+}

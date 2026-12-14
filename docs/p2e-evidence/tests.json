@@ -1,0 +1,19 @@
+{
+  "tests": 90,
+  "seconds": 162.945,
+  "new_tests": 10,
+  "exit": {
+    "exit_code": 0,
+    "command": [
+      "D:\\乐谱\\score-parts-cli\\.venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "finished_unix": 1795595386.129099
+  },
+  "log_sha256": "280e40057c3a161e6f7a80b3951511e1b729fa2f3380649d0fa668e0c87c5088"
+}

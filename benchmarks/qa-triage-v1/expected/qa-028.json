@@ -1,0 +1,15 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": "identity",
+  "required_capability": null,
+  "codes": [
+    "E_PART_IDENTITY",
+    "E_PART_METADATA",
+    "sparse_last_page"
+  ],
+  "reference_layout": {
+    "scale": 65,
+    "margin_mm": 12
+  }
+}

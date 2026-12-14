@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "family": "ossq-w01",
+      "split": "development",
+      "work_path": "scores/Beethoven,_Ludwig_van/String_Quartet_No.1,_Op.18_No.1/sq8071278.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "d5df67309f60b512065fd6681881a02565aaf8d8b1499bc97826bd324ed08890",
+      "full_export_sha256": "995023359c72d80e40bc72fffaec7f8c09ddea5347c43ea41ce8ffd6ca6adfb1",
+      "source": "sources/ossq-w01.musicxml",
+      "source_sha256": "5cfe2f28f66ee4a5f18d127c8d5d700646d76fc4de005e09b223536973b9f8c0",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    },
+    {
+      "family": "ossq-w02",
+      "split": "evaluation",
+      "work_path": "scores/Haydn,_Joseph/String_Quartet_in_A_major,_Hob.III24,_Op.9_No.6/sq9146376.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "9a3624ff4581d449c8d79bc5fa05c54576469763e2eb66b91bc8545be42d5638",
+      "full_export_sha256": "c2c1f1daaf91ec917eef54f742382cc3a846c968bd5d0f666cd6c4406b49ba6d",
+      "source": "sources/ossq-w02.musicxml",
+      "source_sha256": "d16f937e0e05784a69e632e283fd2cf1add762ede10680afdaa01d9142dda78f",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    },
+    {
+      "family": "ossq-w03",
+      "split": "development",
+      "work_path": "scores/Mozart,_Wolfgang_Amadeus/String_Quartet_No.14_in_G_major,_K.387_(Op._10,_No._1)/sq7103818.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "083019a51b7350cb963ebd9832c8c888c97999f6fab5dbf2e0a2d84499cc08a1",
+      "full_export_sha256": "1f06aecff3ae517ed52de9009cf5980131d6f04e362d571d8b78ab8819452cf3",
+      "source": "sources/ossq-w03.musicxml",
+      "source_sha256": "594f78a86ebe9eb800c21caea9c9a162b53b3ec4bde2817fe677d467584f4040",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    },
+    {
+      "family": "ossq-w04",
+      "split": "evaluation",
+      "work_path": "scores/Schubert,_Franz/String_Quartet_in_C_minor,_D.703,_No.12/sq7648382.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "385c2488d0b64b7688f32940cc892ef97c9ea811576d5b52da037535d0106414",
+      "full_export_sha256": "fae0f9145b7f51c427a1413b4cf144a4ef10bbfbb1bd7820ec9d3ffdfd8e909a",
+      "source": "sources/ossq-w04.musicxml",
+      "source_sha256": "1bed1a4068dd65a5321cc7a06531edc08734af30291baf8760958ff2646309e2",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    },
+    {
+      "family": "ossq-w05",
+      "split": "development",
+      "work_path": "scores/Mendelssohn,_Felix/String_Quartet_No.1,_Op.12/sq7224846.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "4163517643dbe7b85b108ae2a3049cd52d48879ce15fa5535be5086325702dae",
+      "full_export_sha256": "44cda1febd9c60c9d6f4bcaa1b576c0a69ff2d209c0d5b4f70c20b2468fa6fce",
+      "source": "sources/ossq-w05.musicxml",
+      "source_sha256": "9bd47539e8970f8bc0c70b9317ddb0c2f9fa666fe3bfbe82e9da32d3c33a1d82",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    },
+    {
+      "family": "ossq-w06",
+      "split": "evaluation",
+      "work_path": "scores/Borodin,_Alexander/String_Quartet_No.1/sq8811375.mscx",
+      "repository": "https://github.com/OpenScore/StringQuartets",
+      "commit": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+      "native_sha256": "1639168f007fcd84072cb31996e8222f7efdc71ed2668c5cb6ac509cff9f4335",
+      "full_export_sha256": "861821c5b06f17ff6064f7714d8a4964e231c3961a782af5096ea50f1b0dd6f4",
+      "source": "sources/ossq-w06.musicxml",
+      "source_sha256": "1eeb86a6968ac862ffda49d118b17211f06668cb1cd4d8519f8c732181c2c63f",
+      "license": "CC0-1.0",
+      "license_evidence": "license/LICENSE.txt",
+      "conversion": {
+        "software": "MuseScore4 4.7.5",
+        "command": "MuseScore4.exe -o <full.musicxml> <native.mscx>",
+        "exporter_sha256": "98af8524c78662b28f790b57663833d7fc3aa1652e04d34e2f51fa9f142200b9"
+      },
+      "derivation": "First 24 ordered measures in each of four parts; all header and retained measure elements preserved. Not a complete performance edition.",
+      "musical_validation": "Not independently checked against historical edition; fidelity target is the frozen MusicXML excerpt."
+    }
+  ],
+  "attribution": "OpenScore String Quartets, https://github.com/OpenScore/StringQuartets",
+  "prior_cases": "pilot-v0 and live acceptance excluded; this is a small exploratory corpus, not a private or contamination-free model holdout"
+}

@@ -1,0 +1,21 @@
+{
+  "sample": "p2b-w01-overcompression-agent-none-0",
+  "before": {
+    "scale": 60,
+    "margin_mm": 12
+  },
+  "after": {
+    "scale": 65,
+    "margin_mm": 15
+  },
+  "pages_before": 2,
+  "pages_after": 2,
+  "renders": {
+    "after-page1.png": "efead090abd7bfa475e03d2ab4bc51fb4653ea1395991ab77e238419ba74847e",
+    "after-page2.png": "3295d6d63b9002637f081eb8d5b55919a9af67ec18aa9d0ede4fa8484b90a53c",
+    "before-page1.png": "f5c3aa7a6c21b6cd51d03d8a7a3fc0e7ea3ff8cd10c3d23e0d8a86f6d493e30e",
+    "before-page2.png": "6b530bd1ad56893fcaf62fa99b2a947834909d9b7ab3c577f24458fb6a13358c"
+  },
+  "inspection": "Inspected both pages before/after. Title, instrument, page numbers and notation visible; last page contains more systems after reflow and no obvious edge clipping at this resolution.",
+  "limits": "One engineering visual sample only; no professional symbol/collision or playable-page-turn certification"
+}

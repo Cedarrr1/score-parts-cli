@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-25",
+  "files": {
+    "experiment.json": "7521255cfd479021ebc4aba135b19db24e9eeade3531b93f2dbbc5d3d0af289c",
+    "knowledge.json": "fdefe76c9bc507204be694a616139a269c4dbdb4d3237dd251bbbd3732954217",
+    "projection.json": "d1361aee87a9e02fd9bb30d6eeefb760a16d233ae3ef6bf8357af4ce951defed"
+  },
+  "classification": "Frozen before any P2d model request; P2c results already known"
+}

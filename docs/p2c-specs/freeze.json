@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-25",
+  "files": {
+    "experiment.json": "83fbdd3fdb3ec52de774bbb4ff7db8487897f63ee57dec3d04a5b23aee9159ea",
+    "projection.json": "d1361aee87a9e02fd9bb30d6eeefb760a16d233ae3ef6bf8357af4ce951defed",
+    "retrospective.json": "c849aaec86634bfa2e78877500a7ebe4139efcfce59e668104c3139170bacee4"
+  },
+  "note": "Written before P2c implementation/model calls; P2b retrospective outcomes already known"
+}

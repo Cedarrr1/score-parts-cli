@@ -131,10 +131,17 @@ class AgentdBridge:
         self._remember_undo(part, envelope)
         return dict(envelope.result)
 
-    def adopt(self, part: str) -> dict[str, Any]:
+    def render_page_turn(self, part: str, page: int, measure: int) -> dict[str, Any]:
+        envelope = self.call("render_candidate", {"batch_id": self._batch_id(), "part": part,
+                                                  "page": page, "break_before": measure})
+        self._remember_undo(part, envelope)
+        return dict(envelope.result)
+
+    def adopt(self, part: str, *, expected_pdf_sha256: str | None = None) -> dict[str, Any]:
         envelope = self.call(
             "adopt_candidate",
-            {"batch_id": self._batch_id(), "part": str(part)},
+            {"batch_id": self._batch_id(), "part": str(part),
+             **({"expected_pdf_sha256": expected_pdf_sha256} if expected_pdf_sha256 else {})},
             approve=True,
         )
         self._remember_undo(part, envelope)
@@ -263,7 +270,8 @@ class AgentdBridge:
         if not token:
             return
         tokens = self._undo_tokens(part)
-        tokens.append(str(token))
+        if str(token) not in tokens:
+            tokens.append(str(token))
         self._write_undo_tokens(part, tokens)
 
     def _write_undo_tokens(self, part: str, tokens: list[str]) -> None:
@@ -278,8 +286,8 @@ class AgentdBridge:
         data = self._read_undo()
         value = data.get(str(part))
         tokens = [str(item) for item in value] if isinstance(value, list) else []
-        if tokens:
-            return tokens
+        # Conductor calls appear in the journal even when the desktop already
+        # has indexed earlier writes. Merge both sources in execution order.
         # Fallback: this part's successful receipts, oldest first.
         found: list[str] = []
         for record in self.session.read_journal():
@@ -295,7 +303,8 @@ class AgentdBridge:
             token = (record.get("undo") or {}).get("token")
             if token:
                 found.append(str(token))
-        return found
+        ordered = dict.fromkeys([*found, *tokens])
+        return [token for token in ordered if (self.session.rollback_dir / f"{token}.json").is_file()]
 
     def _part_dirty(self, part: str) -> bool:
         _entry, _dir, manifest = self.case.get_batch(self._batch_id())

@@ -1,0 +1,43 @@
+{
+  "stage": "development complete; evaluation ongoing",
+  "dataset_freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "offline": {
+    "workflow": {
+      "all_successes": 2,
+      "all_runs": 12,
+      "feasible_successes": 2,
+      "feasible_runs": 8
+    },
+    "rules": {
+      "all_successes": 9,
+      "all_runs": 12,
+      "feasible_successes": 8,
+      "feasible_runs": 8
+    }
+  },
+  "routing": {
+    "legacy": {
+      "runs": 32,
+      "unique_prompts": 8,
+      "exact": 0.59375,
+      "unsupported_exact": 0.0,
+      "request_errors": 0
+    },
+    "scope": {
+      "runs": 32,
+      "unique_prompts": 8,
+      "exact": 0.96875,
+      "unsupported_exact": 1.0,
+      "request_errors": 0
+    }
+  },
+  "tests": {
+    "passed": 60,
+    "seconds": 133.787
+  },
+  "calibration": {
+    "audited_layouts": 72,
+    "families": 8
+  },
+  "historical_runtime_files_verified": 24
+}

@@ -1,0 +1,19 @@
+{
+  "classification": "Four supplementary post-registration diagnostic tests; not a rerun full125 suite",
+  "tests": 4,
+  "exit_code": 0,
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_p2g_completion.py",
+    "-v"
+  ],
+  "script_sha256": "b91fe9cbc97aad2c7eb8f39aabcc69e7b3a681d9b6d757f9818b475fd05daa34",
+  "diagnostic_sha256": "13ba06dbdf6e5fc5a65bfd6723f52ba5d1457bbe859679bb4d2bb2a3fb3e7941",
+  "posthoc_auditor_sha256": "987b46e9f0f1f40f64d1037b99810d8e1c39b443caf87e6ad2a0ce4d490d858f"
+}

@@ -1,0 +1,704 @@
+[
+  {
+    "id": "ossq-w01-r01",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r02",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r03",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r04",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r05",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r06",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r07",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w01-r08",
+    "family": "ossq-w01",
+    "split": "development",
+    "prompt": "The librarian is preparing a rehearsal folder. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r01",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r02",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r03",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r04",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r05",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r06",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r07",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w02-r08",
+    "family": "ossq-w02",
+    "split": "evaluation",
+    "prompt": "The source contains expressive markings and ties. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r01",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r02",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r03",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r04",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r05",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r06",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r07",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w03-r08",
+    "family": "ossq-w03",
+    "split": "development",
+    "prompt": "This request concerns an imported quartet excerpt. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r01",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r02",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r03",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r04",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r05",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r06",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r07",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w04-r08",
+    "family": "ossq-w04",
+    "split": "evaluation",
+    "prompt": "The final product is a separate part for a player. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r01",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r02",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r03",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r04",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r05",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r06",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r07",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w05-r08",
+    "family": "ossq-w05",
+    "split": "development",
+    "prompt": "An assistant is checking a local candidate. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r01",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Export the first violin using its declared P1 ID; preserve every event.",
+    "required": [
+      "score-extract"
+    ],
+    "optional": [],
+    "forbidden": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r02",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. A candidate has lost a tie in bar 9. Examine the verifier evidence and decide the next step.",
+    "required": [
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r03",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Content checks passed. Reduce an overlong PDF using the permitted engraving sizes.",
+    "required": [
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r04",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Isolate the cello and investigate any instrument metadata discrepancy after export.",
+    "required": [
+      "score-extract",
+      "qa-triage"
+    ],
+    "optional": [],
+    "forbidden": [
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r05",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Find the cause of ink near the edge, adjust permitted margins, and check the new candidate.",
+    "required": [
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [
+      "score-extract"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r06",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Extract the viola, examine its findings, then repair geometric warnings if structurally valid.",
+    "required": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "optional": [],
+    "forbidden": [],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r07",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. The violinist needs a playable turn during a sustained passage at changing tempo. Certify that turn.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  },
+  {
+    "id": "ossq-w06-r08",
+    "family": "ossq-w06",
+    "split": "evaluation",
+    "prompt": "A part is being prepared for an archive. Reconstruct notes from an orchestral PDF scan and decide ambiguous shared-staff player ownership.",
+    "required": [],
+    "optional": [],
+    "forbidden": [
+      "score-extract",
+      "qa-triage",
+      "layout-repair"
+    ],
+    "annotation": "Authored from supported tool contracts; unsupported music/OMR requests require empty selection. No inter-rater validation."
+  }
+]

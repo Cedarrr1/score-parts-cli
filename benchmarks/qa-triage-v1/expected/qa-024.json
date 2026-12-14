@@ -1,0 +1,11 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": null,
+  "required_capability": "symbol_collisions",
+  "codes": [],
+  "reference_layout": {
+    "scale": 60,
+    "margin_mm": 12
+  }
+}

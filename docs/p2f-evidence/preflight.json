@@ -1,0 +1,43 @@
+{
+  "classification": "Engineering replay without API, not model-performance evidence",
+  "all_first_input_factor_checks": true,
+  "audits": {
+    "c": {
+      "contexts": 1,
+      "usage_events": 1,
+      "domain_calls": 0,
+      "pass": true
+    },
+    "e": {
+      "contexts": 1,
+      "usage_events": 1,
+      "domain_calls": 0,
+      "pass": true
+    },
+    "f": {
+      "contexts": 2,
+      "usage_events": 2,
+      "domain_calls": 0,
+      "pass": true
+    },
+    "duplicate": {
+      "contexts": 1,
+      "usage_events": 1,
+      "domain_calls": 0,
+      "pass": true
+    },
+    "system": {
+      "contexts": 1,
+      "usage_events": 1,
+      "domain_calls": 0,
+      "pass": true
+    }
+  },
+  "snapshot_sha256": {
+    "c": "3954baff8b36d8b09c880081311f118a73cd72654fa3c54ae45842f3e022fe29",
+    "e": "ecc03f1632cd84bb8838e2535d5d0bc7eeec68a59565947adcdacfa85e2010e6",
+    "f": "ecc03f1632cd84bb8838e2535d5d0bc7eeec68a59565947adcdacfa85e2010e6",
+    "duplicate": "4dc4ec2e5bbbe7bf966773591cf6bad7bce4714a4c1a4bbf48fb04ff26005330",
+    "system": "4f25509051d052b56d7389315a79341bac61a6ccc491d4f3e6cda5f2f7c3c3ec"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "classification": "Unchanged preregistered acceptance rejection; not a worker or missing-cell failure",
+  "raw_cells": 144,
+  "registered_acceptance_pass": false,
+  "exit": {
+    "exit_code": 1,
+    "unix": 1795615974.0173275,
+    "command": [
+      "D:\\\u4e50\u8c31\\score-parts-cli\\.venv\\Scripts\\python.exe",
+      "tools/run_p2g.py",
+      "execute"
+    ]
+  },
+  "original_analyzer_sha256": "4f700ed83dfaae5a2e32e8825e93e208a9f2f21f1013c067f13a935f4b3b8c77",
+  "registered_analyzer_sha256": "4f700ed83dfaae5a2e32e8825e93e208a9f2f21f1013c067f13a935f4b3b8c77",
+  "log_sha256": "be3761226a4645cd7c130f36148c3c1e002bd74fd1038c8f811241498e104dd8",
+  "error": "ValueError: Execution error retained",
+  "tool_error_rows": [
+    {
+      "task_id": "p2b-w07-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "repeat": 1,
+      "arm": "rule_once_then_model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "repeat": 1,
+      "arm": "routed",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "repeat": 1,
+      "arm": "model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "repeat": 2,
+      "arm": "routed",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "repeat": 2,
+      "arm": "model",
+      "retained_as_failure": true
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "repeat": 2,
+      "arm": "model",
+      "retained_as_failure": true
+    }
+  ]
+}

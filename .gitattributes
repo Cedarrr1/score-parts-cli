@@ -1,0 +1,7 @@
+# Preserve byte-level hashes for the frozen evaluation inputs and receipts.
+benchmarks/** -text
+docs/p2*-specs/** -text
+docs/p2*-evidence/** -text
+docs/baselines/** -text
+*.pdf binary
+*.zip binary

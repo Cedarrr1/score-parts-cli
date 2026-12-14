@@ -1,0 +1,10 @@
+{
+  "tests": 73,
+  "seconds": 379.184,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "log_sha256": "56d693ceb8ce6590a1ecaefffe2fed6234e2a0057f2c0e43b40a6363c6798dac",
+  "new_tests": 8
+}

@@ -1,0 +1,139 @@
+--- p2e-archive/agent.py
++++ src/score_parts/agent.py
+@@ -134,7 +134,12 @@
+         max_pages=None, variant="D1", token_budget=TOKEN_LIMIT, prices=None,
+         initial_layout=None, task_id=None, repeat=0, load_policy="strict",
+         context_mode="legacy", projection_spec_sha256=None,
+-        tool_visibility="preloaded", budget_mode="tokens", cost_limit_usd=None, raw_safety_tokens=None):
++        tool_visibility="preloaded", budget_mode="tokens", cost_limit_usd=None, raw_safety_tokens=None,
++        finish_policy="legacy", knowledge_placement="duplicate"):
++    if finish_policy not in {"legacy", "validated"} or knowledge_placement not in {"duplicate", "system_only"}:
++        raise ValueError("Unknown finish or knowledge placement policy")
++    if knowledge_placement == "system_only" and skill_mode != "full":
++        raise ValueError("System-only knowledge placement applies to preloaded full skills")
+     if raw_safety_tokens is not None and (type(raw_safety_tokens) is not int or raw_safety_tokens < token_budget):
+         raise ValueError("Raw safety cap must cover the active token cap")
+     if tool_visibility not in {"legacy", "preloaded"} or budget_mode not in {"tokens", "economic"}:
+@@ -194,6 +199,7 @@
+             "candidate_policy": "finding-count-page-excess-scale-v2",
+             "repeat_policy": "content-layout-rejection-stops-v2",
+             "load_policy": load_policy, "tool_visibility": tool_visibility,
++            "finish_policy": finish_policy, "knowledge_placement": knowledge_placement,
+             "budget_policy": {"mode": budget_mode, "cost_limit_usd": cost_limit_usd, "prices": prices, "raw_safety_tokens": raw_safety_tokens},
+             "verifier": VERSION, "skill_sha256": skills.fingerprint() if skill_mode != "none" else None,
+             "runtime_sha256": hashlib.sha256(b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py")))).hexdigest(),
+@@ -217,6 +223,7 @@
+     stopped = "action_limit"
+     sequence = 0
+     last_guard = None
++    finish_rejections = 0
+ 
+     def event(kind, **fields):
+         nonlocal sequence, last_guard
+@@ -317,7 +324,8 @@
+                                  domain_calls=domain_calls, no_progress=no_progress,
+                                  load_policy=load_policy, load_acks=load_acks, seen=seen,
+                                  limits=plan["limits"], compact=compact, best=best_candidate(workbench),
+-                                 budget=budgets.visible_budget(budget_mode, cost, cost_limit_usd) if cost_limit_usd is not None else None)
++                                 budget=budgets.visible_budget(budget_mode, cost, cost_limit_usd) if cost_limit_usd is not None else None,
++                                 knowledge_placement=knowledge_placement)
+                     card = projection.make_state_card(**state)
+                     projection.validate_card(card, **state)
+                     controller_history = projection.model_history(history, card, context_mode)
+@@ -411,6 +419,21 @@
+                     args = action.get("arguments", {})
+                     if not isinstance(args, dict) or (name == "finish" and args) or (name == "escalate" and (set(args) != {"reason"} or not isinstance(args["reason"], str))):
+                         raise ValueError("Invalid terminal action")
++                    if name == "finish" and finish_policy == "validated":
++                        current = best_candidate(workbench)
++                        if current is None or score_candidate(current)[0] != 0:
++                            finish_rejections += 1
++                            observation = {"ok": False, "error_code": "E_TARGET_UNMET",
++                                           "hint": "Covered geometric goals remain unmet. Use remaining budget for a repair or explicitly escalate. No extra budget is granted.",
++                                           "candidate_id": current["id"] if current else None,
++                                           "verification": compact(current["verification"]) if current else None}
++                            event("finish_rejected", action=action, observation=observation,
++                                  rejection=finish_rejections, max_corrective_opportunities=1)
++                            history.append({"action": action, "observation": observation})
++                            if finish_rejections >= 2:
++                                stopped = "finish_rejected"
++                                break
++                            continue
+                     stopped = "finished" if name == "finish" else "escalated"
+                     if name == "escalate":
+                         event("escalation", reason=args["reason"])
+@@ -451,7 +474,7 @@
+                "termination_kind": termination, "termination_detail": budgets.termination_detail(stopped, last_guard),
+                "budget_policy": plan["budget_policy"], "controller": controller,
+                "model_initiated_escalation": termination == "model_escalation",
+-               "load_acknowledgments": len(load_acks),
++               "load_acknowledgments": len(load_acks), "finish_rejections": finish_rejections,
+                "hard_pass": best is not None, "geometric_pass": geometric_pass, "review_required": True,
+                "reviewed": False, "packaged": False, "selected_candidate": best["id"] if best else None,
+                "verification": best["verification"] if best else None,
+@@ -486,20 +509,25 @@
+     parser.add_argument("--load-policy", choices=("strict", "idempotent"), default="strict")
+     parser.add_argument("--context-mode", choices=projection.CONTEXT_MODES, default="legacy")
+     parser.add_argument("--tool-visibility", choices=("preloaded", "legacy"), default="preloaded")
+-    parser.add_argument("--budget-mode", choices=("tokens", "economic"), default="tokens")
++    parser.add_argument("--profile", choices=("benchmark", "product"), default="benchmark")
++    parser.add_argument("--budget-mode", choices=("tokens", "economic"))
+     parser.add_argument("--cost-limit-usd", type=float)
++    parser.add_argument("--finish-policy", choices=("legacy", "validated"), default="legacy")
++    parser.add_argument("--knowledge-placement", choices=("duplicate", "system_only"), default="duplicate")
+     parser.add_argument("--max-pages", type=int)
+-    parser.add_argument("--token-budget", type=int, default=TOKEN_LIMIT)
++    parser.add_argument("--token-budget", type=int)
+     parser.add_argument("--prices", type=Path, help="JSON input/cached/output prices in USD per million tokens")
+     args = parser.parse_args(argv)
+     try:
+         prices = json.loads(args.prices.read_text()) if args.prices else None
+         if prices is not None and (set(prices) != {"input", "cached", "output"} or any(not isinstance(v, (int, float)) or v < 0 for v in prices.values())):
+             raise ValueError("Prices must contain nonnegative input, cached, output rates")
++        entry = budgets.resolve_entry_profile(args.profile, args.budget_mode, args.token_budget)
+         receipt = run(args.input, args.part, args.output, controller=args.controller,
+                       skill_mode=args.skills, variant=args.description, max_pages=args.max_pages,
+-                      token_budget=args.token_budget, prices=prices, load_policy=args.load_policy, context_mode=args.context_mode, tool_visibility=args.tool_visibility,
+-                      budget_mode=args.budget_mode, cost_limit_usd=args.cost_limit_usd)
++                      token_budget=entry["token_budget"], prices=prices, load_policy=args.load_policy, context_mode=args.context_mode, tool_visibility=args.tool_visibility,
++                      budget_mode=entry["budget_mode"], cost_limit_usd=args.cost_limit_usd,
++                      finish_policy=args.finish_policy, knowledge_placement=args.knowledge_placement)
+         print(json.dumps(receipt, ensure_ascii=True, indent=2))
+         return 0 if receipt["status"] == "awaiting_review" else 1
+     except Exception as error:
+--- p2e-archive/budget_policy.py
++++ src/score_parts/budget_policy.py
+@@ -48,3 +48,12 @@
+     return {'no_progress': 'protected_no_progress', 'repeated_action': 'protected_repeat',
+             'finished': 'model_or_controller_finish', 'escalated': 'explicit_escalation',
+             'controller_error': 'execution_error', 'workflow_complete': 'workflow_complete'}.get(reason, reason)
++
++
++def resolve_entry_profile(profile, mode=None, token_budget=None):
++    """Separate reproducible benchmark defaults from an explicit monetary product entry."""
++    if profile not in {'benchmark', 'product'}:
++        raise ValueError('Unknown entry profile')
++    selected = mode or ('economic' if profile == 'product' else 'tokens')
++    raw = token_budget if token_budget is not None else (64000 if selected == 'economic' else 16000)
++    return {'budget_mode': selected, 'token_budget': raw}
+--- p2e-archive/context_projection.py
++++ src/score_parts/context_projection.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ def make_state_card(workbench, *, task, loaded, references, usage, api_calls, domain_calls,
+-                    no_progress, load_policy, load_acks, seen, limits, compact, best, budget=None):
++                    no_progress, load_policy, load_acks, seen, limits, compact, best, budget=None, knowledge_placement="duplicate"):
+     candidates = []
+     for record in workbench.candidates.values():
+         candidates.append({key: compact(record[key]) for key in
+@@ -38,6 +38,9 @@
+         'action_memory': [{'action': json.loads(signature), 'candidate_state_sha256': state,
+                            'loaded_skills': list(names), 'loaded_references': list(refs)}
+                           for signature, state, names, refs in sorted(seen)]}
++    if knowledge_placement == "system_only":
++        card['loaded_skills'] = {name: {"location": "system"} for name in sorted(loaded)}
++        card['loaded_references'] = {name: {"location": "system"} for name in sorted(references)}
+     if budget is not None:
+         card["resources"]["cost_budget"] = copy.deepcopy(budget)
+     return card

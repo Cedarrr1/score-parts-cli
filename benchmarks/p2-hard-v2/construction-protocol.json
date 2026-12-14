@@ -1,0 +1,19 @@
+{
+  "status": "registered_before_calibration",
+  "selection": "Eight preselected works absent from P2-v1; alternating work split; first 128 measures; alternating P1/P4",
+  "layout_grid": {
+    "scale": [
+      70,
+      65,
+      60
+    ],
+    "margin_mm": [
+      12,
+      15,
+      18
+    ]
+  },
+  "task_rules": "Page target is minimum independently audited page count among hard-valid layouts with no actionable geometric findings; infeasible target is one below minimum across all nine layouts, if minimum>=2. Retain and report all exclusions.",
+  "label_separation": "Calibration is offline fixture construction; no model traces or arm outcomes used for label selection. Do not expose grid/facts to models.",
+  "claim": "Policy-bounded geometry, not musical page-turn feasibility"
+}

@@ -13,13 +13,18 @@ from .investigation import _boundary_music, _common_rest, digest
 from .quality import render_page_png
 
 
-def request_action(endpoint, token, context):
+def request_action(endpoint, token, context, *, preferences=False, review=False):
     url = urllib.parse.urlparse(endpoint)
     if url.scheme != "https" and not (url.scheme == "http" and url.hostname in {"localhost", "127.0.0.1"}):
         raise ValueError("AI 服务须使用 HTTPS")
     if not token:
         raise ValueError("请配置 AI 试用令牌")
-    body = json.dumps({"context": json.dumps(context, ensure_ascii=False)}).encode()
+    payload = {"context": json.dumps(context, ensure_ascii=False)}
+    if preferences:
+        payload["preferences"] = True
+    if review:
+        payload["review"] = True
+    body = json.dumps(payload).encode()
     request = urllib.request.Request(endpoint.rstrip("/") + "/v1/layout-action", data=body,
                                      headers={"Authorization": f"Bearer {token}",
                                               "Content-Type": "application/json"})
@@ -144,7 +149,7 @@ def _score_tempo(root, part_id, before_index):
             continue
         for index, measure in enumerate(part.findall("measure")[:before_index]):
             for node in measure.findall(".//sound"):
-                if node.get("tempo"):
+                if node.get("tempo") and index >= best_index:
                     best, best_index = node.get("tempo"), index
     return best
 
@@ -181,7 +186,7 @@ def _rests(metrics, measures, page, *, score_tempo=None):
     for left in range(max(1, boundary-8), min(len(measures), boundary+9)):
         info = _boundary_music(measures, left, left+1)
         if info.get("rest_seconds") is None:
-            fallback = _common_rest(measures, left, left+1, fallback_tempo=score_tempo)
+            fallback = _common_rest(measures, left, left+1, fallback_tempo=score_tempo(left) if callable(score_tempo) else score_tempo)
             if fallback.get("rest_seconds") is not None or fallback.get("basis", {}).get("staffs"):
                 info = fallback
         rows.append({"before": left+1, "after_printed": measures[left-1].get("number"),

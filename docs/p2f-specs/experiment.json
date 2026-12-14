@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-25",
+  "classification": "Exploratory prospective bridge and isolated finish/placement trials on previously inspected development works",
+  "dataset": "benchmarks/p2-hard-v2",
+  "development_ids": [
+    "p2b-w01-page-target",
+    "p2b-w01-overcompression",
+    "p2b-w01-bounded",
+    "p2b-w03-page-target",
+    "p2b-w03-overcompression",
+    "p2b-w03-bounded",
+    "p2b-w05-page-target",
+    "p2b-w05-overcompression",
+    "p2b-w05-bounded",
+    "p2b-w07-page-target",
+    "p2b-w07-overcompression",
+    "p2b-w07-bounded"
+  ],
+  "groups": {
+    "bridge_finish": [
+      {
+        "id": "p2c-none",
+        "runtime": "c",
+        "skills": "none",
+        "finish_policy": "legacy",
+        "knowledge_placement": "duplicate"
+      },
+      {
+        "id": "p2e-none",
+        "runtime": "e",
+        "skills": "none",
+        "finish_policy": "legacy",
+        "knowledge_placement": "duplicate"
+      },
+      {
+        "id": "validated-none",
+        "runtime": "f",
+        "skills": "none",
+        "finish_policy": "validated",
+        "knowledge_placement": "duplicate"
+      }
+    ],
+    "representation": [
+      {
+        "id": "duplicate-full",
+        "runtime": "f",
+        "skills": "full",
+        "finish_policy": "legacy",
+        "knowledge_placement": "duplicate"
+      },
+      {
+        "id": "system-full",
+        "runtime": "f",
+        "skills": "full",
+        "finish_policy": "legacy",
+        "knowledge_placement": "system_only"
+      }
+    ]
+  },
+  "cells": {
+    "bridge_finish": 108,
+    "representation": 72
+  },
+  "repeats": 3,
+  "seed": 20261125,
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "prices": {
+    "input": 0.3,
+    "cached": 0.006,
+    "output": 1.2
+  },
+  "limits": {
+    "tokens": 16000,
+    "domain_calls": 12,
+    "modifications": 3,
+    "controller_steps": 21
+  },
+  "scope": "36 exact archived-P2c bridge plus36 archived-P2e concurrent reference reused as finish control plus36 finish treatments; second72-cell full duplicate/system-only concurrent probe. All new runs, no historical rows spliced.",
+  "first_input_contract": "c and e initial snapshots equal after removing only cost_budget; e and validated-none exactly equal before first feedback. full placement only changes loaded text maps, system and tools identical.",
+  "finish": "No prompt/tool change before invalid finish. Reject unfulfilled covered goals, return actual best candidate evidence; one correction opportunity within existing limits. Second unresolved finish stops; no free model call or goal oracle injected.",
+  "knowledge": "system-only keeps full original system texts and marks loaded maps location=system; none of body/reference rewritten. No change to finish or budgets.",
+  "bridge_interpretation": "New c vs historical c describes temporal difference; concurrent c vs e compares runtime/input bundle. Cannot separate provider weights drift from stochastic outcomes; never pool old/new absolute rates.",
+  "reservation_offline": "Separate previously-inspected P2e725 request calibration already computed; unknown next actions, request counts and counterfactual success remain null. No live reservation-policy change in this trial.",
+  "primary": "Within feasible repairs, concurrent e minus c for bridge; validated-none minus e for finish; system-only minus duplicate-full for placement. artifact success first, effective modification initiation second.",
+  "secondary": [
+    "task three-of-three success",
+    "T_first/R_first and missingness",
+    "finish rejections/exposure, correction actions and result",
+    "initial controls unnecessary modifications",
+    "infeasible explicit correct upgrades vs protected stops",
+    "metered usage/cache, wall time, request allocation and local payload bytes"
+  ],
+  "statistics": "Paired task+repeat differences; 10000 source-family clustered exploratory bootstrap seed20261125. No noninferiority, sample inflation by repeats, or causal mediation.",
+  "decision": "No automatic adoption. Retain repair/representation options experimental unless positive paired success and stable controls, no safety regressions; still require new work/part-balanced holdout before product rollout.",
+  "defaults": "Benchmark uses explicit token budget. Product target uses monetary cap plus raw safety and latency, but current desktop does not invoke this agent runner. Do not silently change desktop billing or claim implemented product integration.",
+  "execution": "Register current+archive hashes and scripts before API. Same configured model alias; no retry/restart ambiguous cells. Archives isolated in separate Python cell processes, validate exact runtime and dependencies. Data/prices/knowledge frozen. Credentials environment only.",
+  "limitations": [
+    "Previously inspected development tasks, 4 work families, only P1",
+    "Aliases not immutable provider weights",
+    "Historical rates remain nonpooled descriptive values",
+    "Stage2 offline cache predictions do not generate unobserved continuation",
+    "Bridge bundles interface/state differences; no claim isolating a single cause of historical score shifts"
+  ]
+}

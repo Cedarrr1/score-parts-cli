@@ -1,0 +1,187 @@
+{
+  "archive_sha256": "930cfc8d8e0a0eeaaffc9bb7ad9cd029cd6a8c656047a871ea1eaa88c2f43b87",
+  "runtime": {
+    "files": {
+      "__init__.py": "870a51b88c4afde403221139040bd8671d03e1a93dfa589ae48410d81369f443",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "agent.py": "1f54e59f00302bc868cffd8b1f550e05df8c4ffa0ddef4b43f5d5883472ea7b7",
+      "agent_bundle.py": "d99af862bd084e946df7d79482a2b689cc8bace103a9d06fbe1fc61619f9e0d7",
+      "agent_tools.py": "a312e4f283d11b0c3ec8e399b935291447e6a593378a6d1ec747499c9c30dde0",
+      "ai_client.py": "670de2bcb4a36fe61eea4ee4f2570f7b7f7eec871fb4575107d62b6fc643eebf",
+      "ai_service.py": "713fb346da205a4f5155d1257e173e3881e7f3816972aee8d962c396a905dbf9",
+      "batch.py": "8564f132e18191d37c69735f1759edd69cf216517ff22681abb770b7536124a9",
+      "batch_cli.py": "871bc9d41d8854c94f8d8df0f6d3b41ada9786543111c81085764c56413e013a",
+      "benchmark.py": "f14ab67bbb481d70f77df42c051724575db4b258c49b6798721750ee43bcce3b",
+      "cli.py": "71fdd1fd7ad48eecd83d54821412473a4d1aaaaf874adb9080ee0236dc38ae1f",
+      "context_projection.py": "a6a00d417414ece574b9fd10dd0372679fa929769269f3f4c8bb231dfa3c1b5c",
+      "dataset.py": "56cba5c4d7a444c06fd19c31967973761bfc7de8218e2d51d697bc4aff63827a",
+      "desktop.py": "51c0587dac078f10c08d87f1f31572ddb2e0f0dccdc367a3aec1160accb8d8d4",
+      "diagnostics.py": "d0ae758cb2c553feca846a86fde6ee5700a51e52e02106773f3d66b692ec3f68",
+      "engine.py": "9b33253198524b368250a151a8ea453d1f5c8b9d249a058871b71e26bc4813f7",
+      "evaluation.py": "43fce2419bd6fd7f9c6a13908ae92233ed0bf8b00a4632048677145c30a5d193",
+      "model_adapter.py": "3926d44025e000a3dcd3ff30176d91396783f709550607357b9158a65a519b1c",
+      "quality.py": "34be1ea3b27f98fc6d6dcc246b9f4686b415890a0d62832f8a89501a79fd0967",
+      "skill_library.py": "53aeeba569a486527d69a11a1a7c7a2ecf93f648c9e2372d951aad2d7eef6e2c",
+      "skills/layout-repair/references/rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+      "skills/layout-repair/SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+      "skills/qa-triage/references/rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+      "skills/qa-triage/SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+      "skills/score-extract/references/rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+      "skills/score-extract/SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59",
+      "verifier.py": "78ac52792543e5e03f3f1624c835ebfe5646d9fad764f0bf1b234124b67ed69e"
+    },
+    "environment": {
+      "python": "3.13.5",
+      "packages": {
+        "verovio": "6.3.0",
+        "pypdf": "6.19.0",
+        "pypdfium2": "5.14.0",
+        "reportlab": "5.1.0",
+        "svglib": "2.3.2",
+        "openai": "2.54.0"
+      }
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "inspect_score",
+        "description": "Restricted score tool: inspect_score. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "extract_part",
+        "description": "Restricted score tool: extract_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "render_part",
+        "description": "Restricted score tool: render_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "verify_part",
+        "description": "Restricted score tool: verify_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "inspect_layout",
+        "description": "Restricted score tool: inspect_layout. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "apply_layout_patch",
+        "description": "Restricted score tool: apply_layout_patch. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "skill_sha256": "07d2d375781947840742f341886236ae6a9f6f429a78655d81554de864ebb833",
+    "limits": {
+      "domain_calls": 12,
+      "modifications": 3,
+      "tokens": 16000,
+      "controller_steps": 21
+    }
+  },
+  "registration_sha256": "2044cfe9c99bfb698ece7d4b82dbe59f17ba6c79091f6f3974c3bfcfb913f529"
+}

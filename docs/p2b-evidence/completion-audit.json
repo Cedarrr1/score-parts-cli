@@ -1,0 +1,124 @@
+{
+  "objective": "根据分析持续推进目标，提高任务难度并完善对应评测",
+  "scope": "Harder real-work tasks, independent evaluation and controlled scope/recovery studies; not a claim of production musical delivery or positive skill effectiveness",
+  "all_requirements_proved": true,
+  "requirements": [
+    {
+      "requirement": "Increase real-source task difficulty without reusing prior works",
+      "proved": true,
+      "evidence": [
+        "benchmarks/p2-hard-v2/provenance.json",
+        "benchmarks/p2-hard-v2/construction-protocol.json"
+      ]
+    },
+    {
+      "requirement": "Independent exhaustive finite-policy witnesses for feasible/infeasible labels",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/calibration-audit.json"
+      ]
+    },
+    {
+      "requirement": "Frozen family-separated, stratified execution and routing dataset",
+      "proved": true,
+      "evidence": [
+        "benchmarks/p2-hard-v2/freeze.json",
+        "benchmarks/p2-hard-v2/protocol.json"
+      ]
+    },
+    {
+      "requirement": "Isolated capability-scope routing evaluation and unsupported-request measurement",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/routing-analysis.json",
+        "output/p2b/routing-stage-gate.json"
+      ]
+    },
+    {
+      "requirement": "Complete five-arm three-repeat matrix without restarting workers",
+      "proved": true,
+      "evidence": [
+        "output/p2b/execution-evaluation-registration.json",
+        "output/p2b/execution-observed-terminal.json",
+        "docs/p2b-evidence/complete-analysis.json"
+      ]
+    },
+    {
+      "requirement": "Independent final artifacts, covered checks, model/budget/load contracts",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/complete-analysis.json",
+        "tools/analyze_p2b.py"
+      ]
+    },
+    {
+      "requirement": "Bounded recovery implemented, mechanically verified, and isolated from natural-effect claims",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/recorded-fault-replay.json",
+        "tests/test_hard_evaluation.py",
+        "docs/p2b-evidence/complete-analysis.json"
+      ]
+    },
+    {
+      "requirement": "Separate protected system handling from explicit model escalation; no automatic delivery",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/system-safety-audit.json"
+      ]
+    },
+    {
+      "requirement": "Current complete regression suite passes",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/final-tests.json",
+        "output/p2b/final-tests.log"
+      ]
+    },
+    {
+      "requirement": "Usage ledger reconciles; monetary estimate remains separate from invoice",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/usage-ledger-audit.json",
+        "docs/p2b-evidence/complete-analysis.json"
+      ]
+    },
+    {
+      "requirement": "Preserve historical frozen data, source runtime and raw model evidence",
+      "proved": true,
+      "evidence": [
+        "benchmarks/p2-real-v1/freeze.json",
+        "docs/baselines/p2-v1-runtime.zip",
+        "output/p2-v1/analysis.json"
+      ]
+    },
+    {
+      "requirement": "Reviewed report preserves failures, sampling limitations and concrete next steps",
+      "proved": true,
+      "evidence": [
+        "docs/P2B_ACCEPTANCE.md",
+        "docs/P2B_PROTOCOL.md"
+      ]
+    },
+    {
+      "requirement": "No credential-shaped tokens persisted in relevant text artifacts",
+      "proved": true,
+      "evidence": [
+        "docs/p2b-evidence/credential-scan.json"
+      ]
+    },
+    {
+      "requirement": "Reviewed analysis code matches the recorded analysis identity",
+      "proved": true,
+      "evidence": [
+        "tools/analyze_p2b.py",
+        "output/p2b/analysis-complete.json"
+      ]
+    }
+  ],
+  "dataset_freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "analysis_sha256": "e927068eaaac592cc90f86620447358b28a97af4c3038493f226d62a21e205d0",
+  "reviewed_acceptance_sha256": "1eb97f844666e27d307ca979332cf60b85bba528414f9e1d170897ad2b35a529",
+  "preserved_prior_files": 656,
+  "remaining_research": "Budget efficiency, protected-stop semantics, balanced instrument splits and independent annotations require new experiments; P3 remains outside this achieved evaluation scope."
+}

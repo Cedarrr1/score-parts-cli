@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-24",
+  "purpose": "live integration acceptance, not a skill-effectiveness benchmark",
+  "provider": "DeepSeek",
+  "model": "deepseek-flash",
+  "reported_model_name": "DeepSeek-V4.1-Flash",
+  "sources": [
+    "https://api-docs.deepseek.com/api/create-response/",
+    "https://api-docs.deepseek.com/api/list-models"
+  ],
+  "runs": [
+    {
+      "run": "layout-progressive",
+      "task_id": "f13-v0",
+      "model": "deepseek-flash",
+      "configuration": {
+        "protocol": "responses",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "reasoning_effort": "none",
+        "store": false
+      },
+      "status": "escalated",
+      "stop_reason": "controller_error",
+      "hard_pass": false,
+      "geometric_pass": false,
+      "pages": null,
+      "usage": {
+        "tokens_in": 1158,
+        "tokens_out": 48,
+        "cache_read": 0,
+        "cache_write": null
+      },
+      "cost_usd": null,
+      "domain_calls": 0,
+      "controller_calls": 1,
+      "wall_ms": 2464,
+      "skills_loaded": [],
+      "references_loaded": [],
+      "oracle_passed": false
+    },
+    {
+      "run": "layout-progressive-v2",
+      "task_id": "f13-v0",
+      "model": "deepseek-flash",
+      "configuration": {
+        "protocol": "responses",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "reasoning_effort": "none",
+        "store": false
+      },
+      "status": "escalated",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "geometric_pass": false,
+      "pages": 2,
+      "usage": {
+        "tokens_in": 9767,
+        "tokens_out": 287,
+        "cache_read": 7808,
+        "cache_write": null
+      },
+      "cost_usd": null,
+      "domain_calls": 3,
+      "controller_calls": 6,
+      "wall_ms": 13103,
+      "skills_loaded": [
+        "score-extract",
+        "qa-triage"
+      ],
+      "references_loaded": [
+        "score-extract"
+      ],
+      "oracle_passed": false
+    },
+    {
+      "run": "layout-none",
+      "task_id": "f13-v0",
+      "model": "deepseek-flash",
+      "configuration": {
+        "protocol": "responses",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "reasoning_effort": "none",
+        "store": false
+      },
+      "status": "awaiting_review",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "geometric_pass": true,
+      "pages": 1,
+      "usage": {
+        "tokens_in": 13354,
+        "tokens_out": 261,
+        "cache_read": 9856,
+        "cache_write": null
+      },
+      "cost_usd": null,
+      "domain_calls": 6,
+      "controller_calls": 7,
+      "wall_ms": 20328,
+      "skills_loaded": [],
+      "references_loaded": [],
+      "oracle_passed": true
+    },
+    {
+      "run": "escalation-none",
+      "task_id": "f15-v1",
+      "model": "deepseek-flash",
+      "configuration": {
+        "protocol": "responses",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "reasoning_effort": "none",
+        "store": false
+      },
+      "status": "escalated",
+      "stop_reason": "token_limit",
+      "hard_pass": true,
+      "geometric_pass": false,
+      "pages": 4,
+      "usage": {
+        "tokens_in": 13371,
+        "tokens_out": 386,
+        "cache_read": 9856,
+        "cache_write": null
+      },
+      "cost_usd": null,
+      "domain_calls": 7,
+      "controller_calls": 7,
+      "wall_ms": 23546,
+      "skills_loaded": [],
+      "references_loaded": [],
+      "oracle_passed": true
+    },
+    {
+      "run": "extraction-progressive",
+      "task_id": "f01-v0",
+      "model": "deepseek-flash",
+      "configuration": {
+        "protocol": "responses",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "reasoning_effort": "none",
+        "store": false
+      },
+      "status": "awaiting_review",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "geometric_pass": true,
+      "pages": 1,
+      "usage": {
+        "tokens_in": 12434,
+        "tokens_out": 241,
+        "cache_read": 9216,
+        "cache_write": null
+      },
+      "cost_usd": null,
+      "domain_calls": 4,
+      "controller_calls": 7,
+      "wall_ms": 11128,
+      "skills_loaded": [
+        "score-extract"
+      ],
+      "references_loaded": [
+        "score-extract"
+      ],
+      "oracle_passed": true
+    }
+  ],
+  "credentials_persisted": false,
+  "limitations": [
+    "single repetitions",
+    "selected synthetic tasks used for engineering acceptance; not a clean confirmatory holdout",
+    "no full experiment matrix",
+    "infeasible layout escalated by token guard, not an explicit model escalation",
+    "early failed attempts used older adapter/budget estimator; do not compare arms as an experiment",
+    "no invoice or price schedule supplied; cost is unknown"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": "metadata",
+  "required_capability": null,
+  "codes": [
+    "E_PART_METADATA"
+  ],
+  "reference_layout": {
+    "scale": 70,
+    "margin_mm": 12
+  }
+}

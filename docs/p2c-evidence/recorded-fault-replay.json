@@ -1,0 +1,71 @@
+{
+  "classification": "Engineering scripted continuation, not live model efficacy",
+  "original_events_sha256": "ec91dbfca38a52f774aa67c9cd3e41ec3e9fdbe4674f3c809c2d3271b258fe82",
+  "source_sha256": "1bed1a4068dd65a5321cc7a06531edc08734af30291baf8760958ff2646309e2",
+  "recorded_actions": [
+    {
+      "tool": "load_skill",
+      "arguments": {
+        "name": "score-extract"
+      }
+    },
+    {
+      "tool": "load_skill",
+      "arguments": {
+        "name": "score-extract"
+      }
+    }
+  ],
+  "scripted_continuation": [
+    {
+      "tool": "extract_part"
+    },
+    {
+      "tool": "render_part",
+      "arguments": {
+        "candidate_id": "c000"
+      }
+    },
+    {
+      "tool": "finish"
+    }
+  ],
+  "results": [
+    {
+      "context_mode": "history_state",
+      "load_policy": "strict",
+      "hard_pass": false,
+      "geometric_pass": false,
+      "stop_reason": "repeated_action",
+      "load_acknowledgments": 0,
+      "receipt_sha256": "65e953c6294eb678aae32523c2678cd506f07a532739c4d70a7eddc9090ee408"
+    },
+    {
+      "context_mode": "history_state",
+      "load_policy": "idempotent",
+      "hard_pass": true,
+      "geometric_pass": true,
+      "stop_reason": "finished",
+      "load_acknowledgments": 1,
+      "receipt_sha256": "35f5cc32b2bf9fd657d972c662b527fd1654e054240dbe9070aa53d35491ee3f"
+    },
+    {
+      "context_mode": "projection_state",
+      "load_policy": "strict",
+      "hard_pass": false,
+      "geometric_pass": false,
+      "stop_reason": "repeated_action",
+      "load_acknowledgments": 0,
+      "receipt_sha256": "4ff88c1ac3a4a01281453de338b5ba24248aec0ac9fc822db698defd8e204408"
+    },
+    {
+      "context_mode": "projection_state",
+      "load_policy": "idempotent",
+      "hard_pass": true,
+      "geometric_pass": true,
+      "stop_reason": "finished",
+      "load_acknowledgments": 1,
+      "receipt_sha256": "6bbb87a4f86c5225541085c06d61353e02bc51331f303f1b103410b6c2bae98f"
+    }
+  ]
+}

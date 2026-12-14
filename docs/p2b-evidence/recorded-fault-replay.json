@@ -1,0 +1,57 @@
+{
+  "classification": "Deterministic engineering replay; not a live model trial and not added to frozen evaluation matrix",
+  "source_sha256": "1bed1a4068dd65a5321cc7a06531edc08734af30291baf8760958ff2646309e2",
+  "old_events_sha256": "ec91dbfca38a52f774aa67c9cd3e41ec3e9fdbe4674f3c809c2d3271b258fe82",
+  "new_runtime_freeze": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "recorded_actions": [
+    {
+      "tool": "load_skill",
+      "arguments": {
+        "name": "score-extract"
+      }
+    },
+    {
+      "tool": "load_skill",
+      "arguments": {
+        "name": "score-extract"
+      }
+    }
+  ],
+  "fixed_continuation": [
+    {
+      "tool": "extract_part"
+    },
+    {
+      "tool": "render_part",
+      "arguments": {
+        "candidate_id": "c000"
+      }
+    },
+    {
+      "tool": "finish"
+    }
+  ],
+  "results": [
+    {
+      "load_policy": "strict",
+      "status": "escalated",
+      "stop_reason": "repeated_action",
+      "hard_pass": false,
+      "geometric_pass": false,
+      "load_acknowledgments": 0,
+      "controller_calls": 2,
+      "receipt_sha256": "1d82950f85b7141b90597215423fbc8d6e60f0bb80edc682e8665d333bb2cd5a"
+    },
+    {
+      "load_policy": "idempotent",
+      "status": "awaiting_review",
+      "stop_reason": "finished",
+      "hard_pass": true,
+      "geometric_pass": true,
+      "load_acknowledgments": 1,
+      "controller_calls": 5,
+      "receipt_sha256": "11a5e82b784c59f8f86e667bc36439f1dcbeea31660611706f9e21462ba4d94b"
+    }
+  ],
+  "limitation": "The continuation is scripted identically in both arms; live model behavior after acknowledgment remains unproven if natural exposure is absent."
+}

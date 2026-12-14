@@ -92,7 +92,7 @@ class NativeConductorTest(ConductorTestBase):
         self.assertTrue(all(row["ok"] for row in result.observations))
         self.assertTrue(all("params_digest" in row for row in result.observations))
         # The policy saw the full tool surface with schemas.
-        self.assertEqual(policy.calls[0]["tools"], 18)
+        self.assertEqual(policy.calls[0]["tools"], len(self.registry.names()))
 
     def test_no_progress_stops_before_step_limit(self) -> None:
         policy = ScriptedPolicy(

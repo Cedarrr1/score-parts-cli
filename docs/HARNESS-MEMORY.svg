@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+<title id="title">排版会话中的 Harness 与 Memory</title>
+<desc id="desc">接收请求，解释并校验修改，求解与预览，用户继续改或采用。控制器维护当前工作状态，按需查询版本图，采用后记录新版本。</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#14675f"/></marker>
+ <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#8d5720"/></marker>
+ <style>text{font:18px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#152e39;text-anchor:middle}.head{font-size:22px;font-weight:bold}.note{font-size:16px;fill:#465e69}.edge{font-size:16px;fill:#8d5720}.box{fill:white;stroke:#99c7bd;stroke-width:1.5}.flow{stroke:#14675f;stroke-width:2.5;fill:none;marker-end:url(#a)}.data{stroke:#8d5720;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#b);fill:none}</style>
+</defs>
+<rect width="960" height="500" rx="18" fill="white"/>
+<rect x="20" y="20" width="506" height="458" rx="18" fill="#eff8f5" stroke="#99c7bd"/>
+<text x="273" y="60" class="head">Harness　排版会话循环</text>
+<text x="787" y="60" class="head">Memory　记忆读写</text>
+<rect x="140" y="88" width="346" height="60" rx="10" class="box"/>
+<text x="313" y="125">接收用户要求，选择处理方式</text>
+<rect x="140" y="193" width="346" height="76" rx="10" class="box"/>
+<text x="313" y="223">解释并校验修改，必要时确认</text>
+<text x="313" y="251" class="note">规则优先，语义不明确时请模型建议</text>
+<rect x="140" y="314" width="346" height="60" rx="10" class="box"/>
+<text x="313" y="351">按有效约束求解、验收和预览</text>
+<rect x="140" y="411" width="346" height="47" rx="10" fill="#14675f"/>
+<text x="313" y="442" style="fill:white">用户采用，复核后交付</text>
+<path class="flow" d="M313 148V191"/><path class="flow" d="M313 269V312"/><path class="flow" d="M313 374V409"/>
+<path class="flow" d="M140 345H56V118H138"/>
+<text x="93" y="223" class="note">继续</text><text x="93" y="248" class="note">修改</text>
+<rect x="655" y="88" width="265" height="132" rx="12" fill="#fff7e9" stroke="#d8b382"/>
+<text x="787" y="124" class="head">当前工作状态</text>
+<text x="787" y="161">目标、授权、字段来源</text>
+<text x="787" y="194" class="note">现在什么要求有效？</text>
+<rect x="655" y="297" width="265" height="161" rx="12" fill="#fff7e9" stroke="#d8b382"/>
+<text x="787" y="343" class="head">历史版本图</text>
+<text x="787" y="382">时间顺序、父版、字段继承</text>
+<text x="787" y="420" class="note">要引用哪个版本的哪个值？</text>
+<path class="data" d="M655 119H488"/><text x="573" y="106" class="edge">读取当前要求</text>
+<path class="data" d="M486 209H653"/><text x="573" y="196" class="edge">接受后更新</text>
+<path class="data" d="M655 323H565V253H488"/><text x="609" y="304" class="edge">按需查证</text>
+<path class="data" d="M486 434H653"/><text x="573" y="421" class="edge">记录采用</text>
+</svg>

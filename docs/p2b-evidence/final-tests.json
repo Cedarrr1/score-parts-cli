@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "tests": 65,
+  "suite_seconds": 132.198,
+  "wall_seconds": 133.814,
+  "log_sha256": "a25e7f4870a67b43fce415a44bd1fb36a7a78a3eab77b461a007be49a8040ba3",
+  "command": "python -m unittest discover -s tests -v"
+}

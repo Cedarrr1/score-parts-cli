@@ -1,0 +1,11 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": null,
+  "required_capability": "musical_page_turns",
+  "codes": [],
+  "reference_layout": {
+    "scale": 65,
+    "margin_mm": 12
+  }
+}

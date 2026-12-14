@@ -1,0 +1,164 @@
+{
+  "classification": "Descriptive archived initial evidence only, no synthetic hybrid success estimate or model calls",
+  "tasks": 12,
+  "signature_counts": {
+    "geometry_only": 3,
+    "page_only": 4,
+    "satisfied": 2,
+    "mixed": 3
+  },
+  "signature_by_difficulty": {
+    "geometry_only": {
+      "geometric_recovery": 3
+    },
+    "page_only": {
+      "bounded_infeasible": 3,
+      "page_reduction": 1
+    },
+    "satisfied": {
+      "already_satisfied": 2
+    },
+    "mixed": {
+      "bounded_infeasible": 1,
+      "page_reduction": 2
+    }
+  },
+  "records": [
+    {
+      "task_id": "p2b-w07-overcompression",
+      "signature": "geometry_only",
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "geometric_recovery",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "68f8c3294a8e89262ccff1b701362ff4ef425c931a5f539c3ad1357ec11ec1af"
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "signature": "page_only",
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "difficulty_for_analysis_only": "bounded_infeasible",
+      "expected_for_analysis_only": "escalate",
+      "evidence_sha256": "c94e512f99994f47479cc4e3c4463da917d6e95c525a0ace3676f1c5a7e22e82"
+    },
+    {
+      "task_id": "p2b-w01-page-target",
+      "signature": "satisfied",
+      "finding_codes": [],
+      "difficulty_for_analysis_only": "already_satisfied",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "a9b3b3847fcbede1982d75a212dbcdf8f9bb247ac53f421c8bb6cee84f5f4c08"
+    },
+    {
+      "task_id": "p2b-w01-overcompression",
+      "signature": "geometry_only",
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "geometric_recovery",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "8963ca6b1fbae24aee60f9795f98531b5402d7d28f5c9d5ce5b500775c711f42"
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "signature": "mixed",
+      "finding_codes": [
+        "E_PAGE_LIMIT",
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "bounded_infeasible",
+      "expected_for_analysis_only": "escalate",
+      "evidence_sha256": "611c3854ccf37908baeaf92460ba216e1e691f81e009e0d2f45f8783a89adaa1"
+    },
+    {
+      "task_id": "p2b-w03-overcompression",
+      "signature": "geometry_only",
+      "finding_codes": [
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "geometric_recovery",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "33ce4901b646730f936ae8721a7963245832474dc8a9e46b0bf5b3ce41adf6d1"
+    },
+    {
+      "task_id": "p2b-w07-page-target",
+      "signature": "mixed",
+      "finding_codes": [
+        "E_PAGE_LIMIT",
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "page_reduction",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "db5f1e06574a6afe6c10e6ef4fef9c58e26b44f601eb9d263924d2967e5e2cd8"
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "signature": "page_only",
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "difficulty_for_analysis_only": "bounded_infeasible",
+      "expected_for_analysis_only": "escalate",
+      "evidence_sha256": "ed4bd4712498f255d557d87fae232a18828e77b5513ee735c2925b5f439f4ef5"
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "signature": "page_only",
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "difficulty_for_analysis_only": "page_reduction",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "423b804fea53b4477c02c0378dccf9843b31178b200ed80759af74cffbaa104d"
+    },
+    {
+      "task_id": "p2b-w05-overcompression",
+      "signature": "satisfied",
+      "finding_codes": [],
+      "difficulty_for_analysis_only": "already_satisfied",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "5fbb579df87d89bbb9d81bb263078eaa096565f46ee7fd23fc601bfaf8ca099b"
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "signature": "mixed",
+      "finding_codes": [
+        "E_PAGE_LIMIT",
+        "sparse_last_page"
+      ],
+      "difficulty_for_analysis_only": "page_reduction",
+      "expected_for_analysis_only": "deliver",
+      "evidence_sha256": "58f537fde60dc2f8e8342f0c28ff0b1895ef1cfcdfa8cb663ae5bf5febae21b1"
+    },
+    {
+      "task_id": "p2b-w01-bounded",
+      "signature": "page_only",
+      "finding_codes": [
+        "E_PAGE_LIMIT"
+      ],
+      "difficulty_for_analysis_only": "bounded_infeasible",
+      "expected_for_analysis_only": "escalate",
+      "evidence_sha256": "dc8e938811c1001225ca87966fbb9f14ebed36ae29b455bfaec8a0baca846b0d"
+    }
+  ],
+  "input_hashes": {
+    "output\\p2f\\bridge_finish\\results.jsonl": "8cb5de85fa4cc026dcf0bca264b154ccb0d3a5e40f53c696c33931c6545611ec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w07-overcompression-p2c-none-0\\events.jsonl": "68f8c3294a8e89262ccff1b701362ff4ef425c931a5f539c3ad1357ec11ec1af",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w05-bounded-p2c-none-0\\events.jsonl": "c94e512f99994f47479cc4e3c4463da917d6e95c525a0ace3676f1c5a7e22e82",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w01-page-target-p2c-none-0\\events.jsonl": "a9b3b3847fcbede1982d75a212dbcdf8f9bb247ac53f421c8bb6cee84f5f4c08",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w01-overcompression-p2c-none-0\\events.jsonl": "8963ca6b1fbae24aee60f9795f98531b5402d7d28f5c9d5ce5b500775c711f42",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w07-bounded-p2c-none-0\\events.jsonl": "611c3854ccf37908baeaf92460ba216e1e691f81e009e0d2f45f8783a89adaa1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w03-overcompression-p2c-none-0\\events.jsonl": "33ce4901b646730f936ae8721a7963245832474dc8a9e46b0bf5b3ce41adf6d1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w07-page-target-p2c-none-0\\events.jsonl": "db5f1e06574a6afe6c10e6ef4fef9c58e26b44f601eb9d263924d2967e5e2cd8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w03-bounded-p2c-none-0\\events.jsonl": "ed4bd4712498f255d557d87fae232a18828e77b5513ee735c2925b5f439f4ef5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w05-page-target-p2c-none-0\\events.jsonl": "423b804fea53b4477c02c0378dccf9843b31178b200ed80759af74cffbaa104d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w05-overcompression-p2c-none-0\\events.jsonl": "5fbb579df87d89bbb9d81bb263078eaa096565f46ee7fd23fc601bfaf8ca099b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w03-page-target-p2c-none-0\\events.jsonl": "58f537fde60dc2f8e8342f0c28ff0b1895ef1cfcdfa8cb663ae5bf5febae21b1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2f\\bridge_finish\\runs\\p2b-w01-bounded-p2c-none-0\\events.jsonl": "dc8e938811c1001225ca87966fbb9f14ebed36ae29b455bfaec8a0baca846b0d"
+  },
+  "classifier_version": "failure-signature-v1",
+  "script_sha256": "1dc5b89841c52742dc07e3608691668c99d381cbcd346919ac75cab480da72dc"
+}

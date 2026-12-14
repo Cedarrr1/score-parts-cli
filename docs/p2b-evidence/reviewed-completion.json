@@ -1,0 +1,12 @@
+{
+  "completion_requirements": 14,
+  "all_proved": true,
+  "completion_audit_sha256": "042c7e5e4198149ab16081fc5ecef383deb75cdd7f20c28da6a93884be7e2cad",
+  "analysis_sha256": "e927068eaaac592cc90f86620447358b28a97af4c3038493f226d62a21e205d0",
+  "draft_report_sha256": "00f6d9d25987f1147117eb6e6f18125af4ef7a37c77266830db46fcd3333979d",
+  "reviewed_report_sha256": "1eb97f844666e27d307ca979332cf60b85bba528414f9e1d170897ad2b35a529",
+  "review_type": "Codex engineering evidence/content review, not user or professional musical review",
+  "historical_receipts_modified": false,
+  "model_runs_restarted": false,
+  "prior_draft_marker": "output/p2b/final-audit-complete.json retains its original pending-review state; this separate record documents completion."
+}

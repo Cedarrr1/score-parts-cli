@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-25",
+  "checks": {
+    "all_144_cells_audited": true,
+    "all_806_model_inputs_audited": true,
+    "runtime_and_registered_scripts_unchanged": true,
+    "historical_input_hashes_unchanged": true,
+    "new_evidence_hashes_unchanged": true,
+    "original_runtime_archive_verified": true,
+    "no_delivery_zip": true,
+    "full_tests_73_pass": true,
+    "observed_process_exit_zero": true,
+    "historical_data_valid": true
+  },
+  "complete": true,
+  "registration_sha256": "2044cfe9c99bfb698ece7d4b82dbe59f17ba6c79091f6f3974c3bfcfb913f529",
+  "analysis_sha256": "f357c5bc11357a336101736bfb00d6f928831349acce168008f108ca25efcdc9",
+  "process_observation": {
+    "pid": 24756,
+    "observed_exit_code": 0,
+    "observation": "Attached original process handle during final analysis; no model task restarted",
+    "unix": 1795587169.4985733
+  },
+  "note": "Node kernel observer expired during final audit; attached original Python OS process handle and observed exit 0; no model tasks restarted"
+}

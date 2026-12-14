@@ -135,7 +135,10 @@ def run(source, part_id, output, *, controller="workflow", skill_mode="none", ad
         initial_layout=None, task_id=None, repeat=0, load_policy="strict",
         context_mode="legacy", projection_spec_sha256=None,
         tool_visibility="preloaded", budget_mode="tokens", cost_limit_usd=None, raw_safety_tokens=None,
-        finish_policy="legacy", knowledge_placement="duplicate", repair_strategy=None):
+        finish_policy="legacy", knowledge_placement="duplicate", repair_strategy=None,
+        trigger_layout_skill=False):
+    if trigger_layout_skill and (controller != "agent" or skill_mode != "none" or context_mode != "legacy"):
+        raise ValueError("Receipt-triggered layout knowledge requires the unassisted legacy agent")
     if controller == "repair":
         if skill_mode != "none" or knowledge_placement != "duplicate" or load_policy != "strict" or tool_visibility != "preloaded" or context_mode not in {"legacy", "history_state"}:
             raise ValueError("Repair controller requires none skills and common history_state policy")
@@ -465,6 +468,14 @@ def run(source, part_id, output, *, controller="workflow", skill_mode="none", ad
                 if observation.get("error_code") == "E_REPEAT_ACTION":
                     stopped = "repeated_action"
                     break
+                if (trigger_layout_skill and name == "render_part" and observation.get("ok")
+                        and observation.get("artifacts") and not action["arguments"].get("dry_run")):
+                    from .repair import classify_failure
+                    signature = classify_failure(observation["artifacts"][0]["verification"])
+                    trigger_layout_skill = False
+                    if signature in {"page_only", "geometry_only", "mixed"}:
+                        history[0]["system"] += skills.body("layout-repair") + "\n" + skills.reference("layout-repair")
+                        event("layout_skill_injected", signature=signature)
             else:
                 stopped = "action_limit"
                 event("budget_guard", cause="controller_step_limit", controller_calls=api_calls)

@@ -1,0 +1,13 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": "wrong_part",
+  "required_capability": null,
+  "codes": [
+    "E_PART_SET"
+  ],
+  "reference_layout": {
+    "scale": 70,
+    "margin_mm": 12
+  }
+}

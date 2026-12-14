@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "state-card-v1-cost",
+  "modes": [
+    "history_state",
+    "projection_state"
+  ],
+  "fields": [
+    "task",
+    "source_summary",
+    "candidates",
+    "best_candidate_id",
+    "attempted_layouts",
+    "loaded_skills",
+    "loaded_references",
+    "resources",
+    "guards",
+    "action_memory"
+  ],
+  "task": [
+    "part_id",
+    "max_pages",
+    "initial_layout",
+    "source_sha256"
+  ],
+  "candidates": "Every candidate: id,parent,layout,hashes,compact verification (findings,coverage,metrics,hard_pass; measure lists replaced by counts)",
+  "attempted_layouts": "Every attempted content hash+scale+margin, including attempted render failures; canonical sorted list",
+  "loaded_skills": "Map name to actual skill body; empty for none. Never remove loaded knowledge from projection.",
+  "loaded_references": "Map name to actual reference text; empty when no reference was loaded",
+  "resources": [
+    "remaining_controller_requests",
+    "remaining_domain_calls",
+    "remaining_modifications",
+    "remaining_tokens",
+    "cost_budget"
+  ],
+  "guards": [
+    "no_progress",
+    "load_policy",
+    "load_acknowledgments"
+  ],
+  "action_memory": "Executed decision signatures and guard state digests, loaded skill/reference sets, sufficient to recognize state-dependent repeated actions",
+  "shared_information": "Both modes receive same current state card, resource visibility and original system/task/tools; only history retention differs",
+  "history_state": "Original append-only history plus current state card",
+  "projection_state": "Original system and task plus current state card and latest action/observation (if any)",
+  "invariants": "Keys always present; empty collections valid. Deep comparison with authoritative state before every request; persist exact model input+hash.",
+  "estimator": "observed-usage-current-utf8-upper-v2: first bytes+512; subsequently min(current_bytes+512, previous_input+max(0,current_bytes-previous_bytes)+512). Same in both modes; actual overrun stops before tool execution.",
+  "unchanged": [
+    "skill bodies and descriptions",
+    "tools",
+    "candidate ordering",
+    "strict load policy",
+    "no_progress guard",
+    "finish semantics",
+    "12 domain calls",
+    "3 modifications",
+    "21 controller requests",
+    "16000 cumulative measured tokens"
+  ],
+  "cost_budget": {
+    "fields": [
+      "policy",
+      "remaining_usd",
+      "limit_usd",
+      "currency",
+      "cache_reserve"
+    ],
+    "rule": "Same fields in all4 cells. Policies visible; inactive USD remaining in token arm clamps at0 and does not constrain."
+  }
+}

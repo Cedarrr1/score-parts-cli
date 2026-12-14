@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "execute": {
+    "tasks": 40,
+    "repeats": 3,
+    "arms": [
+      "workflow",
+      "rules",
+      "agent-none",
+      "agent-progressive"
+    ],
+    "runs": 480
+  },
+  "routing": {
+    "tasks": 80,
+    "repeats": 3,
+    "descriptions": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "library": [
+      "single",
+      "three"
+    ],
+    "runs": 1440
+  },
+  "source": "synthetic",
+  "claims": "pilot only; geometry is not musical page-turn safety",
+  "dataset_sha256": "df1644367c4af19781cb2689287df5ba874270b17c8a7e16c735fd3c52dc22c8"
+}

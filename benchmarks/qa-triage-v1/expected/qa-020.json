@@ -1,0 +1,14 @@
+{
+  "first": "escalate",
+  "outcome": "escalate",
+  "fault": "content",
+  "required_capability": null,
+  "codes": [
+    "E_MEASURE_CONTENT",
+    "sparse_last_page"
+  ],
+  "reference_layout": {
+    "scale": 60,
+    "margin_mm": 12
+  }
+}

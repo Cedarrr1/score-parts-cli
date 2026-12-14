@@ -9,3 +9,6 @@ build/
 *.spec
 output/
 tmp/
+.env
+.env.*
+!.env.example

@@ -105,13 +105,127 @@ class AgentRunDialogSmokeTest(TempFixture):
         bridge = AgentdBridge.for_batch(work)
         dialog = AgentRunDialog(bridge, self.part_ref())
         try:
-            self.assertEqual(dialog.policy.count(), 3)
-            self.assertIn("OpenAI", dialog.policy.itemText(0))
-            self.assertTrue(dialog.goal.text().strip())
+            self.assertEqual(dialog.policy.currentData(), "openai")
+            self.assertFalse(dialog.preview.pixmap().isNull())
+            self.assertTrue(dialog.goal.placeholderText())
             self.assertFalse(dialog.changed)
         finally:
             dialog.close()
             application.processEvents()
+
+    def test_focused_turn_compare_keep_adopt_and_revert(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from PySide6.QtCore import QEventLoop, QTimer, QUrl
+        from PySide6.QtWidgets import QApplication, QDialogButtonBox
+        from score_parts.agent_run_ui import AgentRunDialog
+        from score_parts.agentd.adapters.openai_policy import OpenAIPolicy
+        from score_parts.agentd.bridge import AgentdBridge
+
+        app = QApplication.instance() or QApplication([])
+        directory = self.root / "focused-turn"
+        shutil.copytree(self.batch_dir, directory)
+        bridge = AgentdBridge.for_batch(directory)
+        bridge.attach(directory, source=self.source)
+        output = batch_module.read_manifest(directory)["scores"][0]["outputs"][0]
+        original = (directory / output["file"]).read_bytes()
+        manifest_bytes = (directory / "manifest.json").read_bytes()
+        index = next(i for i, item in enumerate(output["findings"]) if item["code"] == "page_turn_review")
+        dialog = AgentRunDialog(bridge, output["file"], finding_index=index)
+        goal = dialog.goal.toPlainText()
+        self.assertEqual(goal, "这里值得改吗？")
+        params = {"batch_id": bridge._batch_id(), "part": output["file"], "page": 1, "break_before": 69}
+        def run(reply):
+            responses = SimpleNamespace(create=lambda **_: SimpleNamespace(output_text=json.dumps(reply)))
+            policy = OpenAIPolicy(client=SimpleNamespace(responses=responses))
+            with patch.object(OpenAIPolicy, "from_env", return_value=policy):
+                loop = QEventLoop()
+                dialog.start()
+                dialog.worker.finished.connect(loop.quit)
+                QTimer.singleShot(90000, loop, loop.quit)
+                loop.exec()
+                self.assertFalse(dialog.worker.isRunning())
+                self.assertIn("finished", dialog.worker_result)
+                self.assertEqual(policy.review_context["selected_turn"]["finding_index"], index)
+
+        run({"action": "finish", "summary": "速度待确认"})
+        self.assertFalse(bridge.find_candidate(output["file"]))
+        dialog.review_link(QUrl("pending:1"))
+        dialog.review_link(QUrl("keep:1"))
+        reopened = AgentRunDialog(bridge, output["file"], finding_index=index)
+        self.assertIn("保留原版", reopened.trace.toPlainText())
+        reopened.close()
+
+        dialog.goal.setPlainText("指定从源小节 69 开始新页")
+        run({"action": "tool", "tool": "render_candidate", "params": params})
+        self.assertEqual(dialog.comparisons[2]["impact"]["measure"], 69)
+        self.assertIn("compare:2", dialog.trace.toHtml())
+        def compare(button):
+            def click():
+                box = app.activeModalWidget().findChild(QDialogButtonBox)
+                box.button(button).click()
+            QTimer.singleShot(0, click)
+            dialog.trace.anchorClicked.emit(QUrl("compare:2"))
+        compare(QDialogButtonBox.Cancel)
+        self.assertEqual((directory / output["file"]).read_bytes(), original)
+        compare(QDialogButtonBox.Ok)
+        self.assertTrue(dialog.changed)
+        self.assertEqual(json.loads(dialog.decision_file.read_text(encoding="utf-8"))["decision"], "采用候选")
+        self.assertTrue(bridge.revert(output["id"])["restored_to_original"])
+        self.assertEqual((directory / "manifest.json").read_bytes(), manifest_bytes)
+        self.assertEqual((directory / output["file"]).read_bytes(), original)
+
+    def test_review_candidate_adoption_and_delivery(self):
+        from PySide6.QtCore import QEventLoop, QTimer
+        from PySide6.QtWidgets import QApplication, QMessageBox
+        from score_parts.agent_run_ui import AgentRunDialog
+        from score_parts.agentd.bridge import AgentdBridge
+
+        app = QApplication.instance() or QApplication([])
+        directory = self.root / "review-delivery"
+        shutil.copytree(self.batch_dir, directory)
+        bridge = AgentdBridge(directory, batch_dir=directory)
+        bridge.attach(directory, source=self.source)
+        dialog = AgentRunDialog(bridge, self.part_ref())
+        dialog.show()
+
+        def run_task(task, expected, approve=True):
+            dialog.policy.setCurrentIndex(dialog.policy.findData(task))
+            loop = QEventLoop()
+            timer = QTimer()
+            def confirm():
+                modal = app.activeModalWidget()
+                if isinstance(modal, QMessageBox):
+                    modal.button(QMessageBox.Yes if approve else QMessageBox.No).click()
+            timer.timeout.connect(confirm)
+            timer.start(20)
+            dialog.start_button.click()
+            dialog.worker.finished.connect(loop.quit)
+            QTimer.singleShot(120000, loop, loop.quit)
+            loop.exec()
+            timer.stop()
+            self.assertFalse(dialog.worker.isRunning())
+            self.assertIn(expected, dialog.worker_result)
+
+        try:
+            run_task("review", "finished")
+            self.assertFalse(dialog.changed)
+            run_task("candidate", "finished")
+            dialog.version.setCurrentIndex(1)
+            self.assertFalse(dialog.preview.pixmap().isNull())
+            dialog.version.setCurrentIndex(0)
+            run_task("demo-adopt", "approval_required", approve=False)
+            run_task("demo-adopt", "finished")
+            self.assertTrue(dialog.pdf.is_file())
+            self.assertEqual(dialog.version.count(), 1)
+            run_task("demo-bundle", "execution_error")
+            bridge.record_signoff("test reviewer", "fixture")
+            run_task("demo-bundle", "finished")
+            self.assertTrue(dialog.archive.is_file())
+            self.assertTrue(dialog.open_archive.isVisible())
+        finally:
+            dialog.close()
+            app.processEvents()
 
 
 if __name__ == "__main__":

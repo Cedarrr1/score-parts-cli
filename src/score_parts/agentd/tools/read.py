@@ -160,13 +160,21 @@ def _boundaries(ctx: ToolContext, params: dict) -> ToolResult:
     if not measures:
         raise ValueError(f"源谱中找不到声部 {part['id']} 的小节")
     root = engine._read_musicxml(source)  # noqa: SLF001 - same package domain helper
-    tempo = layout_agent._score_tempo(root, part["id"], len(measures))
+    # Use a shared tempo only when it is stable across both boundary measures.
+    def tempo(left):
+        before = layout_agent._score_tempo(root, part["id"], left - 1)
+        after = layout_agent._score_tempo(root, part["id"], left + 1)
+        return before if before == after else None
     metrics, metrics_source = _read_metrics(ctx, batch_dir, source, score, part)
     pages = len(metrics["pages"])
     page = params.get("page")
     if page is not None and not (1 <= page < pages):
         raise ValueError(f"page 必须是整数 1–{pages - 1}（page=1 表示第 1 页与第 2 页之间的页界）")
     selected = [page] if page is not None else list(range(1, pages))
+    if "pages" in params:
+        selected = list(dict.fromkeys(params["pages"]))
+        if not selected or any(not 1 <= n < pages for n in selected):
+            raise ValueError(f"请选择 1 至 {pages - 1} 页的翻页位置")
     boundaries = [_boundary_entry(metrics, measures, item, tempo) for item in selected]
 
     evidence: list[Evidence] = [
@@ -213,6 +221,27 @@ def _boundaries(ctx: ToolContext, params: dict) -> ToolResult:
         f"第 {item['page']} 页界没有已核实的共同休止" for item in boundaries
         if item["confidence"] != "verified"
     ]
+    if "pages" in params:
+        # Keep each requested boundary visible within the conductor observation budget.
+        rows = []
+        for boundary in boundaries:
+            page = boundary["page"]
+            start = boundary["page_start"]
+            limit = metrics["pages"][page + 1][0][0] if page + 1 < pages else len(measures) + 1
+            options = sorted(boundary["candidates"], key=lambda c: -c["rest_seconds"])
+            best = {}
+            for option in options:
+                before = option["before"]
+                if before == start:
+                    continue
+                kind = "renderable" if metrics["pages"][page - 1][0][0] < before < limit else "manual"
+                if kind not in best:
+                    best[kind] = {"before": before, "rest_seconds": option["rest_seconds"],
+                                  "direction": "earlier" if before < start else "later"}
+            rows.append({"page": page, "page_start": start, "current_rest_seconds": boundary["current_rest_seconds"],
+                         **({"current_rest_reason": boundary["current_rest_reason"]} if len(boundaries) == 1 else {}),
+                         "confidence": boundary["confidence"], **best})
+        result = {"boundaries": rows}
     return ToolResult(
         result=result,
         artifacts=(Artifact.from_path(pdf, role="subject"),),
@@ -275,7 +304,7 @@ def _check(ctx: ToolContext, params: dict) -> ToolResult:
     if counts.get("error"):
         warnings.append(f"存在 {counts['error']} 条 error 级问题")
     if staff_mm is None:
-        warnings.append("staff_mm 未固化；如需谱表高度，请运行 analyze_boundaries")
+        warnings.append("当前 PDF 缺少可核验的谱表高度测量值，本次未评价谱表大小")
     return ToolResult(
         result=result,
         artifacts=(Artifact.from_path(pdf, role="subject"),),
@@ -284,7 +313,69 @@ def _check(ctx: ToolContext, params: dict) -> ToolResult:
     )
 
 
+def _review_part(ctx: ToolContext, params: dict) -> ToolResult:
+    from ..runtime.workspace import CaseStore
+
+    if ctx.session is None:
+        raise ValueError("请先打开批次")
+    _, directory, _ = CaseStore(ctx.session).get_batch(params["batch_id"])
+    checked = _check(ctx, {"batch": str(directory), "part": params["part"]})
+    data = checked.result
+    if "page" not in params:
+        grouped = {}
+        for finding in data["findings"]:
+            group = grouped.setdefault(finding["code"], {"message": finding["message"], "pages": []})
+            if finding.get("page") is not None:
+                group["pages"].append(finding["page"])
+        return ToolResult(result={"scope": "whole_part", "staff_mm": data["staff_mm"], "pages_checked": data["pages"],
+                                  "findings": grouped, "counts": data["finding_counts"],
+                                  "last_page_fill": data["last_page_fill"], "paper": data["paper"],
+                                  "pdf_sha256": data["pdf_sha256"]}, artifacts=checked.artifacts,
+                          evidence=checked.evidence, warnings=checked.warnings)
+    page = params["page"]
+    if not 1 <= page <= data["pages"]:
+        raise ValueError("页码超出当前分谱范围")
+    findings = [f for f in data["findings"] if f.get("page") == page]
+    return ToolResult(result={"staff_mm": data["staff_mm"], "page": page, "pages": data["pages"], "part": data["part"]["name"],
+                              "findings": findings, "pdf_sha256": data["pdf_sha256"]},
+                      artifacts=checked.artifacts, evidence=checked.evidence, warnings=checked.warnings)
+
+
+def _review_boundary(ctx, params):
+    from ..runtime.workspace import CaseStore
+    from .write import _source_for
+
+    if ctx.session is None:
+        raise ValueError("请先打开批次")
+    entry, directory, _ = CaseStore(ctx.session).get_batch(params["batch_id"])
+    if ("page" in params) == ("pages" in params):
+        raise ValueError("请指定单页 page 或多页 pages")
+    selected = params.get("pages", [params.get("page")])
+    return _boundaries(ctx, {"batch": str(directory), "source": str(_source_for(ctx, entry)),
+                             "part": params["part"], "pages": selected})
+
+
+
 SPECS = [
+    ToolSpec(name="review_part_layout", version="1.0", kind="read",
+             description="检查当前声部全部谱页。返回总页数、按问题分组的页码、末页填充率。",
+             input_schema={"type": "object", "properties": {"batch_id": {"type": "string"},
+                 "part": {"type": "string"}}, "required": ["batch_id", "part"], "additionalProperties": False},
+             handler=_review_part),
+    ToolSpec(name="review_turn", version="1.0", kind="read",
+             description="从源谱分析指定页末的翻页、小节和候选休止位置，为调整分页提供依据。",
+             input_schema={"type": "object", "properties": {"batch_id": {"type": "string"},
+                 "part": {"type": "string"}, "page": {"type": "integer", "minimum": 1},
+                 "pages": {"type": "array", "items": {"type": "integer", "minimum": 1}}},
+                 "required": ["batch_id", "part"], "additionalProperties": False},
+             handler=_review_boundary),
+    ToolSpec(name="review_part_page", version="1.0", kind="read",
+             description="检查已挂载批次分谱的指定页，返回自动检查发现及 PDF 摘要。",
+             input_schema={"type": "object", "properties": {
+                 "batch_id": {"type": "string"}, "part": {"type": "string"},
+                 "page": {"type": "integer", "minimum": 1}},
+                 "required": ["batch_id", "part", "page"], "additionalProperties": False},
+             handler=_review_part),
     ToolSpec(
         name="inspect_score",
         version="1.0",

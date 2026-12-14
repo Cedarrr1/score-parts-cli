@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-25",
+  "files": {
+    "experiment.json": "38765e6a44565b95f73eeb96069758488f8fa1d587bce673553be1c3d541b500",
+    "knowledge.json": "eba6895f330a89efa6a5b43b28880507fdf33f2699a61a7a0134c53367089c1b"
+  },
+  "note": "Frozen before onlinecalls; offline diagnostics viewed, runtime/scripts freeze atregistration"
+}

@@ -1,0 +1,91 @@
+{
+  "objective": "按照推进顺序进行改进",
+  "date": "2026-11-25",
+  "complete": true,
+  "requirements": [
+    {
+      "stage": 1,
+      "requirement": "Correct progress claims and classify historical stop causes without invented causal labels or unseen continuations",
+      "evidence": [
+        "docs/P2E_PROGRESS_JUDGMENT.md",
+        "docs/p2e-evidence/retrospective-diagnostics.json"
+      ],
+      "achieved": true
+    },
+    {
+      "stage": 2,
+      "requirement": "Fix preloaded tool availability, preserve knowledge and repeat-modification safety, retain historical runtime",
+      "evidence": [
+        "docs/p2e-evidence/interface-replay.json",
+        "docs/p2e-evidence/tests.json",
+        "docs/baselines/p2d-runtime.json"
+      ],
+      "achieved": true
+    },
+    {
+      "stage": 3,
+      "requirement": "Run new concurrent 144-cell none/full x tokens/economic factorial with frozen model/fees/runtime and independent input/artifact/monetary audits",
+      "evidence": [
+        "docs/p2e-evidence/registration-copy.json",
+        "docs/p2e-evidence/mechanism-analysis.json",
+        "docs/p2e-evidence/completion-audit.json"
+      ],
+      "achieved": true
+    },
+    {
+      "stage": 4,
+      "requirement": "Make architecture decision using repair/stability, controls, upgrade, cost and latency; document next isolated question without adopting unvalidated defaults",
+      "evidence": [
+        "docs/P2E_ARCHITECTURE_DECISION.md",
+        "docs/p2e-evidence/decision-support.json",
+        "docs/P2E_ACCEPTANCE.md"
+      ],
+      "achieved": true
+    }
+  ],
+  "registration_sha256": "09cac54962777387afbe63af35a38ff331d5672afff1fa1a8967e63f9c90e277",
+  "runtime_frozen_and_current": true,
+  "all_engineering_checks_pass": true,
+  "credential_scan_clean": true,
+  "production_economic_or_full_default_adopted": false,
+  "tests": "Original complete 90-test suite plus 3 supplementary audit mutation tests; no model reruns",
+  "future_outside_this_iteration": [
+    "Fresh part-balanced work-family holdout before deployment",
+    "Separate finish/escalation opportunity experiment",
+    "New musical-domain modules and automatic skill mining"
+  ],
+  "artifact_hashes": {
+    "docs\\AGENTIC.md": "3b4bc35cd8a896141d9d9f91582c61018be60867f04bf003b0add4a812839392",
+    "docs\\baselines\\p2d-runtime.json": "118d5363c182eec42e0311cccbed6dbe61073d5e1371d292728fb1887180a75e",
+    "docs\\baselines\\p2d-runtime.zip": "930cfc8d8e0a0eeaaffc9bb7ad9cd029cd6a8c656047a871ea1eaa88c2f43b87",
+    "docs\\HANDOFF_NEXT_STEPS.md": "6f18ba25d164940f35ca33c0b353c119151c7276d429f4635f94dd42254a58d9",
+    "docs\\p2e-evidence\\completion-audit.json": "34e89e370ceab804821aa01eaec83207be9c9a0affb61ef7c85c7e601be17cc9",
+    "docs\\p2e-evidence\\completion-tests.json": "d3d5b127d9d2da96ea7e9bde227f86eb551be7f830657fd6eea85ac7d88e4284",
+    "docs\\p2e-evidence\\credential-scan.json": "73230ffcae3b9c27f522f378e0fb8cdb747106ed312f66e6addc3e4226f183bd",
+    "docs\\p2e-evidence\\decision-support.json": "a93f77fd2f1323c1538c2714809a0f5bbbc152ba2a9364b3964b942500707bac",
+    "docs\\p2e-evidence\\interface-replay.json": "c539c8482d039c9052de93654227e13d8be5392fb363e5763479527777046bae",
+    "docs\\p2e-evidence\\mechanism-analysis.json": "1b74ba677a80550d3fa7faa951d8f350229ffaa54b265fb66ae8d563d0f601ed",
+    "docs\\p2e-evidence\\registration-copy.json": "09cac54962777387afbe63af35a38ff331d5672afff1fa1a8967e63f9c90e277",
+    "docs\\p2e-evidence\\retrospective-diagnostics.json": "6705a1d47e6b2085619d07561e7e28a6038369383cc0d8672f79e9452d4153aa",
+    "docs\\p2e-evidence\\tests.json": "5099de862fe225870e9c1191e276803f252abfee4710ebfb74cb716189dafaea",
+    "docs\\p2e-specs\\experiment.json": "daab414f42d016ad5893f5cf97627bd9e6ea771833e616c92af419ceb97be532",
+    "docs\\p2e-specs\\freeze.json": "67e928ec892d2140adf90da1ca91c725e56a03194168165fb2b9fbbcf8e9f06c",
+    "docs\\p2e-specs\\knowledge.json": "af776a42145b1b04ec7fa18364a2ce1c8925f972864f6bef17d0e1c209aac114",
+    "docs\\p2e-specs\\pricing-source.html": "7071504b4645de71022ea8130d4d2edf910b7ea9226c0c9aeca2680e935fc5d8",
+    "docs\\p2e-specs\\pricing.json": "85ef3970dfcf468cfb4e45ef6d3dd5cf2b911d53261cd0ec95396a56b7cfab8b",
+    "docs\\p2e-specs\\projection.json": "46640a0247f5519e67edc2c371c0cbb84d837cde026a0b732139444edf892b8a",
+    "docs\\P2E_ACCEPTANCE.md": "b91e1896f1031150b084b650b1db402d94ccc81067ed7b595a8397cf17c7fbcf",
+    "docs\\P2E_ARCHITECTURE_DECISION.md": "7c39daa48819dd00bcc0cb349828432e6bf4b84b8402fdd42ce536f9d21368ee",
+    "docs\\P2E_PROGRESS_JUDGMENT.md": "6ae3550314133c81ddfada40bdcb2697a6dbe70eb96714fad905401f7cf097b7",
+    "docs\\P2E_PROTOCOL.md": "2154ee9ab86ebf5148320e7d9a537fa2ad48f9069b28fd5bf264214d3e4488ca",
+    "output\\p2e\\budget-development\\registration.json": "09cac54962777387afbe63af35a38ff331d5672afff1fa1a8967e63f9c90e277",
+    "output\\p2e\\budget-development\\terminal.json": "24dc6a89e4d791e6367cc5b66f7a09258964fc1bdf001f909cd23845d76a1c61",
+    "output\\p2e\\experiment-exit.json": "ab86a071de5f519ee42e998defc2e711ab34c807bf925013bda9fac773b06b7f",
+    "tests\\test_p2d.py": "f10ee420ee5d79cd7f10e48baebc1cfc7ab6a18214d0f347e5845da7a4ca5ed7",
+    "tests\\test_p2e.py": "b044b182e2d73b908f99599a2f9e106c113067e728f9d1972e2ea7043b1dfd6e",
+    "tests\\test_p2e_completion.py": "4bdbc0f181e33a6081d7c4e4bf27a9e6e8d40760edf4311ac17aba3e5118c76c",
+    "tools\\audit_p2e_completion.py": "a083c5504b88c354d7f2a2c4f720ce85f5758e16476b14f6f74f8e19a21c8a27",
+    "tools\\finalize_p2e.py": "6fc022665bfdb6ad4e8f1b8953c2071f93b7a48dd8595354d13ed95483a8062d"
+  },
+  "finalizer_sha256": "6fc022665bfdb6ad4e8f1b8953c2071f93b7a48dd8595354d13ed95483a8062d"
+}

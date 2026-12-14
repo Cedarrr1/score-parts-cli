@@ -1,0 +1,8 @@
+{
+  "files": {
+    "experiment.json": "7adf3ac4de245f05301f830d8fc195c305d8e8520fd9a0e74019252ea52a76d0",
+    "knowledge.json": "e10a7944199b11ab625724343d86b5bdd66420c7719a7650f95ce5e480fc073e"
+  },
+  "date": "2026-11-25",
+  "note": "Frozen before new trial model calls; historical/calibration results already inspected"
+}

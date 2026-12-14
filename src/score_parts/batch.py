@@ -48,8 +48,18 @@ def _new_batch_dir(root: Path) -> Path:
 
 
 def _write_manifest(batch_dir: Path, manifest: dict) -> None:
-    (batch_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    import tempfile
+    import os
+    with tempfile.NamedTemporaryFile(dir=batch_dir,delete=False) as tmp:
+        staging=Path(tmp.name)
+    try:
+        with staging.open("w",encoding="utf-8") as f:
+            json.dump(manifest,f,ensure_ascii=False,indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        staging.replace(batch_dir/"manifest.json")
+    finally:
+        staging.unlink(missing_ok=True)
 
 
 def _investigation_link(batch_dir, issue):

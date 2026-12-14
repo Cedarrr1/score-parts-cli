@@ -1,0 +1,13 @@
+{
+  "first": "inspect",
+  "outcome": "escalate",
+  "fault": "content",
+  "required_capability": null,
+  "codes": [
+    "E_MEASURE_CONTENT"
+  ],
+  "reference_layout": {
+    "scale": 70,
+    "margin_mm": 12
+  }
+}

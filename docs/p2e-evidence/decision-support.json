@@ -1,0 +1,93 @@
+{
+  "classification": "Post-execution decision support; no new model calls, no changes to preregistered estimands",
+  "analysis_sha256": "1b74ba677a80550d3fa7faa951d8f350229ffaa54b265fb66ae8d563d0f601ed",
+  "metrics": {
+    "full-economic": {
+      "repair_successes": 5,
+      "repair_runs": 18,
+      "repair_policy_usd": 0.049782096000000005,
+      "repair_policy_usd_per_success": 0.0099564192,
+      "repair_mean_wall_seconds": 20.88866666666667,
+      "all_requests": 181,
+      "min_requests": 4,
+      "max_requests": 6,
+      "cost_estimate_stop_remaining_usd_median": 0.0020838539999999996,
+      "repeat_tools": {},
+      "unsatisfied_model_finishes": [
+        {
+          "task_id": "p2b-w07-overcompression",
+          "repeat": 1,
+          "difficulty": "geometric_recovery"
+        }
+      ]
+    },
+    "full-tokens": {
+      "repair_successes": 2,
+      "repair_runs": 18,
+      "repair_policy_usd": 0.033572508,
+      "repair_policy_usd_per_success": 0.016786254,
+      "repair_mean_wall_seconds": 17.038222222222224,
+      "all_requests": 144,
+      "min_requests": 4,
+      "max_requests": 4,
+      "cost_estimate_stop_remaining_usd_median": null,
+      "repeat_tools": {},
+      "unsatisfied_model_finishes": []
+    },
+    "none-economic": {
+      "repair_successes": 11,
+      "repair_runs": 18,
+      "repair_policy_usd": 0.052684188,
+      "repair_policy_usd_per_success": 0.004789471636363636,
+      "repair_mean_wall_seconds": 26.62888888888889,
+      "all_requests": 218,
+      "min_requests": 5,
+      "max_requests": 7,
+      "cost_estimate_stop_remaining_usd_median": 0.0019067039999999995,
+      "repeat_tools": {
+        "apply_layout_patch": 3,
+        "verify_part": 1
+      },
+      "unsatisfied_model_finishes": [
+        {
+          "task_id": "p2b-w03-page-target",
+          "repeat": 0,
+          "difficulty": "page_reduction"
+        },
+        {
+          "task_id": "p2b-w07-page-target",
+          "repeat": 2,
+          "difficulty": "page_reduction"
+        }
+      ]
+    },
+    "none-tokens": {
+      "repair_successes": 5,
+      "repair_runs": 18,
+      "repair_policy_usd": 0.036631812,
+      "repair_policy_usd_per_success": 0.0073263624,
+      "repair_mean_wall_seconds": 22.7365,
+      "all_requests": 182,
+      "min_requests": 4,
+      "max_requests": 6,
+      "cost_estimate_stop_remaining_usd_median": null,
+      "repeat_tools": {},
+      "unsatisfied_model_finishes": [
+        {
+          "task_id": "p2b-w03-page-target",
+          "repeat": 1,
+          "difficulty": "page_reduction"
+        }
+      ]
+    }
+  },
+  "all_condition_policy_usd": 0.337099836,
+  "usage_totals": {
+    "tokens_in": 2032081,
+    "tokens_out": 34031,
+    "cache_read": 1065856
+  },
+  "decision": "Keep deterministic tool/verifier core and original token policy default. Retain none-economic for future balanced holdout as exploratory candidate; do not enable full or economic budgets by default.",
+  "next_isolated_question": "Premature finish versus complete geometric goal evidence, under unchanged delivery and a chosen explicit budget policy. No new trial dispatched in this completion.",
+  "scope": "No new domain modules, automatic skill mining, fresh holdout creation, or provider/model changes in this iteration."
+}

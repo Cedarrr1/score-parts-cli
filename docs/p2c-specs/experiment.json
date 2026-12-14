@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "classification": "Exploratory mechanism development; not fresh held-out evaluation",
+  "base_dataset": "benchmarks/p2-hard-v2",
+  "base_freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+  "split": "development",
+  "task_selection": "All 12 development tasks; 4 work families; 2 initial controls,6 feasible repairs,4 bounded infeasible",
+  "conditions": [
+    {
+      "id": "history_state-none",
+      "context_mode": "history_state",
+      "skill_mode": "none"
+    },
+    {
+      "id": "history_state-progressive",
+      "context_mode": "history_state",
+      "skill_mode": "progressive"
+    },
+    {
+      "id": "projection_state-none",
+      "context_mode": "projection_state",
+      "skill_mode": "none"
+    },
+    {
+      "id": "projection_state-progressive",
+      "context_mode": "projection_state",
+      "skill_mode": "progressive"
+    }
+  ],
+  "repeats": 3,
+  "cells": 144,
+  "description": "D2",
+  "load_policy": "strict",
+  "limits": {
+    "tokens": 16000,
+    "domain_calls": 12,
+    "modifications": 3,
+    "controller_steps": 21
+  },
+  "model_configuration": {
+    "protocol": "responses",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
+    "store": false
+  },
+  "primary": "Effective modification initiation on feasible_repair. All assigned cells included. P2b 0/18 skill-arm baseline is context, not concurrent comparator.",
+  "secondary": [
+    "R_first and T_first jointly with no-modification rate",
+    "artifact-oracle success",
+    "task all-three-success",
+    "load/check/dry-run allocation",
+    "measured tokens/cache reads/wall time",
+    "direct estimate-block classification"
+  ],
+  "contrasts": [
+    "projection minus history within none",
+    "projection minus history within progressive",
+    "difference of paired gains (interaction); source-family cluster bootstrap descriptive only"
+  ],
+  "gates": {
+    "engineering": "State invariants, exact cell coverage, usage accounting, no post-overrun tools, independent artifact oracle, source unchanged, no automatic delivery",
+    "mechanism_signal": "Positive within-progressive modification-initiation difference; report magnitude/uncertainty; no arbitrary significance claim",
+    "product": "Success/pass^3/preservation separate; no statistical noninferiority claim without margin and adequate new families",
+    "next": "Static-injection probe only after analysis; skill rewrite and guards separate; fresh balanced holdout required for confirmation"
+  },
+  "execution": "Freeze runtime/spec/analysis/runner hashes and exact schedule before first model call. Fixed-seed interleave per task+repeat. Errors retained; no automatic reruns/resume of ambiguous in-flight cells. Credentials process environment only.",
+  "budget_visibility": "21 is controller cap, not affordable request count; remaining cumulative tokens separate; no next_priority=mutate instruction",
+  "limitations": [
+    "Previously inspected development works; exploratory",
+    "All development parts P1",
+    "State card and estimator v2 common to both modes; use concurrent controls",
+    "Only four source families; repeats not independent families"
+  ]
+}

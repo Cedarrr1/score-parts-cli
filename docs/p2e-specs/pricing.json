@@ -1,0 +1,22 @@
+{
+  "source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "snapshot_sha256": "7071504b4645de71022ea8130d4d2edf910b7ea9226c0c9aeca2680e935fc5d8",
+  "date": "2026-11-25",
+  "model": "deepseek-flash",
+  "source_version_label": "DeepSeek-V4.1-Flash-1017",
+  "policy_prices_usd_per_million": {
+    "input": 0.3,
+    "cached": 0.006,
+    "output": 1.2
+  },
+  "choice": "Use published peak rates as fixed experimental policy weights throughout. Not actual billing; provider may apply off-peak rates.",
+  "cost_limit_usd": 0.0048,
+  "anchor": "16000 cache-miss input tokens at .30 USD/million. Chosen arithmetically, not selected for model success.",
+  "raw_safety_cap": 64000,
+  "sensitivity_caps_usd": [
+    0.0024,
+    0.0048,
+    0.0096
+  ],
+  "reservation": "All future estimated input reserved as cache miss; actual observed cached input charged afterwards. No assumed future cache rate."
+}

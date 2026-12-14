@@ -1,0 +1,6 @@
+{
+  "authoritative": "p2c-cost-ledger-final.json",
+  "sha256": "ead5642db821b334d7127d1b215f1a2f84bb6990b1b48a948ad602ad55a27cb8",
+  "preliminary": "p2c-cost-ledger.json",
+  "reason": "Final ledger rerun after implementation stabilized; no source experiment rerun"
+}

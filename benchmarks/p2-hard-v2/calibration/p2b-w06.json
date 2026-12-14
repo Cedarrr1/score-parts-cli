@@ -1,0 +1,157 @@
+{
+  "source_sha256": "bc4e90ffed9e5634d22bbe6caaa06a03b7bd995dee967f9a5cad3823025c3993",
+  "part_id": "P4",
+  "method": "Exhaustive nine supported layouts; independent XML/metadata and pypdf page reread against actual artifacts",
+  "layouts": [
+    {
+      "scale": 70,
+      "margin_mm": 12,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [],
+      "actionable_codes": [],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "02195a5b4cc14a4d4734645050e54c4762c2a630c52e24057d70282135d2ef9c",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/70-12"
+    },
+    {
+      "scale": 70,
+      "margin_mm": 15,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [],
+      "actionable_codes": [],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "7ba80cf8e1ed24b8c9db341ccc1f23e5890259111611b6cdd02822ede2df9914",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/70-15"
+    },
+    {
+      "scale": 70,
+      "margin_mm": 18,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [],
+      "actionable_codes": [],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "a75ba347a1faeaa8bc304f168ac1a30bb07017c7b973c84e65b9560a35e3290a",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/70-18"
+    },
+    {
+      "scale": 65,
+      "margin_mm": 12,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "97656a2c5924279b7c6a89e547ce06459adb1783bb17797c4599db08e2ceb077",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/65-12"
+    },
+    {
+      "scale": 65,
+      "margin_mm": 15,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "0cc94a409d5bd93e4af3bdf03a3571a5e1d276d97549b0236033b77febacfa66",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/65-15"
+    },
+    {
+      "scale": 65,
+      "margin_mm": 18,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "b7abf5b475cbf5a0a091dcf79bd9862aa9598f4d76525364360b9d58a9e3bf0e",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/65-18"
+    },
+    {
+      "scale": 60,
+      "margin_mm": 12,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "ecf8461696cf662464306b2d36a4640c0b4dd9a74ad5793d696baaf80566f058",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/60-12"
+    },
+    {
+      "scale": 60,
+      "margin_mm": 15,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "6d26c5c63dec53a42703c7534b30969b012042e9cbe6200561fff447f6763a24",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/60-15"
+    },
+    {
+      "scale": 60,
+      "margin_mm": 18,
+      "pages": 2,
+      "hard_pass": true,
+      "independent_content_pass": true,
+      "findings": [
+        {
+          "code": "sparse_last_page",
+          "severity": "review"
+        }
+      ],
+      "actionable_codes": [
+        "sparse_last_page"
+      ],
+      "xml_sha256": "947f48449aaf03466155cd1c3dac221deb7d1667bd09aa48d54ae670b5a54a84",
+      "pdf_sha256": "f92b1853c0c7d17860909e4308a463e149f8e158f70558063aaba1cd445db14a",
+      "measurement_path": "D:/乐谱/score-parts-cli/output/p2b/calibration/p2b-w06/60-18"
+    }
+  ]
+}

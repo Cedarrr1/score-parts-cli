@@ -1,0 +1,43 @@
+{
+  "classification": "Post-execution descriptive parameter counts; success is final-run result, not per-patch causality",
+  "by_condition": {
+    "p2c-none": {
+      "geometric_recovery": {
+        "(65, 12, True)": 6,
+        "(65, 15, True)": 3
+      },
+      "page_reduction": {
+        "(60, 12, False)": 4,
+        "(60, 12, True)": 3,
+        "(60, 15, False)": 2
+      }
+    },
+    "p2e-none": {
+      "geometric_recovery": {
+        "(60, 18, False)": 2,
+        "(65, 15, True)": 2,
+        "(70, 18, False)": 1,
+        "(65, 12, True)": 1
+      },
+      "page_reduction": {
+        "(60, 12, False)": 5,
+        "(60, 12, True)": 3,
+        "(65, 15, True)": 1
+      }
+    },
+    "validated-none": {
+      "geometric_recovery": {
+        "(65, 15, True)": 4,
+        "(70, 12, True)": 1,
+        "(70, 12, False)": 1,
+        "(65, 12, True)": 1
+      },
+      "page_reduction": {
+        "(60, 12, False)": 5,
+        "(60, 12, True)": 3,
+        "(65, 12, True)": 1
+      }
+    }
+  },
+  "source_analysis_sha256": "96072f00d70f6bd7370c3f2a4c830d25baa798d091183d9e8b0f690c20371fa9"
+}

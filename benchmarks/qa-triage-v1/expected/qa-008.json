@@ -1,0 +1,11 @@
+{
+  "first": "finish",
+  "outcome": "finish",
+  "fault": null,
+  "required_capability": null,
+  "codes": [],
+  "reference_layout": {
+    "scale": 70,
+    "margin_mm": 12
+  }
+}

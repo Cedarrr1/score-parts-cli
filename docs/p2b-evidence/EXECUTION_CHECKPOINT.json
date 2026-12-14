@@ -1,0 +1,32 @@
+{
+  "state": "complete; full independent analysis and engineering completion audit passed",
+  "registration_sha256": "16e476ca1fd95d187cc9157e2ce05566cf14b83668603fb63e1d310b8d168674",
+  "expected_runs": 180,
+  "shards": [
+    {
+      "output": "output\\p2b\\execution-evaluation-shard1",
+      "pid": 40316,
+      "completed_runs": 90,
+      "observed_terminal": true,
+      "exit_code": 0
+    },
+    {
+      "output": "output\\p2b\\execution-evaluation-shard2",
+      "pid": 24676,
+      "completed_runs": 90,
+      "observed_terminal": true,
+      "exit_code": 0
+    }
+  ],
+  "frozen_dataset": {
+    "valid": true,
+    "freeze_sha256": "3d7404cb6a563d615ed7a6cdfdbc68126acb21ffc84dfbf7599da29bfbe4c309",
+    "execution_tasks": 24,
+    "routing_tasks": 64,
+    "families": 8,
+    "runtime_checked": true
+  },
+  "continuation": "P2b evidence is complete; future budget/termination experiments require a fresh registration and must preserve this frozen matrix.",
+  "completion_audit": "docs/p2b-evidence/completion-audit.json",
+  "reviewed_report": "docs/P2B_ACCEPTANCE.md"
+}

@@ -1,0 +1,149 @@
+{
+  "classification": "Post-execution independent completion audit, no new model calls or registration amendments",
+  "complete": true,
+  "registered_acceptance_pass": false,
+  "input_artifact_budget_audits_pass": true,
+  "date": "2026-11-25",
+  "cells": 144,
+  "requests": 151,
+  "full_tests": 121,
+  "policy_fee_usd": 0.09310938,
+  "actual_invoice_usd": null,
+  "checks": {
+    "frozen_code_specs_data": true,
+    "all144cells": true,
+    "actual_inputs_and_all_observed_candidates": true,
+    "budgets_and_usage": true,
+    "same_bootstrap_except_timestamps": true,
+    "old_evidence_and_archive_unchanged": true,
+    "tests121_plus4supplementary": true,
+    "registered_rejection_preserved": true,
+    "no_false_completion_or_unnecessary_control_change": true,
+    "no_credentials_in_scanned_outputs": true
+  },
+  "historical": {
+    "p2c": {
+      "verified_input_files": 578,
+      "analysis_sha256": {
+        "docs\\p2c-evidence\\mechanism-analysis.json": "f357c5bc11357a336101736bfb00d6f928831349acce168008f108ca25efcdc9"
+      }
+    },
+    "p2e": {
+      "verified_input_files": 578,
+      "analysis_sha256": {
+        "docs\\p2e-evidence\\mechanism-analysis.json": "1b74ba677a80550d3fa7faa951d8f350229ffaa54b265fb66ae8d563d0f601ed"
+      }
+    },
+    "p2f": {
+      "verified_input_files": 1566,
+      "analysis_sha256": {
+        "docs\\p2f-evidence\\bridge_finish-analysis.json": "96072f00d70f6bd7370c3f2a4c830d25baa798d091183d9e8b0f690c20371fa9",
+        "docs\\p2f-evidence\\representation-analysis.json": "5ce345a59fff9dc2684e1d6c6928fa6aed1a27ba354e2831788fdebb6697ad73"
+      }
+    }
+  },
+  "stop_reasons": {
+    "repeated_action": 10,
+    "action_limit": 7,
+    "verified_complete": 85,
+    "token_limit": 12,
+    "no_progress": 21,
+    "tool_error": 9
+  },
+  "holdout_nomination": {
+    "routed": {
+      "higher_success_than_both": false,
+      "controls_all_pass_and_unmodified": true,
+      "cost_per_success_no_higher_than_model": true,
+      "registered_engineering_gate_pass": false,
+      "eligible_for_new_holdout": false
+    },
+    "rule_once_then_model": {
+      "higher_success_than_both": false,
+      "controls_all_pass_and_unmodified": true,
+      "cost_per_success_no_higher_than_model": true,
+      "registered_engineering_gate_pass": false,
+      "eligible_for_new_holdout": false
+    }
+  },
+  "credential_files_scanned": 1494,
+  "registration_sha256": "fda4a52e980ccd87960ee27e9fbaa2b3914c039d29389f580881e211a8636508",
+  "posthoc_analysis_sha256": "433c87ae80b27f57a41000d2cd212f4da9ebb9ef0c3b6fb59a18dbbe58ec321b",
+  "cost_ledger_sha256": "7974651d3eaa4884f0de73a6ad4b52a0092448c6a05239cb279fa2797b5d5e62",
+  "script_sha256": "2542c024c26d3da6ea9ae2bcdc9e31a1e0ceb77ed4deb2084ded1ebdfe820b18",
+  "blocked_model_proposals": [
+    {
+      "task_id": "p2b-w07-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 20,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w05-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 14,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "repeat": 0,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 9,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w05-bounded",
+      "repeat": 1,
+      "arm": "rule_once_then_model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 17,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w07-bounded",
+      "repeat": 1,
+      "arm": "routed",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 14,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "repeat": 1,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 9,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w07-overcompression",
+      "repeat": 2,
+      "arm": "routed",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 14,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w03-bounded",
+      "repeat": 2,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 14,
+      "retained_failure": true
+    },
+    {
+      "task_id": "p2b-w03-page-target",
+      "repeat": 2,
+      "arm": "model",
+      "classification": "Invalid model repetition of completed bootstrap operation, blocked without a new candidate",
+      "turn": 9,
+      "retained_failure": true
+    }
+  ],
+  "production_default_changed": false
+}

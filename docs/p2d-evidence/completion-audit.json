@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-25",
+  "complete": true,
+  "checks": {
+    "exact_72_cells": true,
+    "all_293_model_inputs_audited": true,
+    "independent_engineering_audits": true,
+    "new_and_historical_inputs_unchanged": true,
+    "registered_runtime_scripts_unchanged": true,
+    "cost_components_additive_and_usage_reconciled": true,
+    "original_p2c_runtime_archive_verified": true,
+    "all_80_tests_pass": true,
+    "experiment_exit_zero": true,
+    "no_delivery_zip": true,
+    "historical_data_valid": true,
+    "credential_scan_clean": true
+  },
+  "registration_sha256": "78876b1a1e04377c109e3ef7dd4c3806492b83aab9eeaef1d548fd45d8ca6915",
+  "analysis_sha256": "bb150db38ccfbc7a33744e1a2724a5c866ba6be445c91dcfc3764b253319918e",
+  "cost_ledger_sha256": "2f3fee0898a2ca340ffc59a18590ae2f33e7d2424caa0d314edfe32243524199",
+  "candidate_gate": {
+    "initiation_improved": true,
+    "success_improved": true,
+    "control_success_not_lower": false,
+    "control_modification_not_higher": true,
+    "engineering_pass": true
+  },
+  "retain_static_candidate": false,
+  "distinction": "Implementation/experiment completed and engineering-verified; adoption gate failed, default unchanged"
+}

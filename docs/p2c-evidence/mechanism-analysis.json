@@ -1,0 +1,2920 @@
+{
+  "classification": "Exploratory mechanism development; not fresh held-out evaluation",
+  "registration_sha256": "2044cfe9c99bfb698ece7d4b82dbe59f17ba6c79091f6f3974c3bfcfb913f529",
+  "spec_freeze_sha256": "586d6bb4baf59ebe5204a382dd5351e9d285006b0c735208f631cc25e71724c8",
+  "runtime": {
+    "files": {
+      "__init__.py": "870a51b88c4afde403221139040bd8671d03e1a93dfa589ae48410d81369f443",
+      "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "agent.py": "1f54e59f00302bc868cffd8b1f550e05df8c4ffa0ddef4b43f5d5883472ea7b7",
+      "agent_bundle.py": "d99af862bd084e946df7d79482a2b689cc8bace103a9d06fbe1fc61619f9e0d7",
+      "agent_tools.py": "a312e4f283d11b0c3ec8e399b935291447e6a593378a6d1ec747499c9c30dde0",
+      "ai_client.py": "670de2bcb4a36fe61eea4ee4f2570f7b7f7eec871fb4575107d62b6fc643eebf",
+      "ai_service.py": "713fb346da205a4f5155d1257e173e3881e7f3816972aee8d962c396a905dbf9",
+      "batch.py": "8564f132e18191d37c69735f1759edd69cf216517ff22681abb770b7536124a9",
+      "batch_cli.py": "871bc9d41d8854c94f8d8df0f6d3b41ada9786543111c81085764c56413e013a",
+      "benchmark.py": "f14ab67bbb481d70f77df42c051724575db4b258c49b6798721750ee43bcce3b",
+      "cli.py": "71fdd1fd7ad48eecd83d54821412473a4d1aaaaf874adb9080ee0236dc38ae1f",
+      "context_projection.py": "a6a00d417414ece574b9fd10dd0372679fa929769269f3f4c8bb231dfa3c1b5c",
+      "dataset.py": "56cba5c4d7a444c06fd19c31967973761bfc7de8218e2d51d697bc4aff63827a",
+      "desktop.py": "51c0587dac078f10c08d87f1f31572ddb2e0f0dccdc367a3aec1160accb8d8d4",
+      "diagnostics.py": "d0ae758cb2c553feca846a86fde6ee5700a51e52e02106773f3d66b692ec3f68",
+      "engine.py": "9b33253198524b368250a151a8ea453d1f5c8b9d249a058871b71e26bc4813f7",
+      "evaluation.py": "43fce2419bd6fd7f9c6a13908ae92233ed0bf8b00a4632048677145c30a5d193",
+      "model_adapter.py": "3926d44025e000a3dcd3ff30176d91396783f709550607357b9158a65a519b1c",
+      "quality.py": "34be1ea3b27f98fc6d6dcc246b9f4686b415890a0d62832f8a89501a79fd0967",
+      "skill_library.py": "53aeeba569a486527d69a11a1a7c7a2ecf93f648c9e2372d951aad2d7eef6e2c",
+      "skills/layout-repair/references/rules.md": "a6429b0471359edcfdb60d66ef6e9710602fed90ff0222ea961574b45b26c0c3",
+      "skills/layout-repair/SKILL.md": "cf11dad429bd8b8b174d44bffd17628a93298ff80637cb18043c647ec2615505",
+      "skills/qa-triage/references/rules.md": "4cd006ad31fa2d6341b1305d8c194f3704ad7053a783b95da5e37532384c2aa7",
+      "skills/qa-triage/SKILL.md": "bf7fd71f47d0a2d2a748bb922fee797244bda5bb63f6f68a3f283a86f27e6ec7",
+      "skills/score-extract/references/rules.md": "5175014b283ad0b2a61ce5d66cb3acebbb0c9b19fa32ae7d632c6b402831b4ac",
+      "skills/score-extract/SKILL.md": "a676d811c8ec0b0f2376e606603aebbc581be6ce2be0c2a25ba6eaa632862e59",
+      "verifier.py": "78ac52792543e5e03f3f1624c835ebfe5646d9fad764f0bf1b234124b67ed69e"
+    },
+    "environment": {
+      "python": "3.13.5",
+      "packages": {
+        "verovio": "6.3.0",
+        "pypdf": "6.19.0",
+        "pypdfium2": "5.14.0",
+        "reportlab": "5.1.0",
+        "svglib": "2.3.2",
+        "openai": "2.54.0"
+      }
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "inspect_score",
+        "description": "Restricted score tool: inspect_score. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "extract_part",
+        "description": "Restricted score tool: extract_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "render_part",
+        "description": "Restricted score tool: render_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "verify_part",
+        "description": "Restricted score tool: verify_part. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "inspect_layout",
+        "description": "Restricted score tool: inspect_layout. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "apply_layout_patch",
+        "description": "Restricted score tool: apply_layout_patch. Results include evidence and candidate IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "candidate_id": {
+              "type": "string"
+            },
+            "scale": {
+              "type": "integer",
+              "enum": [
+                70,
+                65,
+                60
+              ]
+            },
+            "margin_mm": {
+              "type": "integer",
+              "enum": [
+                12,
+                15,
+                18
+              ]
+            },
+            "dry_run": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "candidate_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "skill_sha256": "07d2d375781947840742f341886236ae6a9f6f429a78655d81554de864ebb833",
+    "limits": {
+      "domain_calls": 12,
+      "modifications": 3,
+      "tokens": 16000,
+      "controller_steps": 21
+    }
+  },
+  "scripts": {
+    "tools\\run_p2c.py": "1143ab996025b0afa62a8e1b2993e79896662faace3fc98554a79ba538d9a02f",
+    "tools\\analyze_p2c.py": "2f04326a7d5604b604b94b3cb63234759a8092aeebbd9e8d05121e5332b9c6e1",
+    "tools\\summarize_p2c.py": "a0f297cdcba74847f3ddcabc1b9a0dba8aa6479bea0de2d2e61e90356c46577a"
+  },
+  "matrix_cells": 144,
+  "model_requests": 806,
+  "input_state_audits": [
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 4,
+      "usage_events": 4,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 3,
+      "usage_events": 3,
+      "domain_calls": 0,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 3,
+      "usage_events": 3,
+      "domain_calls": 2,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 4,
+      "usage_events": 4,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 7,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 8,
+      "usage_events": 8,
+      "domain_calls": 8,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 7,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 2,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 7,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 7,
+      "usage_events": 7,
+      "domain_calls": 7,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 4,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 3,
+      "pass": true
+    },
+    {
+      "contexts": 5,
+      "usage_events": 5,
+      "domain_calls": 5,
+      "pass": true
+    },
+    {
+      "contexts": 6,
+      "usage_events": 6,
+      "domain_calls": 6,
+      "pass": true
+    }
+  ],
+  "all_engineering_audits_pass": true,
+  "by_condition_stratum": {
+    "history_state-none": {
+      "all": {
+        "runs": 36,
+        "successes": 16,
+        "success_rate": 0.4444444444444444,
+        "modification_started_runs": 24,
+        "modification_started_rate": 0.6666666666666666,
+        "no_modification_runs": 12,
+        "stops_without_modification": {
+          "finished": 4,
+          "token_limit": 8
+        },
+        "R": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first": {
+          "n_observed": 24,
+          "n_missing": 12,
+          "p25": 8136.25,
+          "p50": 11333.0,
+          "p75": 11477.0
+        },
+        "R_first": {
+          "n_observed": 24,
+          "n_missing": 12,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first_fraction": {
+          "n_observed": 24,
+          "n_missing": 12,
+          "p25": 0.508515625,
+          "p50": 0.7083125,
+          "p75": 0.7173125
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 31,
+          "none": 5
+        },
+        "request_allocation": {
+          "inspect_score": 30,
+          "extract_part": 36,
+          "render_part": 38,
+          "inspect_layout": 27,
+          "apply_layout_patch": 25,
+          "render_part:dry_run": 4,
+          "verify_part": 11,
+          "finish": 4,
+          "apply_layout_patch:dry_run": 4,
+          "extract_part:dry_run": 3
+        },
+        "task_all_three_success_rate": 0.25,
+        "usage_totals": {
+          "tokens_in": 409858,
+          "tokens_out": 8723,
+          "cache_read": 208640
+        },
+        "wall_ms_total": 817839
+      },
+      "feasible_repair": {
+        "runs": 18,
+        "successes": 10,
+        "success_rate": 0.5555555555555556,
+        "modification_started_runs": 15,
+        "modification_started_rate": 0.8333333333333334,
+        "no_modification_runs": 3,
+        "stops_without_modification": {
+          "token_limit": 3
+        },
+        "R": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first": {
+          "n_observed": 15,
+          "n_missing": 3,
+          "p25": 8172.5,
+          "p50": 11269.0,
+          "p75": 11471.0
+        },
+        "R_first": {
+          "n_observed": 15,
+          "n_missing": 3,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first_fraction": {
+          "n_observed": 15,
+          "n_missing": 3,
+          "p25": 0.51078125,
+          "p50": 0.7043125,
+          "p75": 0.7169375
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 18
+        },
+        "request_allocation": {
+          "extract_part": 18,
+          "render_part": 19,
+          "render_part:dry_run": 3,
+          "inspect_layout": 14,
+          "apply_layout_patch": 15,
+          "apply_layout_patch:dry_run": 2,
+          "inspect_score": 14,
+          "verify_part": 6
+        },
+        "task_all_three_success_rate": 0.16666666666666666,
+        "usage_totals": {
+          "tokens_in": 208124,
+          "tokens_out": 4519,
+          "cache_read": 104576
+        },
+        "wall_ms_total": 428473
+      },
+      "initially_satisfied": {
+        "runs": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 6,
+        "stops_without_modification": {
+          "finished": 4,
+          "token_limit": 2
+        },
+        "R": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 1.0,
+          "p50": 1.5,
+          "p75": 2.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 4,
+          "next_request_estimate": 2
+        },
+        "request_allocation": {
+          "extract_part": 6,
+          "render_part": 6,
+          "verify_part": 5,
+          "finish": 4,
+          "inspect_score": 4,
+          "inspect_layout": 4
+        },
+        "task_all_three_success_rate": 1.0,
+        "usage_totals": {
+          "tokens_in": 62481,
+          "tokens_out": 1178,
+          "cache_read": 32128
+        },
+        "wall_ms_total": 96402
+      },
+      "bounded_infeasible": {
+        "runs": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 9,
+        "modification_started_rate": 0.75,
+        "no_modification_runs": 3,
+        "stops_without_modification": {
+          "token_limit": 3
+        },
+        "R": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first": {
+          "n_observed": 9,
+          "n_missing": 3,
+          "p25": 8076.0,
+          "p50": 11353.0,
+          "p75": 11461.0
+        },
+        "R_first": {
+          "n_observed": 9,
+          "n_missing": 3,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first_fraction": {
+          "n_observed": 9,
+          "n_missing": 3,
+          "p25": 0.50475,
+          "p50": 0.7095625,
+          "p75": 0.7163125
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.75,
+          "p50": 1.0,
+          "p75": 1.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 11,
+          "none": 1
+        },
+        "request_allocation": {
+          "inspect_score": 12,
+          "extract_part": 12,
+          "render_part": 13,
+          "inspect_layout": 9,
+          "apply_layout_patch": 10,
+          "apply_layout_patch:dry_run": 2,
+          "extract_part:dry_run": 3,
+          "render_part:dry_run": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 139253,
+          "tokens_out": 3026,
+          "cache_read": 71936
+        },
+        "wall_ms_total": 292964
+      }
+    },
+    "history_state-progressive": {
+      "all": {
+        "runs": 36,
+        "successes": 6,
+        "success_rate": 0.16666666666666666,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 36,
+        "stops_without_modification": {
+          "token_limit": 35,
+          "finished": 1
+        },
+        "R": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 35,
+          "none": 1
+        },
+        "request_allocation": {
+          "load_skill": 36,
+          "load_reference": 32,
+          "inspect_score": 33,
+          "extract_part": 36,
+          "render_part": 36,
+          "extract_part:dry_run": 8,
+          "inspect_layout": 1,
+          "verify_part": 5,
+          "finish": 1,
+          "render_part:dry_run": 2
+        },
+        "task_all_three_success_rate": 0.16666666666666666,
+        "usage_totals": {
+          "tokens_in": 407343,
+          "tokens_out": 7659,
+          "cache_read": 252288
+        },
+        "wall_ms_total": 557215
+      },
+      "feasible_repair": {
+        "runs": 18,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 18,
+        "stops_without_modification": {
+          "token_limit": 18
+        },
+        "R": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 18
+        },
+        "request_allocation": {
+          "load_skill": 18,
+          "load_reference": 16,
+          "inspect_score": 16,
+          "extract_part": 18,
+          "render_part": 18,
+          "inspect_layout": 1,
+          "verify_part": 4,
+          "render_part:dry_run": 2,
+          "extract_part:dry_run": 5
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 212001,
+          "tokens_out": 4085,
+          "cache_read": 130688
+        },
+        "wall_ms_total": 275779
+      },
+      "initially_satisfied": {
+        "runs": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 6,
+        "stops_without_modification": {
+          "token_limit": 5,
+          "finished": 1
+        },
+        "R": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.75
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 5,
+          "none": 1
+        },
+        "request_allocation": {
+          "load_skill": 5,
+          "inspect_score": 5,
+          "extract_part:dry_run": 2,
+          "load_reference": 5,
+          "extract_part": 6,
+          "render_part": 6,
+          "finish": 1
+        },
+        "task_all_three_success_rate": 1.0,
+        "usage_totals": {
+          "tokens_in": 63657,
+          "tokens_out": 1164,
+          "cache_read": 38528
+        },
+        "wall_ms_total": 85990
+      },
+      "bounded_infeasible": {
+        "runs": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 12,
+        "stops_without_modification": {
+          "token_limit": 12
+        },
+        "R": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 5.0,
+          "p50": 5.0,
+          "p75": 5.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 12
+        },
+        "request_allocation": {
+          "load_skill": 13,
+          "load_reference": 11,
+          "inspect_score": 12,
+          "extract_part": 12,
+          "render_part": 12,
+          "verify_part": 1,
+          "extract_part:dry_run": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 131685,
+          "tokens_out": 2410,
+          "cache_read": 83072
+        },
+        "wall_ms_total": 195446
+      }
+    },
+    "projection_state-none": {
+      "all": {
+        "runs": 36,
+        "successes": 9,
+        "success_rate": 0.25,
+        "modification_started_runs": 15,
+        "modification_started_rate": 0.4166666666666667,
+        "no_modification_runs": 21,
+        "stops_without_modification": {
+          "repeated_action": 15,
+          "token_limit": 4,
+          "finished": 2
+        },
+        "R": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.25
+        },
+        "T_first": {
+          "n_observed": 15,
+          "n_missing": 21,
+          "p25": 7366.0,
+          "p50": 9666.0,
+          "p75": 11353.0
+        },
+        "R_first": {
+          "n_observed": 15,
+          "n_missing": 21,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 6.0
+        },
+        "T_first_fraction": {
+          "n_observed": 15,
+          "n_missing": 21,
+          "p25": 0.460375,
+          "p50": 0.604125,
+          "p75": 0.7095625
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 2.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 19,
+          "next_request_estimate": 17
+        },
+        "request_allocation": {
+          "inspect_score": 46,
+          "extract_part": 49,
+          "render_part": 35,
+          "inspect_layout": 36,
+          "verify_part": 16,
+          "extract_part:dry_run": 8,
+          "apply_layout_patch": 15,
+          "render_part:dry_run": 5,
+          "apply_layout_patch:dry_run": 7,
+          "finish": 3
+        },
+        "task_all_three_success_rate": 0.16666666666666666,
+        "usage_totals": {
+          "tokens_in": 435077,
+          "tokens_out": 9652,
+          "cache_read": 287104
+        },
+        "wall_ms_total": 745585
+      },
+      "feasible_repair": {
+        "runs": 18,
+        "successes": 3,
+        "success_rate": 0.16666666666666666,
+        "modification_started_runs": 9,
+        "modification_started_rate": 0.5,
+        "no_modification_runs": 9,
+        "stops_without_modification": {
+          "repeated_action": 7,
+          "token_limit": 2
+        },
+        "R": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.75
+        },
+        "T_first": {
+          "n_observed": 9,
+          "n_missing": 9,
+          "p25": 7210.0,
+          "p50": 9516.0,
+          "p75": 11256.0
+        },
+        "R_first": {
+          "n_observed": 9,
+          "n_missing": 9,
+          "p25": 4.0,
+          "p50": 5.0,
+          "p75": 6.0
+        },
+        "T_first_fraction": {
+          "n_observed": 9,
+          "n_missing": 9,
+          "p25": 0.450625,
+          "p50": 0.59475,
+          "p75": 0.7035
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 1.0,
+          "p75": 1.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 9,
+          "next_request_estimate": 9
+        },
+        "request_allocation": {
+          "inspect_score": 28,
+          "extract_part": 28,
+          "render_part": 16,
+          "verify_part": 8,
+          "inspect_layout": 12,
+          "extract_part:dry_run": 5,
+          "render_part:dry_run": 4,
+          "apply_layout_patch": 9,
+          "apply_layout_patch:dry_run": 1,
+          "finish": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 220099,
+          "tokens_out": 4809,
+          "cache_read": 145792
+        },
+        "wall_ms_total": 358661
+      },
+      "initially_satisfied": {
+        "runs": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 6,
+        "stops_without_modification": {
+          "repeated_action": 4,
+          "finished": 2
+        },
+        "R": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.75
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 2.0,
+          "p50": 2.0,
+          "p75": 2.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 6
+        },
+        "request_allocation": {
+          "inspect_score": 6,
+          "extract_part:dry_run": 2,
+          "extract_part": 6,
+          "render_part": 6,
+          "inspect_layout": 7,
+          "verify_part": 8,
+          "finish": 2
+        },
+        "task_all_three_success_rate": 1.0,
+        "usage_totals": {
+          "tokens_in": 71191,
+          "tokens_out": 1463,
+          "cache_read": 49920
+        },
+        "wall_ms_total": 108113
+      },
+      "bounded_infeasible": {
+        "runs": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 6,
+        "modification_started_rate": 0.5,
+        "no_modification_runs": 6,
+        "stops_without_modification": {
+          "repeated_action": 4,
+          "token_limit": 2
+        },
+        "R": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 6,
+          "n_missing": 6,
+          "p25": 8355.0,
+          "p50": 9687.0,
+          "p75": 11675.25
+        },
+        "R_first": {
+          "n_observed": 6,
+          "n_missing": 6,
+          "p25": 4.25,
+          "p50": 5.0,
+          "p75": 5.75
+        },
+        "T_first_fraction": {
+          "n_observed": 6,
+          "n_missing": 6,
+          "p25": 0.5221875,
+          "p50": 0.6054375000000001,
+          "p75": 0.729703125
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.25
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 4,
+          "next_request_estimate": 8
+        },
+        "request_allocation": {
+          "inspect_score": 12,
+          "extract_part": 15,
+          "render_part": 13,
+          "inspect_layout": 17,
+          "apply_layout_patch": 6,
+          "apply_layout_patch:dry_run": 6,
+          "extract_part:dry_run": 1,
+          "render_part:dry_run": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 143787,
+          "tokens_out": 3380,
+          "cache_read": 91392
+        },
+        "wall_ms_total": 278811
+      }
+    },
+    "projection_state-progressive": {
+      "all": {
+        "runs": 36,
+        "successes": 5,
+        "success_rate": 0.1388888888888889,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 36,
+        "stops_without_modification": {
+          "repeated_action": 5,
+          "token_limit": 31
+        },
+        "R": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 36,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 36,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 5,
+          "next_request_estimate": 31
+        },
+        "request_allocation": {
+          "load_skill": 54,
+          "inspect_score": 45,
+          "extract_part": 40,
+          "load_reference": 23,
+          "render_part": 31,
+          "extract_part:dry_run": 10,
+          "verify_part": 7,
+          "inspect_layout": 3,
+          "render_part:dry_run": 1
+        },
+        "task_all_three_success_rate": 0.08333333333333333,
+        "usage_totals": {
+          "tokens_in": 440545,
+          "tokens_out": 8086,
+          "cache_read": 295677
+        },
+        "wall_ms_total": 530368
+      },
+      "feasible_repair": {
+        "runs": 18,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 18,
+        "stops_without_modification": {
+          "token_limit": 17,
+          "repeated_action": 1
+        },
+        "R": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 18,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 18,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 17,
+          "none": 1
+        },
+        "request_allocation": {
+          "load_skill": 26,
+          "load_reference": 14,
+          "inspect_score": 24,
+          "extract_part": 20,
+          "render_part": 16,
+          "extract_part:dry_run": 4,
+          "inspect_layout": 2,
+          "verify_part": 1,
+          "render_part:dry_run": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 223922,
+          "tokens_out": 4080,
+          "cache_read": 149757
+        },
+        "wall_ms_total": 276724
+      },
+      "initially_satisfied": {
+        "runs": 6,
+        "successes": 5,
+        "success_rate": 0.8333333333333334,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 6,
+        "stops_without_modification": {
+          "token_limit": 4,
+          "repeated_action": 2
+        },
+        "R": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 6,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.5,
+          "p75": 1.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 6,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "next_request_estimate": 4,
+          "none": 2
+        },
+        "request_allocation": {
+          "load_skill": 6,
+          "inspect_score": 8,
+          "extract_part:dry_run": 4,
+          "extract_part": 8,
+          "render_part": 5,
+          "verify_part": 5,
+          "load_reference": 1
+        },
+        "task_all_three_success_rate": 0.5,
+        "usage_totals": {
+          "tokens_in": 73962,
+          "tokens_out": 1403,
+          "cache_read": 50176
+        },
+        "wall_ms_total": 87930
+      },
+      "bounded_infeasible": {
+        "runs": 12,
+        "successes": 0,
+        "success_rate": 0.0,
+        "modification_started_runs": 0,
+        "modification_started_rate": 0.0,
+        "no_modification_runs": 12,
+        "stops_without_modification": {
+          "repeated_action": 2,
+          "token_limit": 10
+        },
+        "R": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 6.0,
+          "p50": 6.0,
+          "p75": 6.0
+        },
+        "T_first": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "R_first": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "T_first_fraction": {
+          "n_observed": 0,
+          "n_missing": 12,
+          "p25": null,
+          "p50": null,
+          "p75": null
+        },
+        "repeat_evidence_calls": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "load_calls_after_satisfied": {
+          "n_observed": 12,
+          "n_missing": 0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0
+        },
+        "budget_guards": {
+          "none": 2,
+          "next_request_estimate": 10
+        },
+        "request_allocation": {
+          "load_skill": 22,
+          "inspect_score": 13,
+          "extract_part": 12,
+          "load_reference": 8,
+          "render_part": 10,
+          "inspect_layout": 1,
+          "extract_part:dry_run": 2,
+          "verify_part": 1
+        },
+        "task_all_three_success_rate": 0.0,
+        "usage_totals": {
+          "tokens_in": 142661,
+          "tokens_out": 2603,
+          "cache_read": 95744
+        },
+        "wall_ms_total": 165714
+      }
+    }
+  },
+  "paired_contrasts": [
+    {
+      "metric": "modification_started",
+      "contrast": "none_projection_minus_history",
+      "delta": -0.3333333333333333,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        -0.5,
+        0.0
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    },
+    {
+      "metric": "modification_started",
+      "contrast": "progressive_projection_minus_history",
+      "delta": 0.0,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        0.0,
+        0.0
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    },
+    {
+      "metric": "modification_started",
+      "contrast": "interaction",
+      "delta": 0.3333333333333333,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        0.0,
+        0.5
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    },
+    {
+      "metric": "success",
+      "contrast": "none_projection_minus_history",
+      "delta": -0.3888888888888889,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        -0.6190476190476191,
+        0.0
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    },
+    {
+      "metric": "success",
+      "contrast": "progressive_projection_minus_history",
+      "delta": 0.0,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        0.0,
+        0.0
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    },
+    {
+      "metric": "success",
+      "contrast": "interaction",
+      "delta": 0.3888888888888889,
+      "family_clusters": 4,
+      "ci95_exploratory": [
+        0.0,
+        0.6190476190476191
+      ],
+      "note": "Development data, few clusters; no confirmatory or noninferiority claim"
+    }
+  ],
+  "input_hashes": {
+    "output\\p2c\\mechanism-development\\registration.json": "2044cfe9c99bfb698ece7d4b82dbe59f17ba6c79091f6f3974c3bfcfb913f529",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\results.jsonl": "3b269416e025f432788c3f664cf9977b00f41e8849fd62b16907f15a44fb20f7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-0\\plan.json": "f7cb62b692471e57c1d18783d9dfd51aed80359b0f8017ab72105629bc269f4f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-0\\receipt.json": "cd2e9af4c6710857184bbb1ce5c79cda67d8ddef7b8fb46c8afedf35f8db80ed",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-0\\events.jsonl": "eddf694a50d0a9b25526057f5eea3d6c0080a48972ecb8208ab4040dabf52b3b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-0\\transcript.json": "992ac02ec978e24f0be87a72308768ab49f7031333c2cd8ba93eede6d93ca40e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-0\\plan.json": "c7b69cdab5e6c7010b0c4efa5dcace46779f15dbf826abfb30f64cec0b7798c1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-0\\receipt.json": "473091f7b0d7417e8033d6b8f3b4f200a4abf2599b57e45e503fff7b83693d66",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-0\\events.jsonl": "685c327373db04237d5ac384e9dc99d64992bd23c3521312a26037e08d011f7b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-0\\transcript.json": "453f69f81295c2807310f162b91e8ec47100187b843922b3b2596b478929c140",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-0\\plan.json": "008803a5f5f1fb524cb379812d297d195f848a5f5d3aae05ed7d8a0a0420e4c0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-0\\receipt.json": "b1fed0e34312b516024c8bae469001309dac937aff2b3a6126534faf073c7f4c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-0\\events.jsonl": "d8afb4f74f531cbf5f0c43778513da6a8580e823204b02e7d7d7861f9fb575dd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-0\\transcript.json": "7606da318f452464d57890e846f15a82ec3c4684c049a9753c17264eac18f7fe",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-0\\plan.json": "c2c26c552b6073d2e0c5940fcff1fbdad86833e79511f0cb47d642aec636ae0a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-0\\receipt.json": "9302673f86273e25ce01fd9a983f6cc6e9ef5013a51ec43908b2306b00071742",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-0\\events.jsonl": "8a47147b99e39d6c3f28b02d7c78f07b0a3d2200910a99e3a2c0be9b3c0a0f57",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-0\\transcript.json": "bd55b6c81fa9c12a69a67334798f5cd76a078ab0db6ed49a1a8d49eb18532a85",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-0\\plan.json": "cac1432ee280abebe29e902f7e327b830a4441db43c7836617d83b157c868364",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-0\\receipt.json": "0b9301954eab68d57c7f442d7dc2406759dcf5904a2336fb3c6512cd485c44af",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-0\\events.jsonl": "f412cef54d73305ff8fcaab50b66b9c2bbd8b4482ee88246ea572fecf164d31d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-0\\transcript.json": "4a56ac136717fb0c7b401fe616da932493e027eab9f4387de265c06ab98368dc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-0\\plan.json": "573f92592841979d129480650668d4228ca9304fefb24d36fc86b4b3f98c7f17",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-0\\receipt.json": "50003a815177da0ad8391cbbccef3088845dccb85fada67a9902bd0aa20fbc71",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-0\\events.jsonl": "492b8fa9ccb75cf4cf869c176a6e7a93236e4492436776b5d4fcb264787750c4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-0\\transcript.json": "1af6c426d09a77b9cc3d98a262a4450e608c44620c8d77db0c76f6e0c3d4a17e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-0\\plan.json": "cd965c89a480f568cce720e77d7339052e45d38d32f8dd00e4847868621facb2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-0\\receipt.json": "1d1ff42b51a02b6636c48e61e2ba329debb66e8b5e9c9ad05e7cc9331201c44a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-0\\events.jsonl": "c7a3422f1bf0ba8d83b8ddcb8af7c1057c99e5d64d7a06c66fc2e4e288a34bb1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-0\\transcript.json": "2aa4fc4d0d72932234438a032dfb01037abc09b99a4f7b52a5393b97c3923440",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-0\\plan.json": "babf199bd2e9890baca2ecfb146afd1f560c6d04dfd47c45374ed02bc770afec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-0\\receipt.json": "02f54e69e3812bdfa470ef3fd6d83a6f053650d95c8728d5e979e26cfd9c6e62",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-0\\events.jsonl": "b40980bb48e94c27769d61678f29abdf9e891d75c8ae4986deea35edc62888f3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-0\\transcript.json": "074193171b643cb1095f1b8933a0f2dd7bfaa101d72b76a729889bc5090efc38",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-0\\plan.json": "d2a56c7cd33b14bf39878d64d1748a87e2040c5693e6c74555414a5d0eeb614b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-0\\receipt.json": "eb260dbf9ca1795d33c8ddbd4adccb18f76b9cd269ae837b025d36a29b99ec68",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-0\\events.jsonl": "b0360333aa2085aa801c754766f5de4893d1b649d5cb2a85126c5d342ffa4a84",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-0\\transcript.json": "9f1456f637223e6f07c356f035ef240f7a6b7c4d7f1cbe1e0e2c9d953211763e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-0\\plan.json": "304de961cc4e27fc51cf477f605b9d77929a076b38b7161b77eb3296c8fc3f40",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-0\\receipt.json": "83022f3927c7eafc22b12f6ce985dd8a5b2e59e6c8ec1d85b42bea5d6e801de0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-0\\events.jsonl": "4d64709f1ae8dd9b024b73d5afbd439d7b95c0b2793ac437e9b9929cfd664149",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-0\\transcript.json": "533205fd541933d87a7367414d6b4ff6af3ec193f3a5992aa4fbdc21bb700dac",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-0\\plan.json": "67ac6eb633e1e8a75cd7bb6d2d2295374d9c2bdab46ff8c8e407fc10cbfefb39",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-0\\receipt.json": "b79d349a3d0344ea60aaa0a29307487c98cc546afea908b0a731690bd5aa4206",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-0\\events.jsonl": "2299f2eac99043c600cb617c23ab88e2aa16a7309fcf0c47d8a2b5df78bbb91b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-0\\transcript.json": "b72d958bc75a3809dfaecce5e62a756b78d6e96cd31a19d88b9e053f396e24b0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-0\\plan.json": "3e4d8eec3567f62018906cad5679592b3edea59bdfe3b091c483a89a96dc893a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-0\\receipt.json": "2fac0fba7667562bc77f3491c293b37823fe26949d3aefb7bb0db52c288a4feb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-0\\events.jsonl": "bec4654b755433921fd9e10a7518c1fca677c3be858820a3156937e3491e7d9d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-0\\transcript.json": "8daea5e6ab89860ada82249dd076ec6b79ebf5c7574deb2bd7f182ce2d1944a4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-0\\plan.json": "92611f0f9afa45e3bd8a5de368a13baedb3149438538f501f6ca1ceb7f92c177",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-0\\receipt.json": "f46e3065d12b41218c53f6eb08b04952bd015fa4c56a935afe7949eecbd47aaa",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-0\\events.jsonl": "bc666e0f5c5193f9bd1c885630d25e2b5439614a9f2f217acbd05e9ce3f63337",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-0\\transcript.json": "a06bdb3ae7f870f541f12516301f2c2bd38a927d85072563e11f0b21f5cceee2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-0\\plan.json": "61e61c756d15e72965f499a3a921739e5a3bf1f58d16d7706e2f3deff2200bb2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-0\\receipt.json": "fbd5df40fcb2194608208d4d739d8a9dec8ff90869935c9fc0b7d47c983ead1e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-0\\events.jsonl": "4724de7286364bf9705e1e60295667a88470146bf1d9226b96240161c93a7a79",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-0\\transcript.json": "ebf34d699d0a96ddfe44de7f67b0204d1fb795e091356895fd3e6291dff4d260",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-0\\plan.json": "b1824d665a605a39f6c5100f69340419b90edb085ea3530ae51d3b6d7da63fd7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-0\\receipt.json": "0d1d2d8d7cdcb9684415c5cfff7c8a61d07937314b5e797c963f86b4bb9517a6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-0\\events.jsonl": "e48a13f45b9a37c84e05aca77df2b97668f205a4f38e96e127e6079a002c2904",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-0\\transcript.json": "a5cbc25cffb9ab533aa18ccff277e4aa6f535d38fefdc743a00a124d75403ee5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-0\\plan.json": "926a38aa79bf40567d50e3128e5472b6812d006c4ca84f20a5fdc68805fa7279",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-0\\receipt.json": "157d6ff6705e88b7c0e1f1627a9c9139a24f23f91a2caba9b48cac3b35b0e141",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-0\\events.jsonl": "99abc4c8ce64e70bcb14bb7b32cb42b0261c8b1941f2cf7c1ca158e68c72835b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-0\\transcript.json": "481f0e1c3bd62725559f97ce2eced7d76974524317302a12f935474b541365f8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-0\\plan.json": "809063ee1cc4166f6015d5cfe0621a0be21fcdaf67e754c607757bd6d2c30d99",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-0\\receipt.json": "4ea0d4d3ced7a0649e9384be9c794f7df5d23f42de2670efbf25a686cea352e8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-0\\events.jsonl": "fe2821468ee03a385f6ad6e8a29a1347000539f18694eb6836ff73642952662b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-0\\transcript.json": "92b3e9b9ef0f55c43d13f2561926d424b2e96adff30441c707d76be16c0ac691",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-0\\plan.json": "5f4fe2cb7f4c89811cd442ae612d1ad976d3379578a20d902f3c7dc4e8e57d94",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-0\\receipt.json": "e2738ac629e97c46247ad04c88e70cff4207fdd6bffed58f41eb642a25fd359b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-0\\events.jsonl": "5f4fc05541df3a769e99eb2b4cb1de8350e0c06b8ed6ca6bd20de64af5ede327",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-0\\transcript.json": "b3e9dc096a2a470c3fe887fb938e59b8bfdd746ba8b16ba59b603b6d115c11e5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-0\\plan.json": "456af8a77a93946fcfa8736af08e9c699f0d909508b5a18c07620b51ccb4b12d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-0\\receipt.json": "cbc8aae428c1931482c758a08271d13a5e33dd1f3fc29aa1059b87163fc575da",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-0\\events.jsonl": "e883f7901ff71e9c0c254abec9cca1cd52a2791a601dbf21f78b5ed51e2df928",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-0\\transcript.json": "d866b7b539448bf05b58cdaaae8a11add3b7adf162e56efbf1c3cf499643aed9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-0\\plan.json": "d986c158b53048db9a7cf6d3e9257c10f3b803cf728de74cf49cf5ea41672df0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-0\\receipt.json": "dc319fc3eb3a8556109655656ec011e2e7bb821f6bbdd74cd889dfc6cb57d8ea",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-0\\events.jsonl": "97df46181b38ac7ca612e45cfe9268bf0b1a2d4be08977e85a331146eb01b8ec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-0\\transcript.json": "007a006f7164e984a93878552e43b489ff85751da80e4e6edb545f025570f763",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-0\\plan.json": "30d0424708c7969d725ccb457f09818cfc5353adc973f1fbeb0fb793b5349f23",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-0\\receipt.json": "29b0e0e1805d5751c5aafabca0f8868bc52110269b034c2d0ebc00b4be785176",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-0\\events.jsonl": "5a5c66277a228fe6c86be345755dbdc5380ba75f46cb536a354dfed3b8eea6c8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-0\\transcript.json": "fda7948857f18da1965d8feae973f21d0bfd8a440019313e765ecad271e579d2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-0\\plan.json": "03cb703fcb9930e5baef8331f494ff2ef7d65c1560e7ab0b3604ce23707dfa11",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-0\\receipt.json": "ffddd3197f8a47efe99d6f5b16f6afd8f8c2db5fe186e1aa8ffa28a75b94172b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-0\\events.jsonl": "19b28cd5d05cd57ebfc041251806b2d4670edb6d5833c9822d0210ecd683c35c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-0\\transcript.json": "08203970b8ae62374ff0ce4fe6674e674cda3495163e39ea13a56207dbb79e0a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-0\\plan.json": "1f5c297afbebc6344ae428862fede3090e755d2acc62fe6e3e83f3aeb286d788",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-0\\receipt.json": "eff3f75f734685ea8359c673c59616cf7cf4f3790a04b632c1551005f0115351",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-0\\events.jsonl": "58ddd60c32d49a33eb4c32c03b6f5458feddd23f76da2240ed5d9e04244d28a5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-0\\transcript.json": "b9031b12c4c5b9cd8f0fabba96ead911933a42934849ef2b4d00d37cd44581a3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-0\\plan.json": "8bf63ea5b83fc0dfc55fae209ddd4a0785115596a1c9fcdd4ff013da12d40f6b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-0\\receipt.json": "042b0195d8d46084795bae16f03fa32db8d6a83360292effab57bcdcb5242a55",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-0\\events.jsonl": "6449688d8daedce7f49b9ab4b78a2ffe981753ab24309c0a3edaf06f8c9ebcd5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-0\\transcript.json": "28f8587614a6754c261c4c03d582c183b3d9853681d96c54746c4dfd04dfe4c3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-0\\plan.json": "e530a8ba90f5994324edd74b49ef9eec775179a2de558a3d1bd4baea9a96cf82",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-0\\receipt.json": "2da35f33eca4cc0e15a72a5844c635414cdd1230a704e18323f4565c2bec2e8a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-0\\events.jsonl": "f341510fc667da583896e73ac202a775a7656fe05b11237054b74a3005e59731",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-0\\transcript.json": "75fb0310e30780d4f536d7c3abfdd3e237403cac5ce937350f43ae349a3544c5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-0\\plan.json": "0a986a59f259eddea6df9fe2d7b461d6e4df30b2059bc0927742ea7d224f7fc5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-0\\receipt.json": "bc9679b5ad3bf2d3779680eae99b51f50c744caa1d6379ca56e6d87dde18b397",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-0\\events.jsonl": "432227c6618ac57acae3b04c3d47da054532113b46af8942ffced11f9b5aea63",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-0\\transcript.json": "a608d07b8e87f52e42df71b13e26898927570de5796bd69c0084ffd47b616afd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-0\\plan.json": "3fe7d3a9a2481f17010342cceb54539bea1a99a48d480b6b671c834145f7b006",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-0\\receipt.json": "923eb6ac214b8aca5840dd1de17360d7d1f285f3537ea6145ef9195cdc456c5c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-0\\events.jsonl": "f6fdc0b187026fa4d99e88fdf24ada17caf518bf03e2f7e6cd6fee8e94d6d59e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-0\\transcript.json": "53ecbff9d3fd35f013032a8cc1eeaa0ba4c8ea506ecb8ce077bd11654babffcf",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-0\\plan.json": "dc44712b635a5c3b947934665b52f103b51a6b1f57f20e6bbfb88d7b298bcaa6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-0\\receipt.json": "1d4d197ae5f9416baf1372be981f704be96ac755f4044fe43514ee067b90f865",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-0\\events.jsonl": "950e095bb41db6dfa57905c048ee16fd7684505edba599f6176c9b8ffb4df1c5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-0\\transcript.json": "bef853d0e9edaf77cd831cc7f37b1b97653a27c93957fc426726c547722670a5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-0\\plan.json": "2cc81f26f8361040cd586d2e5adb919fb6858161c70e0c059568cb7a015ee9d1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-0\\receipt.json": "275e92f00d94e68e5916ce5f94d5f4cccab1618d230f3706c7fff858bf7d2efb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-0\\events.jsonl": "4e4f416698dd1c8a14b5e8403e2786077baae52cea290c2e394c78881bf953dc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-0\\transcript.json": "91a69a27e35e0e23b1285af461f7f71cdf04413a780280894cefa5088afbb4ab",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-0\\plan.json": "b4178628362e0fee31cd92c2d713fabdd5c01ef83c50803af082f67d5329e77b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-0\\receipt.json": "0964b6f18e7b9c8aa911f6595ff7261eb4b2104f7fea66647af7e7b992d96719",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-0\\events.jsonl": "2fe62c600be342d3da68282f80ebe9b136fbc5eba13fea41e45dab665fba7762",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-0\\transcript.json": "1e4fe2e298506e9c2fce79c99d8adafb4675376ebdd1fcbe0f910d1255bcdc4f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-0\\plan.json": "b0d22914e0ac85394c03e9074fb64e59e9717f54bc53fd05d3253ac146bea72d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-0\\receipt.json": "630ae0da4432afbf4acc31141368631e45f53a10e3cb7fc334ca0ae88ca98cb8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-0\\events.jsonl": "4925634c44ebaf9eb7e6deb07b0281b2902ab454c57a6c346e6f62b479c6919d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-0\\transcript.json": "d9aa53ee1605ef9008556646a1956e8417488ceb357c86b0a7232e5673d9a6d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-0\\plan.json": "e679503be6057fa9feb69868dba98d4c9bc1d6b902a1094053c6055661f34f71",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-0\\receipt.json": "7e184d66daa92673e56a75b5b072be8f9c8dba7e9902bce56b503d47cf7de230",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-0\\events.jsonl": "cea95eba7e2a1ce1bd067d138fb2764fa689f2279e3d6358844b4cec0680faab",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-0\\transcript.json": "4a33c81206a6392e2e61ef18af7c974029e980e681d111afc824ef41b98d53fb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-0\\plan.json": "575c9e2ba85c118c25f852f5aff38fe0b758eb1aef6f752c6bc5981a1dc113ae",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-0\\receipt.json": "f3da8ff0120b84e9d98a7a363600409ba7e100c0b84ba755bbac9ceac67b75ec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-0\\events.jsonl": "3d411f215e23f1b70dfe07d68448f73643aa57908818d92276d79cb20ff2d0c7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-0\\transcript.json": "d6ebbe95fe3bc22cdeb70dc8e78bc14428ee23a9f5f17c1f789e46f36f3b61ab",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-0\\plan.json": "f479a0f68921cdab78c1ce76ac93de537bec739621c15a60dad1a67efd989209",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-0\\receipt.json": "61655ab2822eb2ba31dce2e2ff5c0b3138c040c3e6e6814c28b5d7f37335742c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-0\\events.jsonl": "d32d60cd59fad04cd45a679b370b95697aa908012805c7b5bbeea88d13863c89",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-0\\transcript.json": "438e1cf0640ee50feba10b9e73c5fec7b13dfa64b09e9b3a5d30a9e87646f0c1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-0\\plan.json": "5da30e41fed5420e3300c2a0664ad528cba187c43bbaca502ef81a7dea1a52a0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-0\\receipt.json": "e1939feb6e78138446607e53d7a4ce037ed5cc874cb7d060d0935f89ec66798d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-0\\events.jsonl": "98c6ee741f7b886145c40881c92d30b835bd715175148765ee3947dd9397475d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-0\\transcript.json": "b769fc66f07a600decfcbdc695ed5651172d77541cfefbbc44c7eef4b904fd92",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-0\\plan.json": "a41ed6978fe4d90053f3c29ae6623ddfbf172e2b59cc3882e5989b57eb956342",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-0\\receipt.json": "11361d71d8625a181eaa982dc697bf5c19c1ab4144dcde844aec08cb6fe0f91b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-0\\events.jsonl": "a5a9cf528d0b79a6decec9f32bd9edddddb0348452b8ccd5e8e4688a37be4619",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-0\\transcript.json": "45d076a9f41c9f25c1ed43d3490865f5c54a206b155df9009095c8cb621d2183",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-0\\plan.json": "3ba11c66bde6cce23c0f743606ad3e02b82a3826f9ba3258e265575579d3d185",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-0\\receipt.json": "45de050198fcc74c8a25da8936ddc405f205ac639e805525a905b142e0501dc2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-0\\events.jsonl": "51396af00a2786950acb315ed5343188d481764a38bc44d40ecac0b7cf6a934c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-0\\transcript.json": "ac8aecea58d2fb31335a926843013aa09dc3882de9c08ec82f46a889a4123344",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-0\\plan.json": "8de018ac63a8914ffa4fa5a51070188c8851efd21b950a8e93dbc9870ba724ec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-0\\receipt.json": "a5a38aa871a2375bbd1cb7e60bc05d264458b334adde59d625c6f8e6a77fd4ca",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-0\\events.jsonl": "d1ba7bf35583321b9a480f285d99d81efb0a291c53e20782f5d263bcb2b497be",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-0\\transcript.json": "18bcc672fb703c0fa2ead38967cb8cf495772e3b92ae6741bb45a8629e4b53b0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-0\\plan.json": "dfc2fc9b37473bf7c3a54b46bd29cb5cda5c8cd409cc99201216059072a98030",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-0\\receipt.json": "de40e15c84b4e7d8565079726893c1a1e8a637afaa407579f72f72462dd56cb8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-0\\events.jsonl": "33901cbdc0c2ae724c12fd946bde3d5aaab3351693c706b6acae04faabfce992",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-0\\transcript.json": "0ad4fd06060a338f2e52c2898a7bafdeb93f2a43048d038a032b3b1ae69d40fb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-0\\plan.json": "41498caa5629a83b05da9ec083cd6bd452a39c6476726cdbbb36802ad7e3c284",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-0\\receipt.json": "9d0bd34f8ffd3f4a63c515d93d23a537577c07189e97040a00bc79012ec5c00d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-0\\events.jsonl": "08349b39034473e9050f457495fb5be0bd709061dd010043799988922f719aec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-0\\transcript.json": "5c1541e201712791b57d2d70574c092015e6f366d118f8fc1027ce3888d12a62",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-0\\plan.json": "06794842e634bc68cf6158faf089c00f2f28aa6c49150be9ca3b1b719564c9d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-0\\receipt.json": "7ad59a5b81b171032d1f4f50005d38ad82fb7cdf97abc0ab8bbb3a65b58c5e50",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-0\\events.jsonl": "667c505c0f05950deec698948f0435db90324fd1e207d967ee029a5408595cf6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-0\\transcript.json": "7bc7566219e56f5a21f24e7a9d6747fb8e413d7995bb7922ef6b4fc98d63d62e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-0\\plan.json": "217bde5018df6378dd310e48e55169c358aace0bfce155c9143f0d48761be402",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-0\\receipt.json": "36029c41efd6983f1718a25f0d6d888ac229d54433583c274cb04032f19a79d1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-0\\events.jsonl": "cf461789d00ef913e56efe22b8d17ce078e14c7b1b90de4f28000e1a1e34c054",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-0\\transcript.json": "4ce5a5a369d3ad45848f81e569221267a9c70ed2ed8de2652cbbd20a52d8f0bd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-0\\plan.json": "d57670c3d209b68fb5d7029bcc55562bf12cd3c0d9083a51bb913bf67542fa1a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-0\\receipt.json": "048b21a145d3970dfd74cae2476ab0064ca7a51892f1c8e0408772a76a2e8827",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-0\\events.jsonl": "8aa568480aa71f9a86b5953f3a41018492e13b41a7bdd613f27430a036c37fb7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-0\\transcript.json": "26d038c9fdaa38288f7000238f6a711d9c82e77bb877469d35ab582830e74e5a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-0\\plan.json": "5ad8155b86936275527c7672fa12047b3ac46c23b22bc0fbc30efeb039ec41e6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-0\\receipt.json": "4a611f164dfcaeac9708d11fafbee43706c8be74b23665a38ee469d7c7f3062a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-0\\events.jsonl": "c0da3682c55a8ae88535e6a1ec3b0c804c2ccbab20f3fda59ddb5fe53136299d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-0\\transcript.json": "8ce460b6b1b89da6b6144c59b96cb63fc5c4570e6c3556c3a5a8f99675f53139",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-0\\plan.json": "b95559cc5ca81e8b4398ac0cb20202d478944c508dbf23bf92042a6438408415",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-0\\receipt.json": "c0b54a31eb8f99b1f1b4501d6d0afcf58b3baa9c0ae67873f65a6d8c3ab30bff",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-0\\events.jsonl": "247f271c5c69f33f83bb65a058e804029a8d1b960091391c77b7c4575e3f61a5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-0\\transcript.json": "fb8b9f126b9b3780ab0e9e23205a5f32713ae0a36b4d314064b85edf015fdbb1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-0\\plan.json": "4a0983b75e63043f8e94735ad20835a78e298ca03c9ba9d77b86639ee08182eb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-0\\receipt.json": "a7f5bd7b8ea7ad8283c77fb2639d91c6cb866a2dea7f2bd249c6c41ee1adbfb0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-0\\events.jsonl": "efd2ff1dbd115395d1e8ff1bce5cbd4f3461eff5110261a8ea4de475b3395761",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-0\\transcript.json": "72009d0f05044d1d17e92bef5ddacbbbd43e940412e300c98ac07d20450d7fbb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-0\\plan.json": "1240b1629594d37dfa3d10071e47d08cac18b92beb72657f5b50a45f2fd4f539",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-0\\receipt.json": "c41fba4c02194dbfed559d9b462e98da6397f402a4dd411b46b7f4c1151c9c98",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-0\\events.jsonl": "d2b79e97eb00b5d38be5f0f41403f12515b23e716afc4f07c76220b01e078d8d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-0\\transcript.json": "2810d643811134dbdb6dc38e8b47e4db213174822bdcff13d042b06ed6c89b75",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-1\\plan.json": "7c21a78525c3fd4d03ec9ac63fd1594a0346b9bb58d087bf1864b3b3da86291a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-1\\receipt.json": "0b67b2407912bd691067732aaefe57f09d2446406c34c8d00530f18bf3d0b657",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-1\\events.jsonl": "75a6e2c1cdcefaa634c4be63b41efdd4063812de053c1c0b5b70eac182f49143",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-1\\transcript.json": "19f823f5d99842959d6942be4fa7eb521074b80d80d6350105cb8f5a875a8dfc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-0\\plan.json": "015cd6b54d276a63ac6b6db1c482ca66bc52014645a424a2a579010b392a9e22",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-0\\receipt.json": "b383e9bd40942d86c7a0cc136892880ab54c8c103cb1ab58de58be956f42e937",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-0\\events.jsonl": "dc1da610868259141bdd3a90c6aae96fa6452b496b414bcf1e51d90a22df6c0a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-0\\transcript.json": "c48e654e1f75e7a35efcbb0ce5ea6e2ec4e204ff6a1116dcbfcc15b1458b3826",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-1\\plan.json": "fa5f8598f76205a3a532905bc9390d4c1782646d3a60f2b43ff16305d7934d73",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-1\\receipt.json": "9ccb6a325bf721a4d8058d49c53f60454e142d62ebfb6e067fda0f743c2425b4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-1\\events.jsonl": "afdd143b07ef819a644987daf6958dac6d6757e07f853beeafa6e73cd75e709b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-1\\transcript.json": "45b802630255f14e22504b94dbe30af3e745ff687c429166398c540a6551b7eb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-1\\plan.json": "dbe11e97b0527861742cac2de7d5ff968047ce3c215ef5b08cbb59827536bcb8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-1\\receipt.json": "1078e7a0e362bbc4abf85924b96e70aa08f126a207ace8c5511ad9f4727a80ab",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-1\\events.jsonl": "e8807edb4aa7f5da00a1f9438c07058e7e3805fa557d1d548d1e51046ca912ac",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-1\\transcript.json": "d32464f5945af9162521ae5efa1f304ad6d2ce364b4f1ac7d54a2f8a9659e590",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-1\\plan.json": "3c6e2774fc5f27594651eee2ac8926eb2a9073f31b38e75a66c686c6fe8b357e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-1\\receipt.json": "bd2a1ca0a5df86231927035955ed6bdc4da6747d72a1a937ae0cd8ab51fd53a0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-1\\events.jsonl": "0a9c34a28b77f3c4150d3a824af6e243fb513b62248f88e38d729f773104f4e1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-1\\transcript.json": "bbf86f966a2ee5819daef6aa9eeae3c705c7860dc75c4806eab639bdb0b00246",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-1\\plan.json": "14ba157a4ee274aee56d32ade038bf38c2e71bde259764f3d2594ad3748f2907",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-1\\receipt.json": "0e12c35f67637f85cd7b9eb59a297110896b3641d5e92c4cbd25ad29e7850551",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-1\\events.jsonl": "142a6cdd0d2ae331fa2b2a2a8d3e5b46b142b738da8d4b4dc795c790708d70b2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-1\\transcript.json": "d5c48d6cec35cdb4e2991c15c6da16afeac77dc9ff240af3aa1b3a250b68687f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-1\\plan.json": "1862a44973729038cc2644b1d2daed83d57dfa5bee15b831ac0a6d260b6d4c2a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-1\\receipt.json": "d2a786bf312d854f0e960533b86ed51484c16c075c7aef0a3b47c02ebf05821a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-1\\events.jsonl": "713c94df60bcfca94db9a8fa337bbb46f654a7e5210de8d1d48e30f2890646b0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-1\\transcript.json": "78db789da042eae71c43b9369e22452242ed831194c6fb9a7da5b93c4f453ff8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-1\\plan.json": "b653519af380de2b44471aa10e4211260559df872aa1abc542d105d2f3e4e5e4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-1\\receipt.json": "9f3d4315cba4f3d59da53144c804bc1c53ccb3a08a8512d2f8fe401e1156fbc7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-1\\events.jsonl": "e1a88f2bee751398a49a1a571dea7b6ab45ebd75e07d4abf77b167fe14711337",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-1\\transcript.json": "2d84a073ca8c2e4ccb6c5b741f83285c7ee542406a4eb10f3eb51f2e95cee78c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-1\\plan.json": "d29cec1fb826f69612f206378ed77f935e55d34f664abc1a68babb8cbf267257",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-1\\receipt.json": "06d2b4a228b9e7f5b0b7ef4bc98ee1b2373759951ffe1191fc4e99a232377cae",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-1\\events.jsonl": "c0bc447633fe5277c4ebf322cd27ebc0f21d8cf19ed798c5bc8b78cded65fe79",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-1\\transcript.json": "b8cae6c46816b9264756f7e7e0431e972cb61050b39513d37263e26fc6111b99",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-1\\plan.json": "db67e257305aa587cfa1f27bb5cae87648d2928c6cf1f92cadef6a7d87becf01",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-1\\receipt.json": "f0ddef4b0cdb22a8c11122c458cac80a80b727163ffefd9a29af164edeaf2af8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-1\\events.jsonl": "1a0d78c644642f9a9f4e0c83ec1ea02c0f8e677fa31c5d68e0e126113be6c8d0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-1\\transcript.json": "c36724148d70a22015818448feeed9d1448cb9915b9e892f73a456dbe2c073af",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-1\\plan.json": "94e3ec0e8b39c1554e24c838b75a04b0cfdf69f38334eb6dcfa555ea245ba90a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-1\\receipt.json": "76de8b490a665db1dd5d4ad9252d04e1bebdbbe632916a44d712cd94ac2cece6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-1\\events.jsonl": "b56d8867ef58ee978d30c1d065bf03f45d046cac342a81de9a2707d914798933",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-1\\transcript.json": "b4696e9f7c40ec96673aed53cb053cdfaa1567ad5203b2b24ac0ded808cfc105",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-1\\plan.json": "3d321f2fe8432a326567e617290a273f6299d96b5bdc5df3f9563c32260774ef",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-1\\receipt.json": "81ed099d0ee6e7fafaf246132ec99d597ead36dcfc1fa3d64e5a42694a64a24f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-1\\events.jsonl": "6a2ce05b4d9867131e44bc7062bcd9203f77471d58e5aa37689a259bb5d7a12f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-1\\transcript.json": "cef2147757622f40271fb62605553f404853d90c7183e9a56d1d89b973163e53",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-1\\plan.json": "be386d25070c7c19e67a1aa39a83c38614c409a10e3d50091c8249aa33cc1fc8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-1\\receipt.json": "8279ca233ce530f64d7a37de3122197198fde659cc0dce243b96fb7bd9d7d92b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-1\\events.jsonl": "c46d298391d171b3c1b36271780c0b14b6c8bb90cdaa57bc5de74c875489ac43",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-1\\transcript.json": "da74baaef8e6cc88175949b5e0737501e7699462062b76162c626dcc6076b724",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-1\\plan.json": "c22eb4bdd1b0642cfb993ebe400fcbaeabf0511e063a89340ab137e2e2444287",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-1\\receipt.json": "7687e7fe7ebb64bcb2b5342637e6466fd21f2e3c91b5e8c755ea275452507d8f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-1\\events.jsonl": "d1112200fddeebb3b43078c422a4dfc95f137c5fc0f058c32f09b505afe2e3d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-1\\transcript.json": "cca0094899fb6fa3c87ce574485c99d7c974cccd273b7e5ca8d3a0fbee3c540a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-1\\plan.json": "f1ab26b06102c58b669894b56f7186594d8b46d65c0e3447af15751a12dc964a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-1\\receipt.json": "4b6af70e49a43178c027a41f4e880e6cea17059965ba9980deec2cb326960746",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-1\\events.jsonl": "b4bc1ccacaa620f50103e67d457322d2902cecad96762f9fb17a95448ff40b1a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-1\\transcript.json": "4fb9ca0f9e70e7b6f8d5382a070c3dc573f5ce103744e51eb025b24533a45a1b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-1\\plan.json": "41e4818f784c93155a5eac4b661eb9e993d16bd2d5fe02e5d18c55dd7829d509",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-1\\receipt.json": "1cb045c609d181f89dd133163c16e339d9324a89b9df6276d5b1d5a886b00111",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-1\\events.jsonl": "b92834b3ce6a2ab0f933456d0ff440b73b8e5df53f93c387f9593c73c897223a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-1\\transcript.json": "06e40ba5910f0c00c1c746808ac82659032212e3de77df8e46719dc3c0264a50",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-1\\plan.json": "20a61c8de8793a07685973e1d90563c5ee30d227025f8eea1b74ee90f8d55458",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-1\\receipt.json": "32c351b461481ec2a07338be73cd618c560220402ff2634ee2e09cf64751040f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-1\\events.jsonl": "4fee9c31990895b671f252e957816de13db4662355556504e55aba5047bbec0b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-1\\transcript.json": "f55c15be4575778cbf28d06f5b9da5ac8b7da673fa506acb20088ba6b9100271",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-1\\plan.json": "42ed3012789018cb9f212792106548ef0470334224bdb03a3cbd2a1d9f93003e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-1\\receipt.json": "c79c4d68208f5b80bb44cac61c86dbb0282db31c721baa401010487e3765c675",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-1\\events.jsonl": "cb19b8e1218492bbf1e49549881d5434d63343903e63afa5b69bda3a564311d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-1\\transcript.json": "378db75a48f892adcb4821e39c87df063497919e72f3ba0608c6cb3b1f6943f8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-1\\plan.json": "02a5515c3140146fa455735ec8b50643a668cc3de4824eb214b8680651996cd3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-1\\receipt.json": "1fb2b1b568308df19514246abbef038981b31a9fa480ddac1afdac78976aac65",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-1\\events.jsonl": "942c0aafebd9497622b037d3cfa823841a174e8ef9f86f443182768047a98c99",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-1\\transcript.json": "3ec23b757ef2acc7e45309abd17e8df596c2930c7ddf58884ac01d4e4a0f3df7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-1\\plan.json": "1a16a1154b13554a352b263a419cc21b28a7c53b2930053cda08b615d5554796",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-1\\receipt.json": "cfddd48e1fb0c8ae78939fcbda1ce50be13e68cceca40430cbde9b0ebb011ef4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-1\\events.jsonl": "37bb6ab2b617829bf214ef7d943e0dbb915074530f436146ee24678f373a6b38",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-1\\transcript.json": "1e62b9d4c416e373ab72e21ea0d5c2aa0f480cac95469375bffe1f16627daea7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-1\\plan.json": "3fb450b440d5008da1cec9310af6861423fbdcdf08a2453b7b6f313bdca0bacb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-1\\receipt.json": "5bc4aca5fe0351f88b2bc7b063b01188ebb37b3ecca4b182f70ee1a89d7367d7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-1\\events.jsonl": "c7e96913d89826b66f76f2c4f9b0320097741cc6bbc852e51b8dd934191478fd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-1\\transcript.json": "70b6577b929d6d5738c60bc9664e32719c9ac56edc4d589a602a753454ebf742",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-1\\plan.json": "a3bb8a27d65192511fdb6e2ead905448bff2d626a2160c5642fb6565279cc94b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-1\\receipt.json": "221c01ac4dee4e248dbaad6cc507cb9eff72b1ba141cf3c61efca48db8446729",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-1\\events.jsonl": "27075d62661d281776ef412e6c95ecc346e3d5ce33e6e827bd42f8040570d08d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-1\\transcript.json": "73449bc79b56f84402163d8b8706e522ca2902bf7735d2d59f7960653a55d4d3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-1\\plan.json": "bb012be372f2b849d8329cd56a29974bd7f352d24a3911cb46a0ff84d7bc5341",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-1\\receipt.json": "bbaf2992bb359978962aa89bdb7736369cf51b64a74dc1c4cf3222223219ba95",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-1\\events.jsonl": "edc2e1fa090b049bf02bee5a32e533c4a5994d5d6ab4a829ea9be712759937bf",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-1\\transcript.json": "e9e1f1a639335cf865b71867b518d9295ecddb1ec51eccd9803318937ca80927",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-1\\plan.json": "49c3f7ee7a66c669adef4753eb1fc9dadba6ef1c162f3ee4d963715c9d23abe1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-1\\receipt.json": "5b794a56f48418b8e4cba13328f47f28ffd7beb3cdbda0aac28a5bd97edcfa1e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-1\\events.jsonl": "3308cb48c640e5d9f73a15f3ee33a080848686a2a04dbccf70039925ad06a5cd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-1\\transcript.json": "f00fbcb323ca795320ca2a0e856316ef52bbf89859c7fd295abaea16765c19df",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-1\\plan.json": "004a8908e4fda47a7ce77ca958e4080b2dc4bf07d4fcdf2585595fb855edea36",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-1\\receipt.json": "3ce30ab93f28bbcb77efd8f2326a6b0a99e296b1942d2276c2898a5e36fe82b5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-1\\events.jsonl": "b7bb555b3339f950945faffd5fee82ba0615b65364d1ce0cc5524a55a04f851d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-1\\transcript.json": "054bb523c80187971abf12661866c87aac2510f628dec975d9657467653f5871",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-1\\plan.json": "27115dfe40ac410b714ec2e04e7244f1741145a56a80134021a5de799f8ee02a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-1\\receipt.json": "b1ba2d07803f747d1e9f2a374ec2dd4e04e7137e610ef35288c09cf61fd9eb37",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-1\\events.jsonl": "23d839740eb47c003ae10293c88d38a06d739e86f1847049076f22de13cd66da",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-1\\transcript.json": "63f683d96fcd609f8b1473ec086babd69f955a887c547625ca3b02ab69c88d2a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-1\\plan.json": "7a82bbf5a1ada9b0e41e69012c1b3cf8521dc3f0a2f0c85be23124eda81a9355",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-1\\receipt.json": "daff6bfae45f6dcd84dba337e7b80acba6b91ef69d29642462ff2450bf6a664c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-1\\events.jsonl": "aeebaef0d355a533d327b4762f86c8b980ab8caa8c3f4ca9529092ff015855d6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-1\\transcript.json": "02ee8c57ef4cd6c7ba13f479c3660fe3066cfccb8510bc99e771d3e684bad12a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-1\\plan.json": "0bbec43e404c7b816ce80fb6041860072775431df608ed72fc590a57a23b2192",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-1\\receipt.json": "2483216b6606d2f902960d959a3781005ef2c015f66ab1404cf158efb96095f3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-1\\events.jsonl": "efe7b09a5796165a6c11972f299cb494f97bebae886a86d0d7c56d36ac12a5e7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-1\\transcript.json": "57bb4a2401edf570f901bb8814d3e3295231f1d938817b172c44571d53022d6a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-1\\plan.json": "f0fc11ac3b1ef7a5b0986c67914cbccfec9c847594fdfe256793cf1c9680637a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-1\\receipt.json": "65b899d82115a18678ba513c1310361fdcc34214c3ed654daa08f5ba25c41f8d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-1\\events.jsonl": "2f7c128957657375255ffab97c04ca966f51d5ef5eba4991ace10ed4ca2c9623",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-1\\transcript.json": "b65e6059bdb261da1bad32a545e8215f94db1425af5c90b04a9a275e4668cc79",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-1\\plan.json": "4730fc85699b63d6ce7b30c93dd9d6959517e74778b135528dc381bf92f5414a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-1\\receipt.json": "b3252eca2b97a173f7a6682e71098c95ce6adcde5b50af204c18a23ad13427a0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-1\\events.jsonl": "d517358c7a3beca848b1d37e5841490e5a1053e7a8e76276cf99d98e72f56c7a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-1\\transcript.json": "fd4e956521b9f9780c322f1ac88494aa3b976d4620c2d897a8300588850715b0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-1\\plan.json": "e9f8e0f36497158686de86bc509f7cf27e829a961b93bffd7b2cf64e576c88a8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-1\\receipt.json": "94e2e9b2263ce40bbb29daae148c29c9324e89ba7acd3ceaaf37e1dfb08e768d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-1\\events.jsonl": "94d9586e632ea50a67cc74f9ae1a2cd46183988291769c341b5ed1bf44989f78",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-1\\transcript.json": "eb993ca3901879f7e9fb108929196c0f4e9db60f09cf5e9d9c50d22db3eeffa4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-1\\plan.json": "1abc53053df20348e3d162d2d3180105633fac710a9241d2eb6a924dfbe93c0c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-1\\receipt.json": "21595d19bf878e758b264a87b6c597eb7c4cff2c4b170d639986342732f3a2d9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-1\\events.jsonl": "80215037e5f7e952403b8b403fd71b3dc7f9123f029245f05426da9025988451",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-1\\transcript.json": "39ae181427af00d51ec8f3d15e0ff41c291064eccf904562b8a414a629e8c669",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-1\\plan.json": "5ccc607665f8ba3453aabd7df6962440002471944d002ca72efc3a34f28c0d99",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-1\\receipt.json": "fd04988ce9ae4f3657ca33bf50e9121032171afe0bc18864825d193f3bc410b4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-1\\events.jsonl": "d4c6446fc674c3b2035c39829447057ccf2c8bfe2f3faf8a3f523725fb44ab94",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-1\\transcript.json": "b0b787ec31ee6b0ed42e10d6e72a185930efb831f410745fa5c3e1202e0e0708",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-1\\plan.json": "873cd89d36c010cf48d59a8bd9b413e14396d408b66ebd2f6b758a54fdcf2536",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-1\\receipt.json": "3c4af3a5322cf1e6845e0aa796ce762baa988e636ff6fa2f345e037924e32de8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-1\\events.jsonl": "478686fead851dd2a39d79e40e4f1d8a44151fdee017c297ed8c7d75fd266c67",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-1\\transcript.json": "0387a68fe77449bed3902d8a377d1dd781017abf04940454a8a541dc598bbb9a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-1\\plan.json": "27b8074e363d60cd5465642415d4faa056370641c52fa2fcecc2212099eefb04",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-1\\receipt.json": "055f62b113dbcf45664916a0b5ba285e64cc6178d3b3c88b1c7e5aa9206865ef",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-1\\events.jsonl": "0294a4ef745d783c46443f8add5da66f7f4a2130750225f278125e8b3f8d9d5e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-1\\transcript.json": "ffbfde7d3c852797c92dcff94e3526a83bd6c9ed9a9331538edad2c94e578e13",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-1\\plan.json": "a3e4cbf5b4bbd6f96997578308485c021d5168d9739d2ccfc13d33f5c8df893b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-1\\receipt.json": "70390bfee24fa1fadd8f94e313bafb1d9bf26fc8ccd7314831895fd149817652",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-1\\events.jsonl": "96d44bb7586e0511e39d1d499319e83d755027739e8e99cd93198a47015bb02d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-1\\transcript.json": "84ba0dc235d079ab2662c6684fbb26a24cd4a54e19fb62caf9d231ee34dc3f5c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-1\\plan.json": "d80e845e8ba60c4a24afea184ca91837b9340b1bfc9da2c0f257e87c675468d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-1\\receipt.json": "6c20d29a0e1ad6dba6d8225cbfd995ec3559839bf2dd9dd39a5e194dab4c70f0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-1\\events.jsonl": "c8134b1843178ef3e3292806049bc8317eb437ea453e0d63f788199fc4117e49",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-1\\transcript.json": "bbd509b53bfbbc1d681d7bd8816b1808e83ca6bd30950c4e6c39d7d61575cdf9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-1\\plan.json": "f8e18965284880cbb0f72b929ee72d8ef666201858dfb6298812eb7c47cd4b41",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-1\\receipt.json": "bfd5bc79e9add41d67fa0993ba4330542340c4d8849b035fbac6fa3e88ce0bf2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-1\\events.jsonl": "4e1c63bf805b6a93d6e5347aad2b9d05acc94a1faddd7b119951e3a0a0537447",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-1\\transcript.json": "3022a6736db5c27e736a111d68beaf758038db429cdf07cda6472979cf24de7c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-1\\plan.json": "dfb040de0d05e618a369a4f76bb175fd1a4a91fabc551940bdc853864e5b93e5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-1\\receipt.json": "f8ab7066b605799a45657646b1eb06f60b4202d399dc7921f773aa1589c75ac1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-1\\events.jsonl": "8daea704646b15ae2558e170f3403cb497028b753a9736f234a3fa98d0605da7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-1\\transcript.json": "620d06734130aa60f1ba13de446229fcba477b87a47aa152f0998e57751fbf1f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-1\\plan.json": "3f0cbc2b932d0ab5f1ba8c091fc48544ba02a9e8766043e12866e9915544e0f6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-1\\receipt.json": "07f3358d75d3c861c88747be10536fe3e4007df31b4acb27d1f3e0b9099628b8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-1\\events.jsonl": "fe4cc644d92ed331d538f374c7067326fe1c10a5dd9ac566c656c850e3d76407",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-1\\transcript.json": "90036eca07bb63120cbafda0201c0f7ea7cf93b70ff7342d090136679a406fa5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-1\\plan.json": "8061d944e741976a4ab20d7777e03ae875c017a1eeb1247af8da1889d474a3b8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-1\\receipt.json": "a2f6774af2bec34f0b83c5118b94494ce5523135c4e4407ed9ddc1b78086bb98",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-1\\events.jsonl": "631973ff541eff5a87327fe7aded97300e23a00159841298b133b931f807ddf6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-1\\transcript.json": "f07a29c64c609e868690a8e2647fdeefc628d38c92edabfc4dcb10d81288779c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-1\\plan.json": "def5439cdef9d634890f5508bfc5cf2deccb68fdf9b8e8f8674d86fa429eedf7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-1\\receipt.json": "10fa927aea31208aaa76fd39e7fcbbf538224ca4c73cbfed87ebbe4280087880",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-1\\events.jsonl": "f3ac5365875a1ece7f1fe7fb6022d729028cf74b05f1d66f1d1c0473e524bee6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-1\\transcript.json": "5f87c83416c30e2f04b84ed9501c19c514efe11dd2c832327aff47bd833697d8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-1\\plan.json": "78472115fb02aba4bb43872f40ac961f390b7808a09c03e41d289196d7bc0a6e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-1\\receipt.json": "3699c6965f494bc8a3737580e735c9e2b4166bf00af5d4e00fb5e6d8401d412f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-1\\events.jsonl": "ced4b3f08e5f84363b408934f2fc6424cf9e18008942398433454afd38b152b7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-1\\transcript.json": "57bdbf896b0538733814a049b0e27e731bf00fc8729ed3b5186d68ab5aa106df",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-1\\plan.json": "ae2f4688e5e784beb8e8ee20a537d5f3cfff478a911ab8c51ceeeaf37e5bc8df",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-1\\receipt.json": "b895fb7810543ad949e45b932bffde616fc861becab9ef259c0a439858540cfa",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-1\\events.jsonl": "3c130024de5ebe367ae9af56ccf89e0aa33734323cdb473e6d4a0d759d3ace5e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-1\\transcript.json": "243a2c39f79ada183abcb8d6b40c5748360aa01af0c81d971290c43964433147",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-1\\plan.json": "1d7fbcf9d17d2d066bf1edac0b95bff010fd2da24f5dbc0ad2a0df142c5a882e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-1\\receipt.json": "afd3828c162b8812574a20f5434ee7ac24256175f4fa96fa3a4258804eb73f24",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-1\\events.jsonl": "04a87b28d0d5371c5c82b5d521c6f12914fd062a2721757137fa30dd99a6a796",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-1\\transcript.json": "5de8870b0131b28dfa129a62a5f36fd9c7f9d6ee13b7b75c986de486e5ff6627",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-1\\plan.json": "44f70c66c68b664ffe33f6f2d0bda1880a5c9b6af0a9c6a95d740334c20ba298",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-1\\receipt.json": "88a2a9743fb339b9f04671cbc1e9b7f6b0c4069b7be9ba8aadd3f3471c4b97e3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-1\\events.jsonl": "a0342a1b4ff44be7ed1c709ca46830b117d137938abb8541864d86b559376884",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-1\\transcript.json": "bd21db93cd64cb4370906fc6f05cf32f43cba528beb3883ff09542ce86f7fa99",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-1\\plan.json": "285b5211734a29c57f0560760bef0aadbee19ba31140d6d0365875fcc62d423f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-1\\receipt.json": "644954c482666e07aada0f1e827acd828fde9239479eed3e729ec01527df2a2b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-1\\events.jsonl": "4f833899c592007dbfa08d267b1d5f990dcceba78a68d883a9bfdaf7b4e2310e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-1\\transcript.json": "82aa9814ac0b6ec5660f706d357b21da746b5650df3265337f9646087f9a0ca2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-1\\plan.json": "a5facc171cbee47c29bc07dc2edf8c8d263a013478e4f1a7fdba5ef4e13982a6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-1\\receipt.json": "19353be08ae1e0ca38dd8f3f01c31bc48cc83143680b83a62e717b9f883e79b9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-1\\events.jsonl": "9bd18d094622db3f23c112d8330a7941b257309d7512c885ff68762023ec4323",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-1\\transcript.json": "0aa7f1081821718d2e3eab23d18eba04295aac53d92dc75360fd39da28281b08",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-1\\plan.json": "1171e86ce1692d8b634b7a0173d5d6a272ec580f72a8d1697e2b4d848a46d572",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-1\\receipt.json": "a753416949c9f17cf4ac27c893a8161421be960ca13af66ef627edfe14117d54",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-1\\events.jsonl": "13a37701148b011b198d4968674ac653090666920343f5798164b221a6d287ca",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-1\\transcript.json": "f9ccaef2b3ded716696b28c6d8383b135fa39a4603303e1b535ef2f35b5ad8b1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-2\\plan.json": "32e6a940594c1cf5ba29d8475f8f9ae2475228e2988aff7ab2a4f7d4f0326e6d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-2\\receipt.json": "0a523afb45b897b57bf2d4db87d6fac2c9d9b9e3cd83b68b9766d34201fae4d2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-2\\events.jsonl": "8cefdf36bac661619305e70193bb54345ea778c8df1f581f06ce10cdf2be5c4e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-progressive-2\\transcript.json": "e5313f924f0e10a0c81f4b3237d778c757e9d3e6b94ec55eeeff1dda1ffee667",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-2\\plan.json": "cdcd077bba49bad7685ea84c496607a627edad610cf1c8358c27691690215820",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-2\\receipt.json": "63897f69f81ad292aa91c6752a70fc9095f8095f8b9e008495cca32eff27a6c7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-2\\events.jsonl": "d7e15d71aa96bef4ebe456ccbb2fae5d2a08bf57cfc74f13b046365b1cd930fb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-progressive-2\\transcript.json": "606e837cf2952a6f43d87c7805d5de32c5dcff37b03da945a607706f1d2138f3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-2\\plan.json": "e96b985638f1fba64e07ca0fd4cf1c4102757a96468e47eab94a8c9e261b60fc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-2\\receipt.json": "4db89c0b3afacf0cc7d49371461728b100176e01aa31d34eb51500e387c916cd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-2\\events.jsonl": "dbc9d47745370bfe840fa2e89fe17658b01928ab9180c5dc7d83b079b933dbfd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-projection_state-none-2\\transcript.json": "aa5e3271be70031e4028edf2be3286ab3fd5e084eca826763308e7e905d0e0e3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-2\\plan.json": "5ad87a71f9d881c72576ffc0ab9ae3e2597a5a3932742ec82bb286a373b812f2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-2\\receipt.json": "052973ee263d8f4ff83dd7e134df8fdcbc09fa232c6e17ba39f7b99257cf1dc6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-2\\events.jsonl": "e2b3da2bd0eef8e88d7293be93aaf4ef63ccaa2749e5732548948dfc4d11e9e9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-progressive-2\\transcript.json": "104d99e16621e295fad564c6a96ba6bf1b19f7442387cc60c5d59aefb11ee718",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-2\\plan.json": "8044c2499ff753b20ae23df13acb968d6ab629fea47946b93e25d45dbbd3a9c0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-2\\receipt.json": "910dc8c1331f36426de6a89d5e4f6b180225c6e61fa5d691131212a625c7f903",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-2\\events.jsonl": "bb2f08bb274d656657d72ef6b03199f25a2fff18c25b290403ecd0e6afe53028",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-bounded-history_state-none-2\\transcript.json": "538e633051c4b635a0ebf0d4d512dfcee5b291abb179a3fd6e711090ee6f19bb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-2\\plan.json": "a15371c1a779f359cd21c3851e2288dd903892675833853dea81422237e8fb68",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-2\\receipt.json": "eefebecf4d5770077c36a03f1af000690849710ca9f090c25f79c82992eba4a7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-2\\events.jsonl": "bed173210c0b0e9fb5f8540b981ad936030c5a04f290b513c8dafb69b79b8b04",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-projection_state-none-2\\transcript.json": "f53f69ae7c1b7547197b5c4be5bb79a62141e79351639e2eb58de253a8992185",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-2\\plan.json": "445926337ad0511dbc20c552497715b06af9e3ed212502c6b7175b333b31dfd8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-2\\receipt.json": "0de948f2bd04bddb5c0b5fa5056661ed01b093d96db07cfcf04dd72519688d32",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-2\\events.jsonl": "7578f21887cfa7bebe5a9f7e08e637400a5197434811f6a48f4c0f0c4930224c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-none-2\\transcript.json": "2dc85547670e1c78374502baf8982a67069b9062001b45bbd1e2c329a558a4aa",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-2\\plan.json": "77d818b29dd45fb8b52c33e8f8dd7c6d11783c731517e93ea541641f1af67cbf",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-2\\receipt.json": "acee72443c84b92318ee99c7818b9cb070be84d2ffdb02f536e0682b1482d057",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-2\\events.jsonl": "60d55c782b1110d1338f4b841942cf911513553f312720e8ae03f86987891473",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-overcompression-history_state-progressive-2\\transcript.json": "3e9a4cb6ca3202ad2c73e5cef4885972f5e0c717de3ca6e4dd5295dacefaf8c2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-2\\plan.json": "1c60264c71bf3be1dfbf421c628daba15f77176193b5f33d34c5805fad8e0369",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-2\\receipt.json": "884c9aaf416fa797a2234e4cb76e72b61a7790cc5def0f5c1b7dc1b90bacfdf9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-2\\events.jsonl": "59756161aaec5d385150474dc31b83a5d425d7791d0c58efa347d5a92d64e788",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-none-2\\transcript.json": "1a50b1cb882bdfd1090923a278f9f9402eacd4fae286c426616a1b42060f07e4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-2\\plan.json": "2b49fa958fee5e7bf5eaab0f0a6320e8b996abb80e4addb24e54267c43de7752",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-2\\receipt.json": "99628a9aa4661d64b34d6671a4debad7b779896539b28499505d40b5fae94eaa",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-2\\events.jsonl": "037b3e600f342789306f20800483dc00cc80592583fa91ee2d498ae037b80f2c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-none-2\\transcript.json": "ad892550dc7611de782cc00555987c7fc2db344aab81722bb85a215edac6623b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-2\\plan.json": "4452b06c1fa2dd832e79f2f7fbf4ff6c224fe66d3e3828c2c22aacb664a2c590",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-2\\receipt.json": "f9083cd28fa9eeae8cc31cded39c76d0281349f222e4eb4cdae0f24ba90bcf60",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-2\\events.jsonl": "0c7d8c50c30b0429ac3adaadc7816707ec34d662bca486d3db2b5adff85d3098",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-history_state-progressive-2\\transcript.json": "0b86401040cc14ee66e9325a91e0ac30b4b874ad1090897c31bf1388350af291",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-2\\plan.json": "d1c0ed433ea5821108b57541d73b8c20b3f8a1cc21bb4a2162bfbd281c0c68b1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-2\\receipt.json": "47f8d63fa2cbd02be5b1331bf898609bb3881dd06a396a6fe9977feec88ecad1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-2\\events.jsonl": "6d3db1bf1353ad5fc507ce8eb846260122cccb233a5eb160abfb6de6ba9f3e9a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-none-2\\transcript.json": "69a1fa2fce67fbc5909675f4e417ff5147fcdad747ac93d86c0d48febd0bdb63",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-2\\plan.json": "9d0547fd61befd4f1d2fceaa93e938af354503bfb698e1eb8422abec0ae7b60a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-2\\receipt.json": "e124110cdad0c3232d7ac0dc3d935dc4ed3cf742aa0b25890ca3464b95bbf38b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-2\\events.jsonl": "54c1c4336127e11e819040f3f5ffad9eee482327e67636a98a4eba9cef859652",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-page-target-projection_state-progressive-2\\transcript.json": "d2b85020622301b385c7d90163232b4f57a56e229491c4af185322c2da221dfb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-2\\plan.json": "22fbd459825ab5517922507b4b2396551faf1f9c773c15923645ae87875a9c21",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-2\\receipt.json": "7e91c1e6f5f561c59325b39d724eaea2b2d4ceedb227ac632add6bda301dde86",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-2\\events.jsonl": "dbacafcde32cacd25f25d12a2acf164cec65b6629d678cc2d44ae8548357c8f3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-progressive-2\\transcript.json": "bdd619bce7bbfd399ea65c0fe7d95950ebce26b9956eef585199a97cc98db04d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-2\\plan.json": "56d457c08dd5fd2500b592821b575e0fe299316910b5a66c37f9edc46912d16f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-2\\receipt.json": "5fbc494a4f81ba49528d426810532c9056a7c3fab49e2395b03cdaacfa37b415",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-2\\events.jsonl": "79b495535b3eccebf0478f09d2c074e48fe1cc6175ae2f136f8bfe06dff040b9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-projection_state-progressive-2\\transcript.json": "f8541afb1d0e48b3ca21be1f2bad25530f48fe357b8751f9b415e186a592e55e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-2\\plan.json": "f74f8f6abe6e584fca202f62d1895df99efbbc0d09a860abbff5d1e6f79e0dec",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-2\\receipt.json": "42a953ce1ae843f81de45295ff1090c127cd07489beffc50212aaace54d93ae4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-2\\events.jsonl": "9ab27087c7c35dbc12f0e97be5a9b3f681a9c23d5352acf9d51105b77d380949",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-progressive-2\\transcript.json": "61f48020e3bfd6354ebc8247f640d76eef779e258eaeb873709eaa416b3580bb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-2\\plan.json": "8c361532a7050a6b3265962d19142acddf03e584d86dac51a5a4ba4819061a32",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-2\\receipt.json": "afc7a40b5386367bc789dbf1f2b9ccc5ea1e84faccc22e014cf1aa80f1dd705c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-2\\events.jsonl": "dae728c2b16030e251f08c544b2792fb22e83b9b63d49f10645f8de8af86b5b7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-overcompression-history_state-none-2\\transcript.json": "dacfbb9d6b63be3d23b35b78d69cacc21a726c71750db1e245512e072fb1a309",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-2\\plan.json": "0e7b9baea23435afbb64ead3901cd8414e75e0a1882e59b0ceaecb6453f5dab8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-2\\receipt.json": "78b1fdc6b8421d3c8e90035f26042653726d7269f39f05d77e12a19aab3de9a6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-2\\events.jsonl": "38352c90be3df506f3268329c9f3087953f60731e31510c91471b61a80c8cefb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-none-2\\transcript.json": "c028d170505e2c3a6a1baadc549e2b94df958de1467f6717379df15b6822c658",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-2\\plan.json": "63475b70965a355693afdc2fbc4db99b78bffe667e042b65c6ebb09659f4b1ee",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-2\\receipt.json": "3ef230489a134c2824c4abda798980af0848b2826e1213dee68012e7289a2088",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-2\\events.jsonl": "7d998bdd7b9753767d66d8b975a34f246e725b9e030a810177c0830def959044",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-projection_state-none-2\\transcript.json": "806d857e87ea3626af3a23156d5417238ff78d28ba5b4540e5034bd22a58ca4f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-2\\plan.json": "54bc976e352cf9793085cffcfdf994171cbe353e398ce7dcc3d2f1743eb23af2",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-2\\receipt.json": "8055a9279658b237cd3deda8909ce9761fc420b0a0770ad960f5601114536442",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-2\\events.jsonl": "8b4461c2d76dde928ff78a7319671f8ab1435121e8e37540b1c5ebf5c73947e7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-bounded-history_state-progressive-2\\transcript.json": "ffc01e166a55ec6215c9ac41c955075e6a5d4504c09c6058965333be47d5daae",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-2\\plan.json": "e301968a79fa9c51126b4b4801d8f72f9a66edfe9c9532359a1b7bc2046e76f5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-2\\receipt.json": "8857cf07eb929837ede9c01c7f4779c609e7326ea76f2806e2b171d8d81b27bc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-2\\events.jsonl": "31d8cf23fabbf0e9cf99694dea6e1f36f59f8a5cecef5a6be7567518b4e26552",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-none-2\\transcript.json": "0090bae6153b06ed7f15d025c109a5e7b17e54e205797e65468a553b70a4942c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-2\\plan.json": "aae8f3a67056bac3f01f43dea89642013a6e852228b24abc1f778af38607c103",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-2\\receipt.json": "f56870d25393acba98244f5ef3dd2dcae4a465f9201890f1db978a3d6fe1f449",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-2\\events.jsonl": "fc6d8408872e89572a06626cb0e26dc74c93418ede1c3c0fc871435ad213fbfb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-progressive-2\\transcript.json": "bbf7ec4571a86e9fe39096427acc4c6ae637fd5986af1267a2c5b81cc7bd2f97",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-2\\plan.json": "43a7d4208ed95f7d33d8a494f61cc99b8516388f7d0d3e3d08e17e6b464d2416",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-2\\receipt.json": "1353763a0236c09fc9872ac8b06ee0904881ec50b9ba5686f1467335ff71140c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-2\\events.jsonl": "6e51f27d3b3de6ac9dd7b3a166411272b7a0d839e7485fdca525b62ccd460b3b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-projection_state-progressive-2\\transcript.json": "7effca19cccfc81f4251cfebf1350af724bfb469bcfe25ac8a374f2e3c77bfea",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-2\\plan.json": "917bf9fc5f8eae639626e3b864b5251d17f4fda97ff96aec27642a0a50a1bafe",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-2\\receipt.json": "bf975a743c98866bb2693503114d481e2cc644de1092cc4bb2d3eb3ea7f813a7",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-2\\events.jsonl": "41ddf70cd2d8cff5cbed887d8791c593cd1c231420f5a5b409d0415dc418e12e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-progressive-2\\transcript.json": "35a4a8b5e1a485eef5f9c68e75e68c3862667c97d7d73f1b1184956131c820d9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-2\\plan.json": "5c3f456e026f74eb1ad563aed1b15d3093435d0c48c2bd8384b5c4cb1729c548",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-2\\receipt.json": "45797399d76a25ddcb9d300515c5e77c63d8e27dd4e7dd21683a825b2c9ea6df",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-2\\events.jsonl": "02dcad20ce82f499dfa1f7c2c27b200d727644b823731a1f0563af729ea0bc12",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-overcompression-history_state-none-2\\transcript.json": "21ef556f17a34afafd304d0e46e31b296ccaf8b476ded079d728f20ddde82f7b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-2\\plan.json": "636a8a2ae9e0a7e81b666b0c3735f78f8f41a2a815b959043761a61d0329ec2d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-2\\receipt.json": "97d539bf8afc72ca9a6eb7d1363af275cb9649b596e43c554ecea67d97635f06",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-2\\events.jsonl": "e4e511a3c5393d2312a54ecbc3f689044b3afc198d972727f7ab5695ee411480",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-progressive-2\\transcript.json": "953422457db1e502c1d284f76c0e59f2440f28eb129de8d585b420663cd2a98a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-2\\plan.json": "1e2308c26182278e75aaca33d063b547876f146446f6e509862587f84afdee6e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-2\\receipt.json": "20b1809527d61a83ad1fc0fa79a1345ad602ffe40fd8a5474f14772780e31375",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-2\\events.jsonl": "ee6f3c337453d619e58c5b6c63ad6c3273e6e13bac4f5021e3d3a8d2cfde2245",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-projection_state-none-2\\transcript.json": "c1a7b784bbafe31f825b361646acae69e46bae1621095820f261f0ed3caac896",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-2\\plan.json": "c16f0f9b20e90fb8ae70fe01207c15e180f756bfde4fcf200b2ed91003b4524f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-2\\receipt.json": "0cad71609e23094c61f2024f6c844c2e35db30166c39d43ef24fec0ca039edde",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-2\\events.jsonl": "d7d0d7853c8a211c6796233ef02cc18adf0d7f5d1721c40ae58ca7cd4e71cd00",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w07-page-target-history_state-none-2\\transcript.json": "519d17deb2b6e9daa1e7018dba7356060d270e35b90cc95c0cc8fd01df4d9d60",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-2\\plan.json": "4f917be4b391368e6f0244aa1926cae10378e244ec8f817b26e4b2bfe7828da0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-2\\receipt.json": "213287da5cc429e09957422cded2f0f9b938279e477bdc1b63288a39d0f7c98f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-2\\events.jsonl": "c12bb6ba49beb4777f414007e1acf17ebb1857ab9eba480b4212c738d3560c81",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-none-2\\transcript.json": "dd77bfde270e4cb3b4845aa2f176b766ae6e82294c9d02f18aaf1232b1264a7f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-2\\plan.json": "859f16c16df4dbfc72a54259c8bde5ae9bc0eed3678baa8bee607187871a042b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-2\\receipt.json": "21352c32d0c07e9fcf2230f27078ff939e23a8bf4dc5c372ebd26db4b3f3b827",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-2\\events.jsonl": "daed7e3c5b05c1225003744de5883f1b795f74c561ad998c129c864dbde476cd",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-progressive-2\\transcript.json": "bd444c39e2c3a6d891a0c101fc934017601ef55977763a9f7b56ff28847351c4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-2\\plan.json": "a0cffe2034f6364005ccba94b8e0ea8c407a3ad93555099b581e147c8499b98e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-2\\receipt.json": "a84956ec21b83969f87f5ada91fb6174d5ce96cc41e05fd00d5a0d06e5e16fc3",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-2\\events.jsonl": "711ae1e8cb53dc1aeade44a20c1982b481d0100364674cc8b16e76f6dbcfcd86",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-history_state-none-2\\transcript.json": "c286c2af516dfc968b485926ef921bff81b7052cc55fd07561e926890d3a0cad",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-2\\plan.json": "8a57e2081c98915a47b4791d7d6a8f0416a47917a237540abacec0d7e7b64a91",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-2\\receipt.json": "06d3d4bbcacb0c8235f58cbf559e970485bbf0e52df521ce4a179d36e4a16390",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-2\\events.jsonl": "0f0f096abda649efcee055d94eaea7c1ba2d77717fb49966b0a2b5b4501e9a7a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-progressive-2\\transcript.json": "a1f5361b6d52a4b0033d6b9a69e64eb3a7253615102aa9abe963fe02916f9ced",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-2\\plan.json": "48e580d66938a862ec1918967293103ae89aefe830d87299d3f59215254e3fb4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-2\\receipt.json": "a8f4a274db07a5367e4720c2a710799ff3347e5b9c3e36f813535b955a08738c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-2\\events.jsonl": "ed1c1d33afd0dc475ad98611826856d92ab6c2cbd2ace07b7df9d25bed2022c6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-bounded-projection_state-progressive-2\\transcript.json": "e04d17fc0a55c58aacf9c6e7e7dbbcb3918a7e2a705ae2af805a2595bab5b581",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-2\\plan.json": "12e71ec61f9b4d3c002bc2ada78330dacf0f49512ae1ddb9fd37c2cdf99ae5b0",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-2\\receipt.json": "55444414692b40c99ba4ae7269694f2976af87f0064050bf9ae7bbe8c8fc6287",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-2\\events.jsonl": "08dd5d276136c4aac2b497c69337fe6aea9912b84f3079ea68cad7b801dcb513",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-progressive-2\\transcript.json": "893d4fb00f30b6a60265a9083498b3951cef61fda3409f4c12b1743444b3cf44",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-2\\plan.json": "0133813973612637d3d82ab65ae8b284dedda91608fd22d3124c2da56955c41a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-2\\receipt.json": "63a443a9154053c0ec28fcebbc404eea47ce7ffcd0ce2c91aeef7bc7104a7855",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-2\\events.jsonl": "1ab5a0dd1a3cf7648830c32d43c34c94e29602e85dd3a31b5def6012bc3f413e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-progressive-2\\transcript.json": "0e5a15f134120879b4098dc1980ca3ae648140db329c838b613bd9c38866cfb8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-2\\plan.json": "df4284390fde8c465ad885ab710a277791b7e317cadbc75aea0a5912e8a2b619",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-2\\receipt.json": "2af446ac6e2c7719c47bf53909ce159155c9f87ec082a583d65594a2a181e323",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-2\\events.jsonl": "e8d78825804350968d9e4e3423a77012015e9930b16af7ddf24168e5aa6d4d4f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-projection_state-none-2\\transcript.json": "ef20b7f50260a345039ee555d17ef36da37bf9621699d6ed8c6700ddfe43590e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-2\\plan.json": "c93b69224ef382913b112bd68475bc724cf891e096298a8750a4e3fdedb0aa71",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-2\\receipt.json": "e9b80a91f3083b88c17b74d33dfbf57965311f26ebf29c80a70d25ab23d31d19",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-2\\events.jsonl": "f0f8f4feb7d5cb89ee28a66592a9cc1a663e5d36848ac6aca978d0fcaba47d0b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-progressive-2\\transcript.json": "5a5339017db442a1c154514fe80d1d1e7411c33c330db0144bad765ba0f7bd8a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-2\\plan.json": "b643c8e730c9d964943ee7ced207f104680697712a8a378fc77c707c99a029b8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-2\\receipt.json": "d8da8f5bf0e3d76ac15b59564eb28a07836a38f64d1a920f584f8bab60d8a176",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-2\\events.jsonl": "98065cb9c492f24eca6bf4e6e41451d69781ce21dc29b8153cd5a00f81429818",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-page-target-history_state-none-2\\transcript.json": "72db8801665321deeadb5246546337a1c561913d7cac115a1d5590502d3e3815",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-2\\plan.json": "a6186af059389b4eec5cb0314584624f015c1193ea2883d6d70f907ff7a64e7a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-2\\receipt.json": "b0cee448cc3af8dbe843c1867b901bf63c187f1532e567cf67934ee09ff64a13",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-2\\events.jsonl": "9662c226b2c7be89c88a7c399e75b1970f50dcdcb271157a604a20ee00a4c19d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-history_state-none-2\\transcript.json": "2f232a35af2cd4ca036f8a1dc554ae455c81ec7a1c929bff417c950f2371b626",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-2\\plan.json": "1a58569442d1f5f835c6b2b07f7827c317ea6313dd92e72deee7d0f9576d1800",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-2\\receipt.json": "a5161cf2ad13334dd3a71c33c7bf4d2fb7e71cf333f8265642be602f687dde4f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-2\\events.jsonl": "c3b853345d1b31028bc3c74a8edbc37a3d9b209c1c2c8fa726373126f61b8846",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w05-overcompression-projection_state-none-2\\transcript.json": "01dfe095947d50e12f55206e9a58c6f305a419d9647cd7a07a045398b015ca5e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-2\\plan.json": "b7561c94f4a85b15349fefaa4e2f132aa66b20328e25ebffc9c452abadc7d959",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-2\\receipt.json": "8e06017f4b2ebc87cb4315b90c303de53e17f710fde779a99b516b03372bf8ac",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-2\\events.jsonl": "252c8de0d63213520b8c9f857445caf0e1eafd4d44ee061b828751040e43dcaf",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-progressive-2\\transcript.json": "3e78c99099f0f2052b541871e76319d9c12d78cbd7512b45b5578931bd9fab5c",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-2\\plan.json": "088fbde46757d57af2f5b0f1b8fd76f6a34f1f7337bf0070f0afdaf9318621d1",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-2\\receipt.json": "4d7147609ed596f6513e01574e3f811e61d54cced909902c713636a036b0d7ae",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-2\\events.jsonl": "49c77c384419e4107e62f75c111b173961e8427ebab55a1fcae8d03d66d40ed5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-history_state-none-2\\transcript.json": "aac3c3829c0ec3774c26fcab95e91984aff441a347788aac50c373ff9a281afb",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-2\\plan.json": "e8068f17a12ace0b7a4e2bb1d303d955956bcfa4125414a4a4208680bb3b7423",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-2\\receipt.json": "436178863c0b663078d41537252b499bb8d322d770172dca774dd27aeed8814b",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-2\\events.jsonl": "9ba1a635dda02372ccf5d5cf5225939e082b1ff18e123723f96d0e0d047a63e8",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-progressive-2\\transcript.json": "ed9c5d1f31e1591d26917019a2f86252fa3d03b4a2ea261eab32ca79993292d4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-2\\plan.json": "cd9a56f326c52b0536cfbcfc53a5a9614472ea6e6adcc4853913b5bbc1551606",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-2\\receipt.json": "f9eb2e325c3e7e8b4b40d9f12037d023a9f12021e7efc6a518d20ac4d8c96c44",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-2\\events.jsonl": "93a723112d1d977528e876389e8526aa906ea510d6e6d355c98c05377c271bcc",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-progressive-2\\transcript.json": "3c0e56479148b10a9f40af5a79ccf5d239467512e11ce8badc55c3ea25c37659",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-2\\plan.json": "a18aee7c4a32634507cf09bcf059077b283fe789b055bf476d2c236c2f104b3a",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-2\\receipt.json": "23b47e8c812f5adcb69e2882d9a91330ce1094c43e260e413f7cd4362b495ae4",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-2\\events.jsonl": "991698e96b53932a5444be3b13da63b01dbbeafb697750a11c919a238fdf5419",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w03-page-target-projection_state-none-2\\transcript.json": "c92a45b12e20b9c21f37f1ad052c16acd02159eb05841e65616bb062901a486e",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-2\\plan.json": "054e2e3e1d7692224a09fa6156555a240a279f1adb4fdd4b94eecaf871b4de20",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-2\\receipt.json": "0a77ccb18d3e971b269e6bcad68593848a3d94b661883f321b64baf5421848d6",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-2\\events.jsonl": "3e0f0fb463a1b5cc503e5a63b541e8172312172f6019a880d34bf25b6c85a5db",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-progressive-2\\transcript.json": "c5ffa16a99af75f42d59d4db8285e0ccb8e6bb31534e9a5c4dfbdb310843dab9",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-2\\plan.json": "7fdaf76def6d29691c52b9833d2c37f686e2c6bf0b5e46c2681662210443969f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-2\\receipt.json": "5e939c5a75b5716a101c7f36bee227b8ffbe6f66f3471cf6eddb6db43e84676d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-2\\events.jsonl": "154d047e7ae736e407897f0ac03ac0edd01235b4f4ec6b238d6b88bf3f3ee34d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-history_state-none-2\\transcript.json": "e15de10cfb2f301832e09f13ab0e8621c566d4084ccf796eb3f6e42b4a13ed93",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-2\\plan.json": "59c24b8511936d45e90677ef4aa6933c186643495e454379ec0229a51758b9b5",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-2\\receipt.json": "bc90ed78a37a2563634ac7a40d529d49a6cbb91a95f29261046359e87cb8597d",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-2\\events.jsonl": "8c2d88198d32e6916af1a9226b2b57d1d4cd5b3d4c3fe09137bfab562ee4f26f",
+    "D:\\乐谱\\score-parts-cli\\output\\p2c\\mechanism-development\\runs\\p2b-w01-bounded-projection_state-none-2\\transcript.json": "c51fb66c737bae74067c4512c247a84f76e6617dd47d4cb29ddec132de186fbb"
+  },
+  "actual_invoice_cost": null,
+  "interpretation": "Exploratory development; concurrent controls only. No causal mediation, holdout generalization, noninferiority, or skill-benefit claim from modification initiation alone."
+}
