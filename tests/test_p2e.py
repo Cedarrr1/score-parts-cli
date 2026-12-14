@@ -8,6 +8,7 @@ from score_parts.agent import run,ReplayController,control_schemas
 from score_parts.budget_policy import usage_cost,request_cost_upper,termination_detail,validate_prices
 from score_parts.engine import inspect_score
 from test_product import MINIMAL
+from frozen_skills import frozen_skills
 
 PRICES={'input':.3,'cached':.006,'output':1.2}
 
@@ -101,7 +102,8 @@ class P2ETests(unittest.TestCase):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
         from p2e_specs import validate_specs,SPECS
         from run_p2e import schedule
-        validate_specs()
+        with frozen_skills("p2e"):
+            validate_specs()
         spec=json.loads((SPECS/'experiment.json').read_text(encoding='utf-8'))
         tasks=[t for t in json.loads(Path('benchmarks/p2-hard-v2/tasks.json').read_text(encoding='utf-8')) if t['split']=='development']
         cells=schedule(tasks,spec)

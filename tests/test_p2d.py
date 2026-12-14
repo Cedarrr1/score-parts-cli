@@ -10,6 +10,7 @@ from score_parts.agent_tools import write_json
 from score_parts.engine import inspect_score
 from score_parts import skill_library
 from test_product import MINIMAL
+from frozen_skills import frozen_skills
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from cost_ledger import decompose, byte_size, collect_run
 from audit_p2d import audit_model_inputs
@@ -69,6 +70,14 @@ class P2DTests(unittest.TestCase):
         self.assertEqual(receipt['stop_reason'],'repeated_action')
         self.assertEqual(receipt['load_acknowledgments'],0)
 
+    def test_frozen_skill_tampering_is_detected(self):
+        with frozen_skills("p2d") as root:
+            validate_specs()
+            (root / "score-extract/SKILL.md").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Frozen skill content changed"):
+                validate_specs()
+
+    @frozen_skills("p2d")
     def test_registered_schedule_has_72_cells_only_development(self):
         validate_specs()
         spec=json.loads((SPECS/'experiment.json').read_text(encoding='utf-8'))
@@ -79,6 +88,7 @@ class P2DTests(unittest.TestCase):
         self.assertEqual(len({(c['task_id'],c['condition']['id'],c['repeat']) for c in cells}),72)
         self.assertEqual({c['condition']['skill_mode'] for c in cells},{'full','progressive'})
 
+    @frozen_skills("p2d")
     def test_registration_spec_tampering_cannot_relabel_an_experiment(self):
         output=self.root/'registered';register(output)
         path=output/'registration.json';reg=json.loads(path.read_text(encoding='utf-8'))
@@ -87,6 +97,7 @@ class P2DTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'differs from frozen'):
             validate_registration(path)
 
+    @frozen_skills("p2d")
     def test_model_configuration_drift_rejected_before_started_marker(self):
         output=self.root/'registered';register(output)
         with patch('run_p2d.APIController') as adapter:
